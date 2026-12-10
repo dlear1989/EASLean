@@ -39,5 +39,77 @@ theorem riccati_time_bound {g dg : ℝ → ℝ} {t : ℝ}
   have hp : 0 < 1 / (-g t) := one_div_pos.mpr (neg_pos.mpr (hneg t htmem))
   simp only [div_neg] at hp ⊢
   constructor <;> linarith
+/-- Scalar lifespan bound from the differential inequality at the origin. -/
+theorem origin_time_bound {g dg a b : ℝ → ℝ} {t : ℝ}
+    (ht : 0 ≤ t)
+    (hg : ContinuousOn g (Icc 0 t))
+    (ha : ContinuousOn a (Icc 0 t))
+    (hzero : g 0 < 0)
+    (hd : ∀ s ∈ Ioo 0 t, HasDerivAt g (dg s) s)
+    (hineq : ∀ s ∈ Ioo 0 t, dg s + a s * g s ≤ 0)
+    (hab : ∀ s ∈ Ioo 0 t, a s = g s - b s)
+    (hb : ∀ s ∈ Ioo 0 t, 0 ≤ b s) :
+    t ≤ 1 / (-g 0) - 1 / (-g t) ∧ t < 1 / (-g 0) := by
+  -- Extend a continuously by its endpoint values.
+  let p : ℝ → ℝ := fun x => max 0 (min x t)
+  have hp : Continuous p :=
+    continuous_const.max (continuous_id.min continuous_const)
+  have hmem (x : ℝ) : p x ∈ Icc 0 t :=
+    ⟨le_max_left _ _, max_le ht (min_le_right _ _)⟩
+  have hext : Continuous (fun x => a (p x)) := by
+    apply continuousOn_univ.mp
+    exact ha.comp hp.continuousOn (fun x _ => hmem x)
+
+  -- A is a primitive of a on the comparison interval.
+  let A : ℝ → ℝ := fun s => ∫ x in (0 : ℝ)..s, a (p x)
+  have hA (s : ℝ) : HasDerivAt A (a (p s)) s := by
+    exact (intervalIntegral.integral_hasStrictDerivAt_right
+      (hext.intervalIntegrable 0 s)
+      (hext.stronglyMeasurableAtFilter _ _)
+      hext.continuousAt).hasDerivAt
+  have hAc : Continuous A := continuous_iff_continuousAt.mpr
+    (fun s => (hA s).continuousAt)
+
+  -- The integrating factor makes the product nonincreasing.
+  let Q : ℝ → ℝ := fun s => Real.exp (A s) * g s
+  have hQc : ContinuousOn Q (Icc 0 t) :=
+    (Real.continuous_exp.comp hAc).continuousOn.mul hg
+  have hQd (s : ℝ) (hs : s ∈ Ioo 0 t) :
+      HasDerivAt Q
+        ((Real.exp (A s) * a s) * g s + Real.exp (A s) * dg s) s := by
+    have hps : p s = s := by
+      simp only [p, min_eq_left hs.2.le, max_eq_right hs.1.le]
+    have hAs : HasDerivAt A (a s) s := by
+      simpa only [hps] using hA s
+    exact hAs.exp.mul (hd s hs)
+  have hmono : AntitoneOn Q (Icc 0 t) := by
+    apply antitoneOn_of_deriv_nonpos (convex_Icc 0 t) hQc
+    · intro s hs
+      rw [interior_Icc] at hs
+      exact (hQd s hs).differentiableAt.differentiableWithinAt
+    · intro s hs
+      rw [interior_Icc] at hs
+      rw [(hQd s hs).deriv]
+      calc
+        (Real.exp (A s) * a s) * g s + Real.exp (A s) * dg s =
+            Real.exp (A s) * (dg s + a s * g s) := by ring
+        _ ≤ 0 := mul_nonpos_of_nonneg_of_nonpos
+          (Real.exp_pos _).le (hineq s hs)
+
+  -- Negativity holds also at the endpoints.
+  have hneg (s : ℝ) (hs : s ∈ Icc 0 t) : g s < 0 := by
+    have hQ0 : Q 0 < 0 := mul_neg_of_pos_of_neg (Real.exp_pos _) hzero
+    have hQs : Q s < 0 :=
+      lt_of_le_of_lt (hmono ⟨le_rfl, ht⟩ hs hs.1) hQ0
+    by_contra! hnonneg
+    exact (not_lt_of_ge (mul_nonneg (Real.exp_pos (A s)).le hnonneg)) hQs
+
+  apply riccati_time_bound ht hg hneg hd
+  intro s hs
+  have h := hineq s hs
+  rw [hab s hs] at h
+  have hbg : b s * g s ≤ 0 :=
+    mul_nonpos_of_nonneg_of_nonpos (hb s hs) (hneg s ⟨hs.1.le, hs.2.le⟩).le
+  nlinarith [h, hbg]
 
 end EAS
