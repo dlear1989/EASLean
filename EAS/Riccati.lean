@@ -18,7 +18,7 @@ theorem riccati_time_bound {g dg : ℝ → ℝ} {t : ℝ}
       HasDerivAt F (1 + dg s / (g s)^2) s := by
     have hn := (hneg s ⟨hs.1.le, hs.2.le⟩).ne
     convert (hasDerivAt_id s).sub ((hasDerivAt_const s (1 : ℝ)).div (hd s hs) hn) using 1 <;>
-      dsimp [F] <;> ring
+      (try dsimp [F]) <;> ring
   have hmono : AntitoneOn F (Icc 0 t) := by
     apply antitoneOn_of_deriv_nonpos (convex_Icc 0 t) hF
     · intro s hs
