@@ -16,9 +16,12 @@ theorem riccati_time_bound {g dg : ℝ → ℝ} {t : ℝ}
     continuousOn_id.sub (continuousOn_const.div hc (fun s hs => (hneg s hs).ne))
   have hder (s : ℝ) (hs : s ∈ Ioo 0 t) :
       HasDerivAt F (1 + dg s / (g s)^2) s := by
-    have hn := (hneg s ⟨hs.1.le, hs.2.le⟩).ne
-    convert (hasDerivAt_id s).sub ((hasDerivAt_const s (1 : ℝ)).div (hd s hs) hn) using 1 <;>
-      (try dsimp [F]) <;> ring
+    have hn : g s ≠ 0 := (hneg s ⟨hs.1.le, hs.2.le⟩).ne
+    have hraw :
+        HasDerivAt F
+          (1 - (0 * g s - 1 * dg s) / (g s)^2) s :=
+      (hasDerivAt_id s).sub ((hasDerivAt_const s (1 : ℝ)).div (hd s hs) hn)
+    simpa only [zero_mul, one_mul, zero_sub, neg_div, sub_neg_eq_add] using hraw
   have hmono : AntitoneOn F (Icc 0 t) := by
     apply antitoneOn_of_deriv_nonpos (convex_Icc 0 t) hF
     · intro s hs
