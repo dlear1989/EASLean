@@ -158,4 +158,30 @@ theorem time_bound_of_origin_identities
     ring
   · exact hb_nonneg
 
+/-- Transverse contribution to the identity at the origin, at a fixed time. -/
+noncomputable def transverseContribution {d : ℕ} (σ : ℝ)
+    (ρ : EuclideanSpace ℝ (Fin (d + 1)) → ℝ)
+    (u : EuclideanSpace ℝ (Fin (d + 1)) →
+         EuclideanSpace ℝ (Fin (d + 1))) : ℝ :=
+  ∑ j : Fin d, ∫ y : EuclideanSpace ℝ (Fin (d + 1)),
+    (y j.succ * (u y) j.succ) * ρ y / (‖y‖ ^ (σ + 2))
+
+/-- Outward transverse velocities and nonnegative density give R ≥ 0. -/
+theorem transverseContribution_nonneg {d : ℕ} {σ : ℝ}
+    {ρ : EuclideanSpace ℝ (Fin (d + 1)) → ℝ}
+    {u : EuclideanSpace ℝ (Fin (d + 1)) →
+         EuclideanSpace ℝ (Fin (d + 1))}
+    (hρ : ∀ y, 0 ≤ ρ y)
+    (hout : ∀ (y : EuclideanSpace ℝ (Fin (d + 1))) (j : Fin d),
+      0 ≤ y j.succ * (u y) j.succ) :
+    0 ≤ transverseContribution σ ρ u := by
+  unfold transverseContribution
+  apply Finset.sum_nonneg
+  intro j _
+  apply MeasureTheory.integral_nonneg
+  intro y
+  exact div_nonneg
+    (mul_nonneg (hout y j) (hρ y))
+    (Real.rpow_nonneg (norm_nonneg y) _)
+
 end EAS
