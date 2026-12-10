@@ -112,4 +112,50 @@ theorem origin_time_bound {g dg a b : ℝ → ℝ} {t : ℝ}
     mul_nonpos_of_nonneg_of_nonpos (hb s hs) (hneg s ⟨hs.1.le, hs.2.le⟩).le
   nlinarith [h, hbg]
 
+/-- The longitudinal contribution cancels when the two origin identities
+are added. -/
+theorem origin_cancellation
+    {a b L R : ℝ → ℝ} {σ s : ℝ}
+    (ha : HasDerivAt a (-(a s)^2 - b s * a s + σ * L s) s)
+    (hb : HasDerivAt b (-σ * (L s + R s)) s) :
+    HasDerivAt (fun r => a r + b r)
+      (-a s * (a s + b s) - σ * R s) s := by
+  have hsum := ha.add hb
+  have hid :
+      (-(a s)^2 - b s * a s + σ * L s) + (-σ * (L s + R s)) =
+        -a s * (a s + b s) - σ * R s := by
+    ring
+  rw [hid] at hsum
+  exact hsum
+
+/-- Lifespan comparison from the two origin identities and
+nonnegativity of the transverse contribution. -/
+theorem time_bound_of_origin_identities
+    {a b L R : ℝ → ℝ} {σ t : ℝ}
+    (ht : 0 ≤ t) (hσ : 0 ≤ σ)
+    (ha : ContinuousOn a (Icc 0 t))
+    (hb : ContinuousOn b (Icc 0 t))
+    (hzero : a 0 + b 0 < 0)
+    (hda : ∀ s ∈ Ioo 0 t,
+      HasDerivAt a (-(a s)^2 - b s * a s + σ * L s) s)
+    (hdb : ∀ s ∈ Ioo 0 t,
+      HasDerivAt b (-σ * (L s + R s)) s)
+    (hb_nonneg : ∀ s ∈ Ioo 0 t, 0 ≤ b s)
+    (hR : ∀ s ∈ Ioo 0 t, 0 ≤ R s) :
+    t ≤ 1 / (-(a 0 + b 0)) - 1 / (-(a t + b t)) ∧
+      t < 1 / (-(a 0 + b 0)) := by
+  apply origin_time_bound
+    (g := fun s => a s + b s)
+    (dg := fun s => -a s * (a s + b s) - σ * R s)
+    (a := a) (b := b) ht (ha.add hb) ha hzero
+  · intro s hs
+    exact origin_cancellation (hda s hs) (hdb s hs)
+  · intro s hs
+    change (-a s * (a s + b s) - σ * R s) + a s * (a s + b s) ≤ 0
+    nlinarith only [mul_nonneg hσ (hR s hs)]
+  · intro s _
+    change a s = (a s + b s) - b s
+    ring
+  · exact hb_nonneg
+
 end EAS
