@@ -16,9 +16,8 @@ private theorem continuation_primitive {T : ℝ} (hT : 0 ≤ T)
     ⟨le_max_left _ _, max_le hT (min_le_right _ _)⟩
   have hfix (x : ℝ) (hx : x ∈ Icc 0 T) : p x = x := by
     simp only [p, min_eq_left hx.2, max_eq_right hx.1]
-  have hc : Continuous (fun x => f (p x)) := by
-    apply continuous_iff_continuousOn_univ.mpr
-    exact hf.comp hp.continuousOn (fun x _ => hmem x)
+  have hc : Continuous (fun x => f (p x)) :=
+    hf.comp_continuous hp hmem
   let F : ℝ → ℝ := fun t => ∫ s in (0 : ℝ)..t, f (p s)
   have hd (t : ℝ) : HasDerivAt F (f (p t)) t :=
     (intervalIntegral.integral_hasStrictDerivAt_right

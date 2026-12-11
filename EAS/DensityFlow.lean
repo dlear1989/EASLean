@@ -43,9 +43,8 @@ theorem density_along_flow {t : ℝ} (ht : t ∈ Icc 0 T) :
     ⟨le_max_left _ _, max_le hT (min_le_right _ _)⟩
   have hfix (x : ℝ) (hx : x ∈ Icc 0 T) : p x = x := by
     simp only [p, min_eq_left hx.2, max_eq_right hx.1]
-  have hc : Continuous (fun x => D (p x)) := by
-    apply continuous_iff_continuousOn_univ.mpr
-    exact hD.comp hp.continuousOn (fun x _ => hmem x)
+  have hc : Continuous (fun x => D (p x)) :=
+    hD.comp_continuous hp hmem
   let A : ℝ → ℝ := fun x => ∫ s in (0 : ℝ)..x, D (p s)
   have hA (x : ℝ) : HasDerivAt A (D (p x)) x :=
     (intervalIntegral.integral_hasStrictDerivAt_right
