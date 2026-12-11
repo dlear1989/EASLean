@@ -45,7 +45,8 @@ theorem origin_inner_cutoff_bound {d : ℕ} {σ C ε : ℝ}
   have hB : MeasurableSet B := measurableSet_ball
   have hmajor : Integrable (B.indicator (fun _ => a)) volume := by
     apply (integrable_indicator_iff hB).2
-    exact integrableOn_const (measure_ball_lt_top (0 : OriginSpace d) (2 * ε)).ne
+    have hfinite : volume (ball (0 : OriginSpace d) (2 * ε)) < ⊤ := measure_ball_lt_top
+    exact integrableOn_const hfinite.ne
   have hbound (y : OriginSpace d) : ‖F y‖ ≤ B.indicator (fun _ => a) y := by
     rw [Real.norm_eq_abs]
     by_cases hz : F y = 0
