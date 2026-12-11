@@ -4,6 +4,7 @@ import EAS.OriginIntegrability
 namespace EAS
 
 open MeasureTheory Set Metric
+open scoped NNReal
 
 abbrev OriginSpace (d : ℕ) := EuclideanSpace ℝ (Fin (d + 1))
 
@@ -32,24 +33,30 @@ theorem origin_coordinate_integrable {d : ℕ} {σ M U : ℝ} {K : ℝ≥0}
     Integrable (fun y : OriginSpace d =>
       (y j * (u y) j) * ρ y / (‖y‖ ^ (σ + 2))) := by
   let B := ball (0 : OriginSpace d) 1
-  let f := fun y : OriginSpace d =>
+  let f : OriginSpace d → ℝ := fun y =>
     (y j * (u y) j) * ρ y / (‖y‖ ^ (σ + 2))
   have hB : MeasurableSet B := measurableSet_ball
   have hcoord (v : OriginSpace d) : |v j| ≤ ‖v‖ := by
     simpa only [Real.norm_eq_abs] using PiLp.norm_apply_le v j
-  have hproj : Continuous (fun y : OriginSpace d => y j) :=
+  have hproj : Continuous (fun y : OriginSpace d => (y j : ℝ)) :=
     (EuclideanSpace.proj (𝕜 := ℝ) j).continuous
-  have hden : Measurable (fun y : OriginSpace d => ‖y‖ ^ (σ + 2)) := by
-    fun_prop
-  have hf : AEStronglyMeasurable f volume :=
-    (((hproj.measurable.aestronglyMeasurable.mul
-      (hproj.comp hu.continuous).measurable.aestronglyMeasurable).mul
-      hρ.aestronglyMeasurable).div hden.aestronglyMeasurable
+  have hfactor : Measurable (fun y : OriginSpace d =>
+      (y j * (u y) j : ℝ) / (‖y‖ ^ (σ + 2))) := by
+    have hden : Measurable (fun y : OriginSpace d => ‖y‖ ^ (σ + 2)) := by
+      fun_prop
+    exact (hproj.mul (hproj.comp hu.continuous)).measurable.div hden
+  have hf : AEStronglyMeasurable f volume := by
+    have heq : f = fun y => ((y j * (u y) j : ℝ) / ‖y‖ ^ (σ + 2)) * ρ y := by
+      funext y
+      simp only [f, div_eq_mul_inv]
+      ring
+    rw [heq]
+    exact hfactor.aestronglyMeasurable.mul hρ.aestronglyMeasurable
   have hnear : IntegrableOn f B := by
     have hmajor : IntegrableOn (fun y : OriginSpace d =>
         ((K : ℝ) * M) * ‖y‖ ^ (-σ)) B :=
       (origin_kernel_integrableOn (d := d) hdim).const_mul _
-    apply hmajor.mono' hf.restrict
+    apply Integrable.mono' hmajor hf.restrict
     filter_upwards with y
     rw [Real.norm_eq_abs]
     by_cases hy : y = 0
@@ -64,10 +71,11 @@ theorem origin_coordinate_integrable {d : ℕ} {σ M U : ℝ} {K : ℝ≥0}
   have hfar : IntegrableOn f Bᶜ := by
     have hmajor : IntegrableOn (fun y => U * |ρ y|) Bᶜ :=
       (hρ.abs.const_mul U).integrableOn
-    apply hmajor.mono' hf.restrict
+    apply Integrable.mono' hmajor hf.restrict
     filter_upwards [ae_restrict_mem hB.compl] with y hy
     have hr : 1 ≤ ‖y‖ := by
       simpa [B, mem_ball, dist_zero_right] using hy
+    rw [Real.norm_eq_abs]
     exact origin_integrand_far_bound hr hσ (hcoord y)
       ((hcoord (u y)).trans (hU y))
   exact integrableOn_univ.mp (by simpa using hnear.union hfar)
