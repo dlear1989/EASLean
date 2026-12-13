@@ -33,8 +33,8 @@ sigue siendo una tarea independiente de D.
 
 ## Comprobación reproducible
 
-La compilación conjunta más reciente pasó con `Build completed successfully (9201 jobs)`,
-incluidos los tres nuevos módulos analíticos de A (13 de diciembre).
+La compilación conjunta más reciente pasó con `Build completed successfully (9207 jobs)`,
+incluidos el auxiliar escalar/vectorial C_b^1 y los enlaces variacionales de C (13 de diciembre).
 Los resultados principales auditados con `#print axioms` usan solamente
 `propext`, `Classical.choice` y `Quot.sound`; no se añaden axiomas de EDP.
 `lake-manifest.json` fija las revisiones exactas de las dependencias.
@@ -52,19 +52,18 @@ integrabilidad, cortes, continuidad débil, identidades de origen, cancelación
 longitudinal y comparación de Riccati. Las propiedades de B–C se deducen ahora
 de los datos iniciales mediante `ClassicalOriginConditions.from_initial`.
 
-Queda un empaquetado auxiliar global del enunciado de alineación en C_b^1.
-Las derivadas y cotas concretas usadas en el teorema principal están probadas.
+El auxiliar global clásico C_b^1 está VERIFICADO, incluida la versión
+vectorial: `AlignmentCbOne.exists_bounded_derivative` y
+`AlignmentVectorCbOne.exists_bounded_derivative`. La función coincide con
+la integral real de alineación (por componentes), y su derivada completa
+es HasFDerivAt genuina, continua y uniformemente acotada.
+`AlignmentFrechet.hasFDerivAt` pasa al límite en norma de operadores;
+`AlignmentCbOne.contDiff` da explícitamente ContDiff R 1.
+La densidad puede ser L1/Linf con signo, sin continuidad adicional.
+El incremento de velocidad conserva el rango completo 0<=sigma<n.
 
-Avance adicional verificado: `RegularizedKernelContinuity` identifica la
-derivada de Frechet del núcleo regularizado y prueba su continuidad y cota.
-`RegularizedAlignmentFrechet.derivative` obtiene la derivada completa de la
-alineación regularizada por diferenciación bajo integral, con densidad L1
-y velocidad diferenciable y acotada con derivada uniformemente acotada.
-`AlignmentGradientContinuity.continuous` prueba continuidad del gradiente
-coordenado singular para densidad L1 y Linf, incluso con signo.
-Los tres módulos compilaron conjuntamente (9071 jobs), con axiomas estándar.
-Falta identificar las componentes de la derivada regularizada, pasar al
-límite en norma de operadores y empaquetar el resultado global C_b^1.
+Esto cierra el auxiliar clásico analítico pendiente de A. La traducción
+desde los espacios de Sobolev del manuscrito sigue pendiente en D.
 
 ## B · Reflexiones y signo transversal
 
@@ -105,7 +104,14 @@ Verificados:
   velocidad nulas en el origen desde las simetrías iniciales.
 - Distorsión de volumen y transporte L1 mediante flujo bi-Lipschitz.
 
-Pendiente: dependencia diferenciable respecto a la partícula inicial,
+Avance: `MatrixLiouville.det_hasDerivAt` y `.det_eq_exp_integral` prueban
+la ecuación del determinante y su fórmula exponencial para M'=A*M, sin
+suponer invertibilidad. `ClassicalVariationalDensity.density_times_det`
+conecta esa matriz con la EDP de densidad a lo largo de características.
+Estos lemas todavía requieren una matriz solución de la ecuación variacional.
+
+Pendiente: construir esa matriz e identificarla con la derivada del flujo;
+dependencia diferenciable respecto a la partícula inicial,
 jacobiano exacto y la identidad puntual rho(X)*det(DX)=rho_inicial.
 No se afirma que el flujo sea ya un difeomorfismo C1. Esos resultados
 auxiliares no han sido necesarios para el teorema a priori de E.
@@ -139,7 +145,7 @@ existiendo como lemas reutilizables; el punto de entrada final es
 
 ## Orden para retomar
 
-1. Revisar y empaquetar el auxiliar global de alineación C_b^1 de A.
+1. Auxiliar global clásico C_b^1 de A completado.
 2. Completar diferenciabilidad del flujo y jacobiano exacto de C.
 3. Mantener el teorema a priori E como referencia ya compilada.
 4. Después abordar existencia local de D en su entorno separado.

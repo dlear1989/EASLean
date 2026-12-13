@@ -143,3 +143,11 @@ import EAS.WeakMassConservation
 import EAS.RegularizedKernelContinuity
 import EAS.RegularizedAlignmentFrechet
 import EAS.AlignmentGradientContinuity
+
+import EAS.CoordinateDual
+import EAS.AlignmentFrechet
+import EAS.AlignmentCbOne
+
+import EAS.AlignmentVectorCbOne
+import EAS.MatrixLiouville
+import EAS.ClassicalVariationalDensity

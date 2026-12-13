@@ -33,14 +33,14 @@ no certifica por sí sola todas las demostraciones informales del manuscrito.
 | lem:transport-estimates | No están las estimaciones Sobolev/commutadores completas del artículo. Las estimaciones clásicas de transporte existentes no las sustituyen. D. |
 | lem:alignment-full | Integrabilidad y cota Linf: AlignmentIntegrability, AlignmentContinuity.abs_bound. Cota dotH^{m+1} pendiente. |
 | lem:alignment-derivatives | Cotas de primeras derivadas coordenadas: AlignmentGradientBound. La formulación en espacios débiles W1inf y la cota global completa de segundas derivadas del artículo no están ensambladas. |
-| lem:alignment-pointwise | Fórmula e integrabilidad de las derivadas coordenadas: AlignmentIntegrability, AlignmentDerivativeLimit, AlignmentGradient. Continuidad del gradiente: AlignmentGradientContinuity. Auxiliar de derivada completa C_b^1 en curso en A. Falta puente de Sobolev. |
+| lem:alignment-pointwise | Fórmula e integrabilidad de las derivadas coordenadas: AlignmentIntegrability, AlignmentDerivativeLimit, AlignmentGradient. Continuidad del gradiente: AlignmentGradientContinuity. Auxiliar de derivada completa C_b^1 VERIFICADO: AlignmentCbOne y AlignmentVectorCbOne (incluye fórmula coordenada y cotas de operador). Falta puente de Sobolev. |
 | lem:mass-maximum | Conservación de masa desde EDP: ClassicalMass.conserved. No se ha encontrado un principio máximo global de velocidad derivado de Solution. |
 | lem:density-Sobolev | Estimación H^m no formalizada. D. |
 | lem:velocity-Sobolev | Estimación homogénea dotH^{m+1} no formalizada. D. |
 | lem:density-gradient-L1 | Regular da la propiedad W11 como hipótesis; no demuestra la estimación evolutiva W11 del artículo. D. |
 | cor:common-apriori-bound | La cota común Sobolev completa aún no está deducida de la EDP. D. |
 | Construcción local y unicidad | Construcción por regularización y límite pendiente. Unicidad en la interfaz clásica: ClassicalUniqueness.equal/unique, con Regular. |
-| Transporte, fórmula de flujo | ClassicalTransportFlow.exists_flow, ClassicalDensityCharacteristics y ClassicalStrictPositivity: flujo real bi-Lipschitz y transporte exponencial. Densidad por determinante real DX pendiente; DensityFlow.density_times_jacobian es un lema condicional, no construye DX. C. |
+| Transporte, fórmula de flujo | ClassicalTransportFlow.exists_flow, ClassicalDensityCharacteristics y ClassicalStrictPositivity: flujo real bi-Lipschitz y transporte exponencial. MatrixLiouville prueba la fórmula de Liouville y ClassicalVariationalDensity la conservación por determinante de una matriz variacional. Densidad por determinante real DX pendiente: falta construir e identificar DX. C. |
 | thm:local-full-range | No formalizado como teorema de existencia Sobolev. Continuation contiene Grönwall abstracto con estimaciones como hipótesis; no equivale al criterio PDE de continuación. D. |
 | lem:symmetry-flow | ClassicalInitialSign.parity, ClassicalOriginConditions.from_initial, ClassicalHalfSpaceHomeomorph y ClassicalSymmetryDerivatives.off_diagonal_zero: simetrías, invariancia/sobreyectividad, u(0)=0 y derivadas cruzadas nulas. Puente Sobolev pendiente. |
 | lem:outward-sign | ClassicalInitialSign.outward_sign deriva signo desde datos iniciales mediante unicidad, reflexión, Duhamel, ínfimo y Grönwall. No supone que el ínfimo se alcance. B cerrado en clase clásica. |
@@ -71,7 +71,7 @@ Sobolev y conclusiones cuya formalización queda pendiente.
 
 ## Orden y verificación
 
-1. Completar auxiliar clásico C_b^1 de A sin pedir continuidad extra a rho.
+1. COMPLETADO: auxiliar clásico C_b^1 de A sin pedir continuidad extra a rho.
 2. C: derivada en dato inicial, ecuación variacional, determinante DX y
    rho(t,X)*det(DX)=rho0.
 3. Mantener el núcleo B/E verificado y registrar los enlaces de Sobolev.
