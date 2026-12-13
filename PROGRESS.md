@@ -165,3 +165,23 @@ No ejecutar dos procesos Lake simultáneos en la misma copia.
 Respetar las instancias locales del Hessiano en ClassicalReflectionFields.
 Para distancias uniformes de derivadas se usa `dist` de funciones acotadas;
 esto evita diamantes de instancias y conserva la norma uniforme correcta.
+
+## E · Principio máximo de velocidad (nuevo)
+
+`ClassicalVelocityMaximum.antitoneOn` está verificado: para cualquier
+solución clásica de Euler–alignment con densidad inicialmente no negativa,
+0<=sigma<n, la norma uniforme real de velocidad es no creciente en [0,T].
+`norm_le_from` compara cualesquiera dos tiempos, sin imponer simetrías,
+W11 extra, máximo espacial alcanzado, flujo ni positividad propagada.
+Los datos de flujo y positividad se deducen de Solution y del dato inicial.
+
+La prueba usa proyecciones lineales y un ínfimo truncado en todo el espacio,
+Duhamel y Grönwall. `VectorAlignment` identifica el ensamblaje vectorial
+con la integral de Bochner y prueba que cada proyección satisface la misma
+alineación escalar. Esto demuestra el principio máximo del sistema original;
+la versión con viscosidad del lema mass-maximum del manuscrito queda en D.
+
+Compilación completa: Build completed successfully (9220 jobs).
+Los axiomas impresos son solamente los tres estándar.
+Los ejemplos gaussianos están en desarrollo separado; no contarlos aún
+como verificados por esta compilación.

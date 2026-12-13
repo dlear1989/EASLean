@@ -160,3 +160,9 @@ import EAS.ClassicalVariationalFlow
 import EAS.FlowDerivativeMatrix
 import EAS.ClassicalDifferentiableFlow
 import EAS.ClassicalJacobian
+
+import EAS.TruncatedInfimum
+import EAS.VectorAlignment
+import EAS.GlobalAlignmentSign
+import EAS.VelocityMaximum
+import EAS.ClassicalVelocityMaximum
