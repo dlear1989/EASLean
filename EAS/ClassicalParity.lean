@@ -5,9 +5,9 @@ namespace EAS.ClassicalParity
 
 open Set
 
-/-- The outstanding PDE uniqueness property. This is an explicit
-hypothesis, not an axiom or a proved uniqueness theorem. Both solutions
-are compared in the W^{1,1} density class of the manuscript. -/
+/-- The PDE uniqueness property used by the conditional parity interface.
+This definition adds no axiom. ClassicalUniqueness.unique proves the property
+in the manuscript's W^{1,1} density class. -/
 def Unique {d : ℕ} {T σ : ℝ} {hT : 0 ≤ T}
     (sol : EAS.ClassicalInterval.Solution d T hT σ) : Prop :=
   ∀ other : EAS.ClassicalInterval.Solution d T hT σ,
@@ -18,7 +18,8 @@ def Unique {d : ℕ} {T σ : ℝ} {hT : 0 ≤ T}
       other.fields.velocity t x = sol.fields.velocity t x
 
 /-- Initial parity propagates by actual PDE reflection covariance and
-uniqueness. Only uniqueness remains as a PDE hypothesis. -/
+uniqueness. ClassicalInitialSign.parity supplies this uniqueness from
+the actual classical PDE class. -/
 theorem from_uniqueness {d : ℕ} {T σ : ℝ} {hT : 0 ≤ T}
     (sol : EAS.ClassicalInterval.Solution d T hT σ)
     (hregular : EAS.ClassicalDensityW11.Regular sol.fields) (huniq : Unique sol)

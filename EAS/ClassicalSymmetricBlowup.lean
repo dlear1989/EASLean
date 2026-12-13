@@ -10,7 +10,8 @@ open scoped NNReal Topology BoundedContinuousFunction
 /-- The compact-interval blowup bound for a classical solution with
 propagated reflection symmetry. The outward sign, density positivity,
 characteristic flow and halfspace surjectivity are all consequences.
-Propagation of parity from initial symmetry remains a separate PDE task. -/
+ClassicalBlowup derives propagated parity from the initial symmetry
+and the actual classical PDE class. -/
 theorem time_bound {d : ℕ} {T σ : ℝ} {hT : 0 ≤ T}
     (sol : EAS.ClassicalInterval.Solution d T hT σ)
     (hσ : 0 < σ) (hdim : σ < (d : ℝ) + 1)

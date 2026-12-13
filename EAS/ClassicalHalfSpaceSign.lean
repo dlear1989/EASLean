@@ -10,7 +10,8 @@ open scoped NNReal Topology BoundedContinuousFunction
 outward sign when its parity and nonnegative density are supplied and
 its genuine characteristics cover the halfspace. The reflected equation,
 trajectory velocity ODE, coefficient continuity and bounds are derived.
-Flow construction and propagation of parity remain explicit B–C tasks. -/
+ClassicalInitialSign supplies the flow, positivity and propagated parity
+from initial data in the classical W11 class. -/
 theorem outward_sign {d : ℕ} {T σ : ℝ} {hT : 0 ≤ T}
     (sol : EAS.ClassicalInterval.Solution d T hT σ)
     (hσ : 0 ≤ σ) (hdim : σ < (d : ℝ) + 1) (j : Fin (d + 1))

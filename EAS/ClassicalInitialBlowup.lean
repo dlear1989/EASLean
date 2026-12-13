@@ -6,8 +6,9 @@ namespace EAS.ClassicalInitialBlowup
 open MeasureTheory Set
 
 /-- The a priori time bound from initial reflection symmetry and sign.
-The remaining analytic PDE hypothesis is stated explicitly as uniqueness
-in the classical class; neither propagated parity nor a flow is assumed. -/
+This conditional interface states uniqueness explicitly. ClassicalBlowup
+derives that property and gives the result directly from the classical
+class and initial data. -/
 theorem time_bound {d : ℕ} {T σ : ℝ} {hT : 0 ≤ T}
     (sol : EAS.ClassicalInterval.Solution d T hT σ)
     (hregular : EAS.ClassicalDensityW11.Regular sol.fields)

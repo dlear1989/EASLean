@@ -1,23 +1,31 @@
 # Estado de EASLean
 
-Última comprobación: 13 de diciembre de 2026. Lean y Mathlib **4.35.0**.
-La revisión de partida es `7296993`. `lake-manifest.json` fija las revisiones
-exactas de Mathlib y sus dependencias.
+Actualización: 13 de diciembre de 2026. **Lean y Mathlib 4.35.0**.
+Punto anterior: commit local `152fdaa`, sobre la referencia `7296993`.
+La subida a GitHub sigue pendiente de autenticación; los fuentes están en el portátil.
 
-## Compilación y axiomas
+## Resultado principal verificado
 
-La compilación conjunta local terminó con:
+`EAS.ClassicalBlowup.lifespan_le` demuestra la cota del tiempo de vida
 
-```text
-Build completed successfully (9170 jobs).
-```
+$$T_* \le \frac{1}{-g_0},\qquad
+ g_0=\partial_1 u_1(0,0)+\int_{\mathbb R^n}|y|^{-\sigma}\rho(y,0)\,dy<0.$$
 
+Parte de las hipótesis iniciales y de la clase clásica del manuscrito, para
+**todo el rango 0 < sigma < n**. No presupone unicidad, paridad propagada,
+signo propagado, existencia de características ni sobreyectividad del flujo.
+`ClassicalBlowup.compression` incluye la compresión puntual de Riccati.
+
+Es el resultado a priori del artículo: presupone una solución clásica sobre
+cada intervalo compacto anterior a T*. La construcción de soluciones locales
+sigue siendo una tarea independiente de D.
+
+## Comprobación reproducible
+
+La compilación conjunta pasó con `Build completed successfully (9198 jobs)`.
 Los resultados principales auditados con `#print axioms` usan solamente
-`propext`, `Classical.choice` y `Quot.sound`. Los módulos añadidos no contienen
-`sorry`, `admit` ni nuevas declaraciones axiomáticas. La propiedad `Unique`
-se recibe como hipótesis explícita donde corresponde: todavía no está probada.
-
-Para preparar otra copia:
+`propext`, `Classical.choice` y `Quot.sound`; no se añaden axiomas de EDP.
+`lake-manifest.json` fija las revisiones exactas de las dependencias.
 
 ```sh
 elan toolchain install leanprover/lean4:v4.35.0
@@ -27,90 +35,91 @@ lake build EAS
 
 ## A · Origen y Riccati
 
-Ensamblaje analítico verificado desde los campos y las EDP clásicas:
+El núcleo analítico está ensamblado desde los campos y las EDP reales:
 integrabilidad, cortes, continuidad débil, identidades de origen, cancelación
-longitudinal y comparación de Riccati. `ClassicalInterval.compression` obtiene
-la cota temporal y la compresión puntual. `ClassicalInterval.lifespan_le`
-permite un tiempo máximo inicialmente infinito.
+longitudinal y comparación de Riccati. Las propiedades de B–C se deducen ahora
+de los datos iniciales mediante `ClassicalOriginConditions.from_initial`.
 
-Las propiedades propagadas necesarias de B–C ya se conectan mediante
-`ClassicalSymmetricBlowup`. Falta empaquetar como resultado auxiliar global
-la pertenencia del operador de alineación a `C_b^1`; las derivadas y cotas
-concretas usadas en A sí están verificadas.
+Queda un empaquetado auxiliar global del enunciado de alineación en C_b^1.
+Las derivadas y cotas concretas usadas en el teorema principal están probadas.
 
 ## B · Reflexiones y signo transversal
 
-`ClassicalSignFromParity.outward_sign` conecta la EDP real con el signo usando
-el flujo construido, el ínfimo espacial, Duhamel, pesos y Grönwall. No supone
-que el ínfimo se alcance. La densidad no negativa durante la evolución se
-deduce de la densidad inicial.
+**Cerrado para la clase clásica del manuscrito.**
 
-`AlignmentReflection`, `ReflectionCalculus`, `ClassicalReflectionFields` y
-`ClassicalReflection.solution` prueban la covariancia real por reflexión,
-incluidos los campos, las derivadas espaciales y ambas ecuaciones.
-`ClassicalDensityW11.Regular` añade la regularidad de densidad `C_t W^{1,1}`
-del manuscrito y prueba que la reflexión la conserva.
+- `ClassicalUniqueness.equal` y `.unique` prueban la unicidad desde las EDP.
+- `ClassicalInitialSign.parity` propaga las simetrías iniciales.
+- `ClassicalInitialSign.outward_sign` preserva el signo transversal desde
+  el dato inicial, sin asumir paridad o signo durante la evolución.
+- La prueba de signo usa el ínfimo espacial, Duhamel, pesos y Grönwall;
+  no requiere que el ínfimo se alcance.
 
-**Pendiente principal:** demostrar la unicidad de la EDP en esa clase.
-`ClassicalParity.from_uniqueness` propaga las simetrías iniciales bajo esa
-hipótesis explícita; no es una prueba completa de unicidad.
+La unicidad utiliza cuatro estimaciones derivadas de la EDP: diferencia de
+densidades en L1 y Linf, diferencia de velocidades en norma uniforme y
+diferencia de sus derivadas en norma uniforme. El último paso compara
+incrementos entre características; no supone un intercambio de derivadas
+espaciales y temporales. Las cotas del núcleo conservan el incremento de
+velocidad en todo el rango singular permitido.
 
-Ya hay piezas verificadas para demostrarla: diferencia de las fórmulas de
-gradiente singular (`AlignmentGradientStability`), ecuaciones de diferencias
-de densidad y velocidad sobre características, identidad integral de densidad,
-cota de la fuente por la traza y una estimación general de transporte `L1`.
-Falta aplicarlas a los campos clásicos, cerrar las tres estimaciones de
-`delta_rho` en `L1` y `Linf` y de `delta_u` en `W1inf`, y ensamblar Grönwall.
+`ClassicalDensityW11.Regular` expresa la parte C_t W^{1,1} de la densidad que
+el manuscrito necesita para la unicidad. Fields ya contiene C_t L1 y C_t C_b^1
+para rho y C_t C_b^2 para u, con las derivadas espaciales genuinas.
 
 ## C · Flujo y densidad
 
-Flujo real construido desde cualquier tiempo, sobreyectividad global y del
-semiespacio, transporte exponencial de densidad y positividad desde el dato
-inicial. El flujo y su inversa son bi-Lipschitz. Hay homeomorfismos del
-semiespacio cuando la velocidad normal se anula en su frontera.
+Verificados:
 
-`ClassicalTransportFlow.exists_flow` reúne en un mismo flujo identidad inicial,
-continuidad conjunta, ODE real y cotas Lipschitz uniformes en ambas direcciones.
-`BiLipschitzVolume`, `BiLipschitzIntegral` y `FlowL1Transport` proporcionan cotas
-de volumen y transporte `L1` sin suponer un jacobiano.
+- Construcción del flujo real desde cualquier tiempo, flujo hacia atrás,
+  sobreyectividad global y del semiespacio, continuidad conjunta y
+  homeomorfismos bi-Lipschitz con cotas uniformes de flujo e inversa.
+- Transporte exponencial de densidad y conservación de no negatividad.
+- `ClassicalStrictPositivity.density_pos`: positividad estricta puntual
+  desde densidad inicialmente estrictamente positiva, sin cota inferior uniforme.
+- `ClassicalMass.conserved`: conservación de masa desde la EDP real.
+  Se obtiene con cortes compactos y errores de flujo que tienden a cero;
+  no supone jacobiano, primer momento finito ni positividad de rho.
+- `ClassicalSymmetryDerivatives.off_diagonal_zero`: derivadas cruzadas de
+  velocidad nulas en el origen desde las simetrías iniciales.
+- Distorsión de volumen y transporte L1 mediante flujo bi-Lipschitz.
 
-**Pendiente:** dependencia diferenciable respecto de la partícula inicial,
-jacobiano exacto y cambio de variables/transporte de masa exacto. No se afirma
-que el flujo construido sea ya un difeomorfismo `C1`.
+Pendiente: dependencia diferenciable respecto a la partícula inicial,
+jacobiano exacto y la identidad puntual rho(X)*det(DX)=rho_inicial.
+No se afirma que el flujo sea ya un difeomorfismo C1. Esos resultados
+auxiliares no han sido necesarios para el teorema a priori de E.
 
 ## D · Existencia local y continuación
 
-Grönwall y continuación abstractos disponibles; construcción de soluciones
-EDP abierta y reservada para el final. El experimento PDEAtlas con Lean 4.36.0
-permanece separado de este repositorio.
-
-Según la confirmación del IFCA, el trabajo **2590273 está completado**:
-`DensityL1.lean` sobre PDEAtlas `69b65dd04186182aa355898ce14a82f2ba3a8834`.
-Construir características de una solución dada no construye soluciones EDP.
+Sin cambios: Grönwall y continuación abstractos disponibles; construcción
+EDP abierta y reservada para el final. PDEAtlas/Lean 4.36.0 permanece separado.
+El IFCA 2590273 está completado según confirmación previa del usuario:
+DensityL1.lean sobre PDEAtlas `69b65dd04186182aa355898ce14a82f2ba3a8834`.
 
 ## E · Teorema principal
 
-`ClassicalSymmetricBlowup.time_bound` y `lifespan_le` ensamblan A–B–C desde
-simetrías propagadas y condiciones iniciales de positividad, signo y compresión.
-`ClassicalInitialBlowup.time_bound` parte de simetrías iniciales y regularidad
-`W11`, pero conserva la unicidad como hipótesis explícita pendiente.
+**Verificado el teorema a priori de tiempo de vida finito.**
 
-**El teorema completo del artículo aún no está cerrado.** Falta demostrar
-unicidad, eliminar esa hipótesis y terminar el empaquetado del enunciado final.
-La construcción de existencia local de D es independiente del resultado a priori.
+Las entradas de `ClassicalBlowup` coinciden con la formulación del manuscrito:
+solución en la clase clásica, rho inicial no negativa y par en cada coordenada,
+velocidad inicial impar en su propia coordenada y par en las otras,
+signo transversal inicial y compresión inicial negativa.
+La paridad de velocidad se expresa como covariancia vectorial por reflexión;
+la fórmula `reflectCoord_apply` da exactamente las paridades por componentes.
+Lean usa n=d+1 e índice longitudinal 0; los transversales son j.succ.
+El artículo con n>=2 se obtiene tomando d>=1.
 
-## Orden para continuar
+No hay hipótesis adicional pendiente de unicidad, flujo o estimaciones de
+fuente en este resultado. Las interfaces condicionales anteriores siguen
+existiendo como lemas reutilizables; el punto de entrada final es
+`ClassicalBlowup`, no `ClassicalInitialBlowup`.
 
-1. Aplicar `FlowL1Transport` a `ClassicalDensityDifferenceIntegral`, usando
-   `ClassicalTransportFlow` y la regularidad `W11`.
-2. Cerrar las estimaciones `Linf` de densidad y `W1inf` de velocidad.
-3. Concluir unicidad por Grönwall y cerrar la propagación de paridad de B.
-4. Completar E y contrastarlo con las hipótesis del manuscrito.
-5. Completar jacobiano y transporte exacto de C; dejar D para el final.
+## Orden para retomar
 
-## Notas técnicas
+1. Revisar y empaquetar el auxiliar global de alineación C_b^1 de A.
+2. Completar diferenciabilidad del flujo y jacobiano exacto de C.
+3. Mantener el teorema a priori E como referencia ya compilada.
+4. Después abordar existencia local de D en su entorno separado.
 
 No ejecutar dos procesos Lake simultáneos en la misma copia.
-`BoundedClassicalHessian` fija la métrica del operador anidado a su norma.
-Las instancias locales de Hessiano en `ClassicalReflectionFields` resuelven
-los diamantes de topología, estructura aditiva y módulo; no hacerlas globales.
+Respetar las instancias locales del Hessiano en ClassicalReflectionFields.
+Para distancias uniformes de derivadas se usa `dist` de funciones acotadas;
+esto evita diamantes de instancias y conserva la norma uniforme correcta.
