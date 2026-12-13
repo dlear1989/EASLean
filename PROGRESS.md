@@ -122,8 +122,9 @@ y Grönwall; `FlowFrechetCriterion` controla el resto cuadrático real.
 `FlowDerivativeMatrix` representa DX en la base euclídea canónica.
 `MatrixLiouville` prueba Jacobi sin suponer previamente invertibilidad.
 
-No se afirma aquí continuidad de DX en la partícula inicial ni una interfaz
-completa de difeomorfismo C1. El enlace desde los espacios Sobolev del
+Actualización: `ClassicalC1Flow.exists_flow` prueba continuidad espacial de
+DX y proporciona para cada tiempo un homeomorfismo con aplicación e inversa
+ContDiff R 1: la parte pendiente del difeomorfismo C1 queda cerrada. El enlace desde los espacios Sobolev del
 manuscrito a la solución clásica de entrada sigue pendiente en D.
 
 ## D · Existencia local y continuación
@@ -157,7 +158,7 @@ existiendo como lemas reutilizables; el punto de entrada final es
 
 1. Auxiliar global clásico C_b^1 de A completado.
 2. Diferenciabilidad del flujo y jacobiano exacto de C completados.
-   Opcional: continuidad de la derivada en la partícula e interfaz C1.
+   Continuidad de DX e interfaz de difeomorfismo C1 también completadas.
    El puente Sobolev y la construcción local siguen en D, al final.
 3. Mantener el teorema a priori E como referencia ya compilada.
 4. Después abordar existencia local de D en su entorno separado.
@@ -213,3 +214,15 @@ Verificación final del principio máximo y los ejemplos:
 Build completed successfully (9226 jobs). Se auditan todos los lemas nuevos
 junto con los resultados principales previos de A, C y E: 50 declaraciones.
 El desarrollo sigue usando Lean/Mathlib 4.35.0 y no añade axiomas de EDP.
+
+## C · Cierre de la regularidad C1 del flujo
+
+ClassicalC1Flow.exists_flow: solución clásica -> flujo real con identidad
+inicial y ODE, derivada espacial continua y, para cada tiempo, homeomorfismo
+cuyas aplicación e inversa son ContDiff R 1. No supone esas propiedades.
+VariationalContinuity compara dos soluciones variacionales por Grönwall;
+VariationalInvertibility deduce inyectividad por estabilidad hacia atrás.
+La dimensión finita y el teorema inverso proporcionan regularidad de la inversa.
+Compilación completa correcta: 9229 tareas. Axiomas principales: los tres estándar.
+D comienza por la construcción viscosa del manuscrito; no se ha construido
+ni se ha cambiado de versión Lean. PDEAtlas sigue en entorno separado.

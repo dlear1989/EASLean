@@ -40,7 +40,7 @@ no certifica por sí sola todas las demostraciones informales del manuscrito.
 | lem:density-gradient-L1 | Regular da la propiedad W11 como hipótesis; no demuestra la estimación evolutiva W11 del artículo. D. |
 | cor:common-apriori-bound | La cota común Sobolev completa aún no está deducida de la EDP. D. |
 | Construcción local y unicidad | Construcción por regularización y límite pendiente. Unicidad en la interfaz clásica: ClassicalUniqueness.equal/unique, con Regular. |
-| Transporte, fórmula de flujo | ClassicalTransportFlow.exists_flow, ClassicalDensityCharacteristics y ClassicalStrictPositivity: flujo real bi-Lipschitz y transporte exponencial. ClassicalJacobian.exists_flow construye el flujo y su derivada genuina, prueba determinante positivo igual a exp(integral div u), y rho(t,X)*det(DX)=rho0. No hay matriz variacional ni sobreyectividad como hipótesis adicional. La continuidad de DX respecto al punto inicial y una interfaz explícita de difeomorfismo C1 no se afirman aquí. |
+| Transporte, fórmula de flujo | ClassicalTransportFlow.exists_flow, ClassicalDensityCharacteristics y ClassicalStrictPositivity: flujo real bi-Lipschitz y transporte exponencial. ClassicalJacobian.exists_flow construye el flujo y su derivada genuina, prueba determinante positivo igual a exp(integral div u), y rho(t,X)*det(DX)=rho0. No hay matriz variacional ni sobreyectividad como hipótesis adicional. ClassicalC1Flow.exists_flow completa continuidad espacial de DX y regularidad C1 de aplicación e inversa del flujo. |
 | thm:local-full-range | No formalizado como teorema de existencia Sobolev. Continuation contiene Grönwall abstracto con estimaciones como hipótesis; no equivale al criterio PDE de continuación. D. |
 | lem:symmetry-flow | ClassicalInitialSign.parity, ClassicalOriginConditions.from_initial, ClassicalHalfSpaceHomeomorph y ClassicalSymmetryDerivatives.off_diagonal_zero: simetrías, invariancia/sobreyectividad, u(0)=0 y derivadas cruzadas nulas. Puente Sobolev pendiente. |
 | lem:outward-sign | ClassicalInitialSign.outward_sign deriva signo desde datos iniciales mediante unicidad, reflexión, Duhamel, ínfimo y Grönwall. No supone que el ínfimo se alcance. B cerrado en clase clásica. |
@@ -115,3 +115,6 @@ incluidos todos los lemas nuevos del principio máximo y los ejemplos.
 Los resultados principales son ClassicalVelocityMaximum.antitoneOn,
 GaussianData.convolution_eq_gamma, GaussianGeometry.span_range_velocity,
 GaussianExamples.exists_data y GaussianBlowup.lifespan_le.
+
+C completado también como difeomorfismo C1 por tiempo: ClassicalC1Flow.exists_flow.
+Build completed successfully (9229 jobs); axiomas auditados estándar.
