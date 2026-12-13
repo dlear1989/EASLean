@@ -5,7 +5,7 @@ namespace EAS
 open Set
 
 /-- Extend the integrand by endpoint values to use the ordinary FTC. -/
-private theorem continuation_primitive {T : ℝ} (hT : 0 ≤ T)
+theorem continuation_primitive {T : ℝ} (hT : 0 ≤ T)
     {f : ℝ → ℝ} (hf : ContinuousOn f (Icc 0 T)) :
     ∃ F : ℝ → ℝ, Continuous F ∧
       (∀ t ∈ Icc 0 T, F t = ∫ s in (0 : ℝ)..t, f s) ∧

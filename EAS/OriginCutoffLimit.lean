@@ -1,4 +1,5 @@
 import EAS.OriginCutoffs
+import EAS.Continuation
 
 namespace EAS
 
@@ -56,4 +57,26 @@ theorem origin_deriv_of_integrated_flux {b flux : ℝ → ℝ}
     exact sub_eq_iff_eq_add.mp (hid x ⟨hx.1.le, hx.2.le⟩)
   exact (hprimitive.add_const (b 0)).congr_of_eventuallyEq heq
 
+/-- The integrated density-flux identity supplies both continuity and
+the derivative of b, using only continuity of the flux on the classical
+interval rather than a global continuous extension as an extra hypothesis. -/
+theorem origin_regular_of_integrated_flux {b flux : ℝ → ℝ} {T : ℝ}
+    (hT : 0 ≤ T) (hc : ContinuousOn flux (Set.Icc 0 T))
+    (hid : ∀ t ∈ Set.Icc (0 : ℝ) T,
+      b t - b 0 = ∫ s in (0 : ℝ)..t, flux s) :
+    ContinuousOn b (Set.Icc 0 T) ∧
+      ∀ t ∈ Set.Ioo (0 : ℝ) T, HasDerivAt b (flux t) t := by
+  obtain ⟨F, hFc, hFeq, hFd⟩ := continuation_primitive hT hc
+  have heq (t : ℝ) (ht : t ∈ Set.Icc 0 T) : b t = F t + b 0 := by
+    rw [hFeq t ht]
+    exact sub_eq_iff_eq_add.mp (hid t ht)
+  refine ⟨(hFc.add continuous_const).continuousOn.congr heq, ?_⟩
+  intro t ht
+  have hlocal : b =ᶠ[𝓝 t] (fun s => F s + b 0) := by
+    filter_upwards [isOpen_Ioo.mem_nhds ht] with s hs
+    exact heq s ⟨hs.1.le, hs.2.le⟩
+  exact ((hFd t ht).add_const (b 0)).congr_of_eventuallyEq hlocal
+
 end EAS
+
+#print axioms EAS.origin_regular_of_integrated_flux
