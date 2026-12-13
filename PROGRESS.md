@@ -10,9 +10,10 @@ El último manuscrito pegado por el usuario incluye teoría local Sobolev para
 todo 0<sigma<n. El contraste detallado está en `MANUSCRIPT_AUDIT.md`.
 Las afirmaciones de coincidencia anteriores se refieren al núcleo clásico
 a priori; aún falta el puente desde la clase de Sobolev actual.
-No están formalizados el principio máximo global de velocidad, las cotas
-Sobolev de construcción, el criterio PDE completo de continuación ni los
-ejemplos gaussianos. El porcentaje de E corresponde a la cota a priori,
+Ya se han incorporado el principio máximo inviscido de velocidad y los
+ejemplos gaussianos con su umbral Gamma y su aplicación a priori.
+Quedan las cotas Sobolev de construcción y el criterio PDE de continuación.
+El porcentaje anterior de E correspondía a la cota a priori,
 no a todas las conclusiones de thm:pointwise del manuscrito actual.
 
 ## Resultado principal verificado
@@ -33,7 +34,7 @@ sigue siendo una tarea independiente de D.
 
 ## Comprobación reproducible
 
-La compilación conjunta más reciente pasó con `Build completed successfully (9215 jobs)`,
+La compilación conjunta más reciente pasó con `Build completed successfully (9226 jobs)`,
 incluidos el auxiliar escalar/vectorial C_b^1 y los enlaces variacionales de C (13 de diciembre).
 Los resultados principales auditados con `#print axioms` usan solamente
 `propext`, `Classical.choice` y `Quot.sound`; no se añaden axiomas de EDP.
@@ -183,5 +184,32 @@ la versión con viscosidad del lema mass-maximum del manuscrito queda en D.
 
 Compilación completa: Build completed successfully (9220 jobs).
 Los axiomas impresos son solamente los tres estándar.
-Los ejemplos gaussianos están en desarrollo separado; no contarlos aún
-como verificados por esta compilación.
+El punto del principio máximo quedó guardado en el commit 4a715c2.
+La incorporación posterior de los ejemplos se describe a continuación.
+
+## E · Ejemplos gaussianos (nuevo)
+
+Se construyen los datos del manuscrito para n=d+1, 0<sigma<n:
+- rho0=pi^(-n/2)*exp(-norm(x)^2), positiva, suave, acotada y de masa uno.
+- u0=(-lambda*x0,c1*x1,...)*exp(-norm(x)^2), suave y acotada.
+- Todos los momentos polinomiales de rho0 y u0 son integrables.
+- Paridades y signo transversal; derivada longitudinal genuina -lambda.
+- Convolución singular exacta Gamma((n-sigma)/2)/Gamma(n/2).
+- La velocidad genera todo el espacio si lambda,cj>0.
+- Los coeficientes transversales distintos rompen covariancia bajo un
+  cuarto de vuelta que se demuestra isométrico.
+
+GaussianBlowup.time_bound y lifespan_le aplican la cota explícita
+1/(lambda-Gamma((n-sigma)/2)/Gamma(n/2)) a soluciones clásicas dadas.
+GaussianExamples.exists_data proporciona coeficientes positivos y distintos
+con compresión inicial exactamente -1, sin asumir la existencia de datos.
+
+No se ha construido una solución local para estos datos: D permanece
+pendiente, junto al puente formal de pertenencia Sobolev/Schwartz y al
+criterio de continuación que dará la divergencia de integral del gradiente.
+No se ha modificado PDEAtlas ni se han lanzado trabajos IFCA en este tramo.
+
+Verificación final del principio máximo y los ejemplos:
+Build completed successfully (9226 jobs). Se auditan todos los lemas nuevos
+junto con los resultados principales previos de A, C y E: 50 declaraciones.
+El desarrollo sigue usando Lean/Mathlib 4.35.0 y no añade axiomas de EDP.

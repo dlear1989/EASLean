@@ -34,7 +34,7 @@ no certifica por sí sola todas las demostraciones informales del manuscrito.
 | lem:alignment-full | Integrabilidad y cota Linf: AlignmentIntegrability, AlignmentContinuity.abs_bound. Cota dotH^{m+1} pendiente. |
 | lem:alignment-derivatives | Cotas de primeras derivadas coordenadas: AlignmentGradientBound. La formulación en espacios débiles W1inf y la cota global completa de segundas derivadas del artículo no están ensambladas. |
 | lem:alignment-pointwise | Fórmula e integrabilidad de las derivadas coordenadas: AlignmentIntegrability, AlignmentDerivativeLimit, AlignmentGradient. Continuidad del gradiente: AlignmentGradientContinuity. Auxiliar de derivada completa C_b^1 VERIFICADO: AlignmentCbOne y AlignmentVectorCbOne (incluye fórmula coordenada y cotas de operador). Falta puente de Sobolev. |
-| lem:mass-maximum | Conservación de masa desde EDP: ClassicalMass.conserved. No se ha encontrado un principio máximo global de velocidad derivado de Solution. |
+| lem:mass-maximum | Conservación de masa desde EDP: ClassicalMass.conserved. ClassicalVelocityMaximum.antitoneOn e initial_bound prueban el principio máximo inviscido y la monotonía desde Solution y rho inicial no negativa, sin simetrías. La versión viscosa del lema queda pendiente en D. |
 | lem:density-Sobolev | Estimación H^m no formalizada. D. |
 | lem:velocity-Sobolev | Estimación homogénea dotH^{m+1} no formalizada. D. |
 | lem:density-gradient-L1 | Regular da la propiedad W11 como hipótesis; no demuestra la estimación evolutiva W11 del artículo. D. |
@@ -45,8 +45,8 @@ no certifica por sí sola todas las demostraciones informales del manuscrito.
 | lem:symmetry-flow | ClassicalInitialSign.parity, ClassicalOriginConditions.from_initial, ClassicalHalfSpaceHomeomorph y ClassicalSymmetryDerivatives.off_diagonal_zero: simetrías, invariancia/sobreyectividad, u(0)=0 y derivadas cruzadas nulas. Puente Sobolev pendiente. |
 | lem:outward-sign | ClassicalInitialSign.outward_sign deriva signo desde datos iniciales mediante unicidad, reflexión, Duhamel, ínfimo y Grönwall. No supone que el ínfimo se alcance. B cerrado en clase clásica. |
 | lem:origin-identities | ClassicalOriginDensity, ClassicalOriginVelocity, ClassicalBlockA y OriginCancellation derivan identidades en el origen y cancelación. Derivadas temporales interiores y continuidad hasta extremos; no se presupone intercambio de derivadas mixtas. A. |
-| thm:pointwise | ClassicalBlowup.compression/time_bound/lifespan_le dan la compresión y cota recíproca de vida bajo existencia clásica compacta. No construyen la solución maximal Sobolev, ni prueban aún sus conclusiones adicionales de divergencia de integral del gradiente y principio máximo de velocidad. |
-| Ejemplos suaves finales | La construcción y evaluación explícita de los datos gaussianos del artículo no están formalizadas como resultados en EASLean. |
+| thm:pointwise | ClassicalBlowup.compression/time_bound/lifespan_le dan la compresión y cota recíproca de vida bajo existencia clásica compacta. No construyen la solución maximal Sobolev, La cota uniforme de velocidad se prueba ahora en ClassicalVelocityMaximum; aún no se demuestra la divergencia de la integral temporal del gradiente, que requiere el criterio PDE de continuación de D. |
+| Ejemplos suaves finales | GaussianData y GaussianRegularity construyen los datos exactos, prueban suavidad, acotación, masa uno, positividad, simetrías, signo y momentos polinomiales finitos. GaussianRadialIntegral y convolution_eq_gamma calculan la constante Gamma. GaussianGeometry prueba que la velocidad genera todo el espacio y rompe covariancia bajo un cuarto de vuelta isométrico si los coeficientes difieren. GaussianBlowup da la cota explícita a priori y GaussianExamples.exists_data construye compresión inicial -1. La pertenencia formal a los espacios Sobolev/Schwartz y la construcción de la solución siguen pendientes en el enlace con D. |
 
 ## Hipótesis iniciales y alcance de E
 
@@ -91,3 +91,27 @@ La auditoría específica de axiomas incluye todos los lemas nuevos y los
 resultados principales anteriores de unicidad, reflexión, signo y vida.
 Se conserva la distinción entre solución clásica dada y existencia Sobolev.
 No se ha cambiado el entorno PDEAtlas ni se han lanzado trabajos remotos.
+
+## E: principio máximo y ejemplos (actualización)
+
+Se demuestra la monotonía del supremo uniforme real de velocidad entre
+tiempos arbitrarios por características y proyecciones lineales; no se
+supone que se alcance un máximo espacial. La densidad inicialmente no
+negativa es suficiente; no se exigen paridades ni regularidad W11 extra.
+El lema con viscosidad del manuscrito requiere una interfaz distinta de
+Solution y se deja para D.
+
+La familia gaussiana coincide exactamente con la normalización pi^(-n/2)
+del manuscrito. Se ha evaluado la integral singular con integración radial
+y Gamma, y se ha conectado la compresión inicial con la cota de vida finita.
+La existencia de datos no se confunde con existencia de soluciones.
+Los momentos de todas las potencias de la norma son integrables; esto no
+se presenta como una formalización completa del espacio de Schwartz ni
+de las inclusiones Sobolev de sus derivadas de todos los órdenes.
+
+Verificación de esta actualización: lake build EAS terminó con
+Build completed successfully (9226 jobs). Auditoría de 50 declaraciones,
+incluidos todos los lemas nuevos del principio máximo y los ejemplos.
+Los resultados principales son ClassicalVelocityMaximum.antitoneOn,
+GaussianData.convolution_eq_gamma, GaussianGeometry.span_range_velocity,
+GaussianExamples.exists_data y GaussianBlowup.lifespan_le.

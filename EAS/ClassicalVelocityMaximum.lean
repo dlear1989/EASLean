@@ -73,7 +73,21 @@ theorem antitoneOn {d : ℕ} {T σ : ℝ} {hT : 0 ≤ T}
   intro s hs t ht hst
   exact norm_le_from sol hσ hdim hρinit hs t ⟨hst, ht.2⟩
 
+/-- The article's initial-time bound in the actual compact-interval fields. -/
+theorem initial_bound {d : ℕ} {T σ : ℝ} {hT : 0 ≤ T}
+    (sol : EAS.ClassicalInterval.Solution d T hT σ)
+    (hσ : 0 ≤ σ) (hdim : σ < (d : ℝ) + 1)
+    (hρinit : ∀ x, 0 ≤ sol.fields.density ⟨0, le_rfl, hT⟩ x)
+    (t : Icc (0 : ℝ) T) :
+    ‖sol.fields.velocity t‖ ≤ ‖sol.fields.velocity ⟨0, le_rfl, hT⟩‖ := by
+  have h := norm_le_from sol hσ hdim hρinit ⟨le_rfl, hT⟩ t t.property
+  simpa only [EAS.ClassicalDensityCharacteristics.velocity,
+    EAS.ClassicalInterval.extend_of_mem hT _ t.property,
+    EAS.ClassicalInterval.extend_of_mem hT _ ⟨le_rfl, hT⟩] using h
+
 end EAS.ClassicalVelocityMaximum
 
 #print axioms EAS.ClassicalVelocityMaximum.norm_le_from
 #print axioms EAS.ClassicalVelocityMaximum.antitoneOn
+
+#print axioms EAS.ClassicalVelocityMaximum.initial_bound

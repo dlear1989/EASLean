@@ -166,3 +166,10 @@ import EAS.VectorAlignment
 import EAS.GlobalAlignmentSign
 import EAS.VelocityMaximum
 import EAS.ClassicalVelocityMaximum
+
+import EAS.GaussianRadialIntegral
+import EAS.GaussianData
+import EAS.GaussianRegularity
+import EAS.GaussianGeometry
+import EAS.GaussianBlowup
+import EAS.GaussianExamples
