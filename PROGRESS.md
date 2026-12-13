@@ -4,6 +4,17 @@ Actualización: 13 de diciembre de 2026. **Lean y Mathlib 4.35.0**.
 Base del teorema a priori: commit local `13cfce7`, sobre `152fdaa` y la referencia `7296993`.
 La subida a GitHub sigue pendiente de autenticación; los fuentes están en el portátil.
 
+## Referencia actual y alcance
+
+El último manuscrito pegado por el usuario incluye teoría local Sobolev para
+todo 0<sigma<n. El contraste detallado está en `MANUSCRIPT_AUDIT.md`.
+Las afirmaciones de coincidencia anteriores se refieren al núcleo clásico
+a priori; aún falta el puente desde la clase de Sobolev actual.
+No están formalizados el principio máximo global de velocidad, las cotas
+Sobolev de construcción, el criterio PDE completo de continuación ni los
+ejemplos gaussianos. El porcentaje de E corresponde a la cota a priori,
+no a todas las conclusiones de thm:pointwise del manuscrito actual.
+
 ## Resultado principal verificado
 
 `EAS.ClassicalBlowup.lifespan_le` demuestra la cota del tiempo de vida
@@ -110,7 +121,8 @@ DensityL1.lean sobre PDEAtlas `69b65dd04186182aa355898ce14a82f2ba3a8834`.
 
 **Verificado el teorema a priori de tiempo de vida finito.**
 
-Las entradas de `ClassicalBlowup` coinciden con la formulación del manuscrito:
+Las entradas clásicas de `ClassicalBlowup` coinciden con las condiciones
+de simetría y compresión del manuscrito (puente Sobolev aún pendiente):
 solución en la clase clásica, rho inicial no negativa y par en cada coordenada,
 velocidad inicial impar en su propia coordenada y par en las otras,
 signo transversal inicial y compresión inicial negativa.
@@ -119,8 +131,9 @@ la fórmula `reflectCoord_apply` da exactamente las paridades por componentes.
 Lean usa n=d+1 e índice longitudinal 0; los transversales son j.succ.
 El artículo con n>=2 se obtiene tomando d>=1.
 
-No hay hipótesis adicional pendiente de unicidad, flujo o estimaciones de
-fuente en este resultado. Las interfaces condicionales anteriores siguen
+Dentro de la interfaz clásica no queda una hipótesis adicional de unicidad,
+flujo o estimaciones de fuente en este resultado. La existencia de esa
+solución y su construcción desde los datos Sobolev corresponden a D. Las interfaces condicionales anteriores siguen
 existiendo como lemas reutilizables; el punto de entrada final es
 `ClassicalBlowup`, no `ClassicalInitialBlowup`.
 
