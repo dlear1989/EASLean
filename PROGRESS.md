@@ -33,7 +33,7 @@ sigue siendo una tarea independiente de D.
 
 ## Comprobación reproducible
 
-La compilación conjunta más reciente pasó con `Build completed successfully (9207 jobs)`,
+La compilación conjunta más reciente pasó con `Build completed successfully (9215 jobs)`,
 incluidos el auxiliar escalar/vectorial C_b^1 y los enlaces variacionales de C (13 de diciembre).
 Los resultados principales auditados con `#print axioms` usan solamente
 `propext`, `Classical.choice` y `Quot.sound`; no se añaden axiomas de EDP.
@@ -104,17 +104,26 @@ Verificados:
   velocidad nulas en el origen desde las simetrías iniciales.
 - Distorsión de volumen y transporte L1 mediante flujo bi-Lipschitz.
 
-Avance: `MatrixLiouville.det_hasDerivAt` y `.det_eq_exp_integral` prueban
-la ecuación del determinante y su fórmula exponencial para M'=A*M, sin
-suponer invertibilidad. `ClassicalVariationalDensity.density_times_det`
-conecta esa matriz con la EDP de densidad a lo largo de características.
-Estos lemas todavía requieren una matriz solución de la ecuación variacional.
+El jacobiano solicitado está VERIFICADO: `ClassicalJacobian.exists_flow`
+parte únicamente de `ClassicalInterval.Solution`, construye un flujo
+biyectivo con la ODE real, y demuestra para todos los puntos y tiempos:
 
-Pendiente: construir esa matriz e identificarla con la derivada del flujo;
-dependencia diferenciable respecto a la partícula inicial,
-jacobiano exacto y la identidad puntual rho(X)*det(DX)=rho_inicial.
-No se afirma que el flujo sea ya un difeomorfismo C1. Esos resultados
-auxiliares no han sido necesarios para el teorema a priori de E.
+- Diferenciabilidad respecto a la partícula inicial.
+- det(D_a X(t,a)) = exp(integral de div u(s,X(s,a))).
+- det(D_a X)>0 y rho(t,X(t,a))*det(D_a X)=rho(0,a).
+
+La derivada es fderiv genuina. `ClassicalDifferentiableFlow.exists_flow`
+la identifica mediante `HasFDerivAt` con una solución construida de la
+ecuación variacional; `ClassicalVariationalFlow.exists_variation` y
+`FiniteLinearODE.exists_solution` construyen esa solución en todo el
+intervalo compacto. `LinearPiODE` usa un recorte coordenado, Picard–Lindelöf
+y Grönwall; `FlowFrechetCriterion` controla el resto cuadrático real.
+`FlowDerivativeMatrix` representa DX en la base euclídea canónica.
+`MatrixLiouville` prueba Jacobi sin suponer previamente invertibilidad.
+
+No se afirma aquí continuidad de DX en la partícula inicial ni una interfaz
+completa de difeomorfismo C1. El enlace desde los espacios Sobolev del
+manuscrito a la solución clásica de entrada sigue pendiente en D.
 
 ## D · Existencia local y continuación
 
@@ -146,7 +155,9 @@ existiendo como lemas reutilizables; el punto de entrada final es
 ## Orden para retomar
 
 1. Auxiliar global clásico C_b^1 de A completado.
-2. Completar diferenciabilidad del flujo y jacobiano exacto de C.
+2. Diferenciabilidad del flujo y jacobiano exacto de C completados.
+   Opcional: continuidad de la derivada en la partícula e interfaz C1.
+   El puente Sobolev y la construcción local siguen en D, al final.
 3. Mantener el teorema a priori E como referencia ya compilada.
 4. Después abordar existencia local de D en su entorno separado.
 

@@ -151,3 +151,12 @@ import EAS.AlignmentCbOne
 import EAS.AlignmentVectorCbOne
 import EAS.MatrixLiouville
 import EAS.ClassicalVariationalDensity
+
+import EAS.LinearPiODE
+import EAS.FiniteLinearODE
+import EAS.SpatialTaylorRemainder
+import EAS.FlowFrechetCriterion
+import EAS.ClassicalVariationalFlow
+import EAS.FlowDerivativeMatrix
+import EAS.ClassicalDifferentiableFlow
+import EAS.ClassicalJacobian

@@ -2,7 +2,7 @@
 
 Referencia: *Finite-Time Breakdown for the Multidimensional Euler–Alignment System with Weakly Singular Kernels*, último texto adjuntado por el usuario. SHA256: `7eb7cc77eba494f1ebf3935f726c8aaac09d18e46e1bd5f372de04c7a65045d1`.
 La referencia anterior de Downloads no debe usarse para definir el alcance.
-Auditoría de enunciados, interfaces y dependencias del código en `0ae6ad1`;
+Auditoría de enunciados, interfaces y dependencias del código desde `0ae6ad1`, actualizada tras cerrar el auxiliar de A y el jacobiano de C;
 no certifica por sí sola todas las demostraciones informales del manuscrito.
 
 ## Dominio, ecuaciones y espacios
@@ -40,7 +40,7 @@ no certifica por sí sola todas las demostraciones informales del manuscrito.
 | lem:density-gradient-L1 | Regular da la propiedad W11 como hipótesis; no demuestra la estimación evolutiva W11 del artículo. D. |
 | cor:common-apriori-bound | La cota común Sobolev completa aún no está deducida de la EDP. D. |
 | Construcción local y unicidad | Construcción por regularización y límite pendiente. Unicidad en la interfaz clásica: ClassicalUniqueness.equal/unique, con Regular. |
-| Transporte, fórmula de flujo | ClassicalTransportFlow.exists_flow, ClassicalDensityCharacteristics y ClassicalStrictPositivity: flujo real bi-Lipschitz y transporte exponencial. MatrixLiouville prueba la fórmula de Liouville y ClassicalVariationalDensity la conservación por determinante de una matriz variacional. Densidad por determinante real DX pendiente: falta construir e identificar DX. C. |
+| Transporte, fórmula de flujo | ClassicalTransportFlow.exists_flow, ClassicalDensityCharacteristics y ClassicalStrictPositivity: flujo real bi-Lipschitz y transporte exponencial. ClassicalJacobian.exists_flow construye el flujo y su derivada genuina, prueba determinante positivo igual a exp(integral div u), y rho(t,X)*det(DX)=rho0. No hay matriz variacional ni sobreyectividad como hipótesis adicional. La continuidad de DX respecto al punto inicial y una interfaz explícita de difeomorfismo C1 no se afirman aquí. |
 | thm:local-full-range | No formalizado como teorema de existencia Sobolev. Continuation contiene Grönwall abstracto con estimaciones como hipótesis; no equivale al criterio PDE de continuación. D. |
 | lem:symmetry-flow | ClassicalInitialSign.parity, ClassicalOriginConditions.from_initial, ClassicalHalfSpaceHomeomorph y ClassicalSymmetryDerivatives.off_diagonal_zero: simetrías, invariancia/sobreyectividad, u(0)=0 y derivadas cruzadas nulas. Puente Sobolev pendiente. |
 | lem:outward-sign | ClassicalInitialSign.outward_sign deriva signo desde datos iniciales mediante unicidad, reflexión, Duhamel, ínfimo y Grönwall. No supone que el ínfimo se alcance. B cerrado en clase clásica. |
@@ -72,8 +72,9 @@ Sobolev y conclusiones cuya formalización queda pendiente.
 ## Orden y verificación
 
 1. COMPLETADO: auxiliar clásico C_b^1 de A sin pedir continuidad extra a rho.
-2. C: derivada en dato inicial, ecuación variacional, determinante DX y
-   rho(t,X)*det(DX)=rho0.
+2. COMPLETADO: C, derivada en dato inicial, ecuación variacional, determinante DX y
+   rho(t,X)*det(DX)=rho0. Ver ClassicalJacobian.exists_flow.
+   El resultado no presupone existencia de la derivada ni de la matriz variacional.
 3. Mantener el núcleo B/E verificado y registrar los enlaces de Sobolev.
 4. D al final, incluyendo los resultados Sobolev y continuación anteriores.
 
@@ -81,3 +82,12 @@ El experimento PDEAtlas/Lean 4.36.0 sigue separado de EASLean/Lean 4.35.0.
 IFCA 2590273 (aproximación L1) está completado según confirmación del usuario;
 no se han leído nuevos registros remotos durante esta auditoría.
 Compilar cada módulo nuevo, auditar #print axioms y después lake build EAS.
+
+## Comprobación tras el cierre de A y del jacobiano de C
+
+`lake build EAS`: Build completed successfully (9215 jobs), Lean 4.35.0.
+Se han incorporado 14 módulos Lean en este tramo, todos importados en EAS.lean.
+La auditoría específica de axiomas incluye todos los lemas nuevos y los
+resultados principales anteriores de unicidad, reflexión, signo y vida.
+Se conserva la distinción entre solución clásica dada y existencia Sobolev.
+No se ha cambiado el entorno PDEAtlas ni se han lanzado trabajos remotos.
