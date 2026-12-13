@@ -1,7 +1,7 @@
 # Estado de EASLean
 
 Actualización: 13 de diciembre de 2026. **Lean y Mathlib 4.35.0**.
-Punto anterior: commit local `152fdaa`, sobre la referencia `7296993`.
+Base del teorema a priori: commit local `13cfce7`, sobre `152fdaa` y la referencia `7296993`.
 La subida a GitHub sigue pendiente de autenticación; los fuentes están en el portátil.
 
 ## Resultado principal verificado
@@ -22,7 +22,8 @@ sigue siendo una tarea independiente de D.
 
 ## Comprobación reproducible
 
-La compilación conjunta pasó con `Build completed successfully (9198 jobs)`.
+La compilación conjunta más reciente pasó con `Build completed successfully (9201 jobs)`,
+incluidos los tres nuevos módulos analíticos de A (13 de diciembre).
 Los resultados principales auditados con `#print axioms` usan solamente
 `propext`, `Classical.choice` y `Quot.sound`; no se añaden axiomas de EDP.
 `lake-manifest.json` fija las revisiones exactas de las dependencias.
@@ -42,6 +43,17 @@ de los datos iniciales mediante `ClassicalOriginConditions.from_initial`.
 
 Queda un empaquetado auxiliar global del enunciado de alineación en C_b^1.
 Las derivadas y cotas concretas usadas en el teorema principal están probadas.
+
+Avance adicional verificado: `RegularizedKernelContinuity` identifica la
+derivada de Frechet del núcleo regularizado y prueba su continuidad y cota.
+`RegularizedAlignmentFrechet.derivative` obtiene la derivada completa de la
+alineación regularizada por diferenciación bajo integral, con densidad L1
+y velocidad diferenciable y acotada con derivada uniformemente acotada.
+`AlignmentGradientContinuity.continuous` prueba continuidad del gradiente
+coordenado singular para densidad L1 y Linf, incluso con signo.
+Los tres módulos compilaron conjuntamente (9071 jobs), con axiomas estándar.
+Falta identificar las componentes de la derivada regularizada, pasar al
+límite en norma de operadores y empaquetar el resultado global C_b^1.
 
 ## B · Reflexiones y signo transversal
 

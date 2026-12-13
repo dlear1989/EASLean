@@ -139,3 +139,7 @@ import EAS.ClassicalMass
 import EAS.ClassicalStrictPositivity
 import EAS.ClassicalSymmetryDerivatives
 import EAS.WeakMassConservation
+
+import EAS.RegularizedKernelContinuity
+import EAS.RegularizedAlignmentFrechet
+import EAS.AlignmentGradientContinuity
