@@ -177,3 +177,5 @@ import EAS.GaussianExamples
 import EAS.VariationalContinuity
 import EAS.VariationalInvertibility
 import EAS.ClassicalC1Flow
+
+import EAS.HeatTimeFactor

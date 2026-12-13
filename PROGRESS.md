@@ -34,7 +34,7 @@ sigue siendo una tarea independiente de D.
 
 ## Comprobación reproducible
 
-La compilación conjunta más reciente pasó con `Build completed successfully (9226 jobs)`,
+La compilación conjunta más reciente pasó con `Build completed successfully (9230 jobs)`,
 incluidos el auxiliar escalar/vectorial C_b^1 y los enlaces variacionales de C (13 de diciembre).
 Los resultados principales auditados con `#print axioms` usan solamente
 `propext`, `Classical.choice` y `Quot.sound`; no se añaden axiomas de EDP.
@@ -226,3 +226,21 @@ La dimensión finita y el teorema inverso proporcionan regularidad de la inversa
 Compilación completa correcta: 9229 tareas. Axiomas principales: los tres estándar.
 D comienza por la construcción viscosa del manuscrito; no se ha construido
 ni se ha cambiado de versión Lean. PDEAtlas sigue en entorno separado.
+
+## D · Primer auxiliar de la construcción viscosa
+
+HeatTimeFactor.integral: integral_0^t [eps*(t-s)]^(-1/2)=2*sqrt(t/eps).
+HeatTimeFactor.exists_contraction_time: para eps>0 y constante finita C,
+existe T>0 con C*(T+sqrt(T/eps))<1/2. Son auxiliares verificados de la
+construcción del manuscrito; no prueban por sí solos existencia de la EDP.
+
+La auditoría inicial de bibliotecas y el orden exacto de construcción están
+en BLOCK_D_PLAN.md. PDEAtlas (4.36.0) permanece separado de EASLean (4.35.0).
+Se ha revisado el teorema público Meyers–Serrin y la documentación de calor;
+no se han integrado dependencias externas ni se han auditado aún sus
+estimaciones en las cuatro normas simultáneas de nuestro punto fijo.
+El siguiente paso es recuperar el lote IFCA D-molif-L1-2590273 completo,
+leer DensityL1.lean y sus registros y reproducir su auditoría fijando revisión.
+No se han lanzado compilaciones IFCA en este tramo.
+
+Verificación final de C1 y primer auxiliar D: 9230 tareas correctas.

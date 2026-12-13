@@ -118,3 +118,7 @@ GaussianExamples.exists_data y GaussianBlowup.lifespan_le.
 
 C completado también como difeomorfismo C1 por tiempo: ClassicalC1Flow.exists_flow.
 Build completed successfully (9229 jobs); axiomas auditados estándar.
+
+D iniciado con HeatTimeFactor (factor de calor y elección temporal de contracción).
+No se afirma existencia local; siguiente paso y bibliotecas en BLOCK_D_PLAN.md.
+Verificación conjunta más reciente: Build completed successfully (9230 jobs).
