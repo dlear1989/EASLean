@@ -28,6 +28,7 @@ theorem integrable_pullback {d : ℕ} {t : ℝ} {K : ℝ≥0}
     have hp : 0 ≤ (∫ x, |g s (e s x)|) := integral_nonneg (fun x => abs_nonneg _)
     simpa only [Real.norm_eq_abs, abs_of_nonneg hp] using h
 
+set_option maxHeartbeats 800000 in
 /-- The L1 estimate for an integrated transport equation with zero initial
 data. It follows from Fubini and the actual volume bounds, without a
 Jacobian or an assumed volume-preserving flow. -/
@@ -67,8 +68,10 @@ theorem norm_integral_le {d : ℕ} {t : ℝ} {K : ℝ≥0} (ht : 0 ≤ t)
     rw [intervalIntegral.integral_of_le ht, intervalIntegral.integral_of_le ht, ← integral_const_mul]
     apply integral_mono_ae hg.norm.integral_prod_left (htime.const_mul C)
     filter_upwards [ae_restrict_mem measurableSet_Ioc] with s hs
-    exact EAS.BiLipschitzIntegral.integral_comp_le (e s) (hback s ⟨hs.1.le, hs.2⟩)
+    change (∫ a, |g s (e s a)|) ≤ C * ∫ x, |g s x|
+    have hx := EAS.BiLipschitzIntegral.integral_comp_le (e s) (hback s ⟨hs.1.le, hs.2⟩)
       (hi s hs).norm (fun x => norm_nonneg (g s x))
+    simpa only [Real.norm_eq_abs,C] using hx
   calc
     _ ≤ C * (C * ∫ s in (0 : ℝ)..t, ∫ x, |g s x|) :=
       hfirst.trans (mul_le_mul_of_nonneg_left (hsecond.trans hthird) hC)

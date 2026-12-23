@@ -3,6 +3,8 @@ import EAS.AlignmentContinuity
 
 namespace EAS.HalfSpaceKernelIdentity
 
+set_option maxHeartbeats 3200000
+
 open MeasureTheory Set
 open scoped BoundedContinuousFunction
 
@@ -85,15 +87,15 @@ theorem alignment_eq_reflected (j : Fin (d + 1)) {σ M : ℝ}
   have hgs : Integrable gs := by
     have hi := (hfk.sub hfr).mul_bdd v.continuous.aestronglyMeasurable
       (Filter.Eventually.of_forall (fun y => v.norm_coe_le_norm y))
-    convert hi using 1
-    funext y
+    refine hi.congr (Filter.Eventually.of_forall ?_)
+    intro y
     simp only [gs, fk, k, l, heven, Pi.sub_apply]
     ring
   have hAsplit : EAS.AlignmentIntegrability.alignment σ ρ v x.val =
       ∫ y : EAS.HalfSpaceKernelSource.Positive j, gp y.val
         ∂EAS.HalfSpaceKernelSource.halfSpaceVolume j := by
     rw [integral_halfspace j gp, hgp, integral_add hfa.integrableOn hfar.integrableOn]
-    exact EAS.ReflectedIntegration.integral_pair j hfa
+    simpa only [fa,k,dist_eq_norm,EAS.AlignmentIntegrability.alignment] using EAS.ReflectedIntegration.integral_pair j hfa
   have hD := damping_eq_convolution j ρ x hσ hdim hρ hM heven
   have hpaired := EAS.paired_alignment
     (μ := EAS.HalfSpaceKernelSource.halfSpaceVolume j)

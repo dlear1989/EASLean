@@ -59,7 +59,6 @@ theorem integral_pair (j : Fin n) {f : E → ℝ} (hf : Integrable f) :
   have hsets : {y : E | 0 < y j}ᶜ =ᵐ[volume] {y : E | y j < 0} := by
     filter_upwards [hne] with y hy
     simp only [mem_compl_iff, mem_setOf_eq]
-    apply propext
     constructor
     · intro h
       exact lt_of_le_of_ne (le_of_not_gt h) hy

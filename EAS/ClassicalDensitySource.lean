@@ -22,7 +22,7 @@ theorem eval_continuousOn {d : ℕ} {F : Type*} [NormedAddCommGroup F]
   have he : Continuous (fun q : (OriginSpace d →ᵇ F) × OriginSpace d => q.1 q.2) := continuous_eval
   have hp : ContinuousOn (fun p : ℝ × OriginSpace d => (f p.1, p.2))
       ((Icc 0 T) ×ˢ (univ : Set (OriginSpace d))) :=
-    (hf.comp continuous_fst.continuousOn (fun _ hp => hp.1)).prodMk continuous_snd.continuousOn
+    (hf.comp (s := (Icc 0 T) ×ˢ (univ : Set (OriginSpace d))) continuous_fst.continuousOn (fun _ hp => hp.1)).prodMk continuous_snd.continuousOn
   exact he.comp_continuousOn hp
 
 /-- The classical density source is jointly continuous on the time
@@ -63,7 +63,7 @@ theorem divergence_eq {d : ℕ}
     have hp := (hρ y).mul (hcoord j)
     change HasFDerivAt (fun z => ρ z * (u z) j) _ y at hp
     rw [hp.fderiv]
-    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+    simp only [add_apply, ContinuousLinearMap.smul_apply,
       ContinuousLinearMap.comp_apply, PiLp.proj_apply, smul_eq_mul]
     ring
   simp_rw [hprod]

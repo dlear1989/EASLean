@@ -50,7 +50,7 @@ theorem compression {d : ℕ} {σ T r L : ℝ} (hT : 0 ≤ T) (hσ : 0 < σ)
     ((ha.pow 2).neg.sub (hb.mul ha)).add (continuousOn_const.mul (hc 0))
   have hflux : ContinuousOn (fun s => -σ * ∑ j : Fin (d + 1),
       EAS.OriginAssembly.coordinateFlux σ (ρ s) (u s) j) (Icc 0 T) :=
-    continuousOn_const.mul (continuousOn_finsetSum _ (fun j _ => hc j))
+    continuousOn_const.mul (continuousOn_finsetSum Finset.univ (fun j _ => hc j))
   exact EAS.OriginAssembly.compression_from_integrated_equations hT hσ.le hr
     (fun s => ρ s) u a F hV hsource hF hLip hD hVelocity hρpos hout hzero hflux
     (EAS.OriginDensityEvolution.integrated_on hσ hdim bounds hweak)

@@ -40,12 +40,12 @@ theorem nonneg {X : Type*} [TopologicalSpace X] [Nonempty X] {T C : ℝ}
     EAS.TrajectoryWeight.damping_primitive_mono (hbc a) (hb a)
   have hCm : ContinuousOn (fun s => C * m s) (Icc 0 T) := continuousOn_const.mul hmc
   have hlower (t : ℝ) (ht : t ∈ Icc 0 T) : (∫ s in (0 : ℝ)..t, C * m s) ≤ m t := by
-    have hi : IntervalIntegrable (fun s => C * m s) volume 0 t := (hCm.mono (fun s hs => ⟨hs.1, hs.2.trans ht.2⟩)).intervalIntegrable_of_Icc ht.1
+    have hi : IntervalIntegrable (fun s => C * m s) volume 0 t := (hCm.mono (Icc_subset_Icc_right ht.2)).intervalIntegrable_of_Icc ht.1
     have hpoint (x : X) : (∫ s in (0 : ℝ)..t, C * m s) ≤ q t x := by
       obtain ⟨a, rfl⟩ := honto t ht x
       have hwc : ContinuousOn (fun s => Real.exp (B a s - B a t) * (C * m s)) (Icc 0 T) :=
         (Real.continuous_exp.comp_continuousOn ((hBc a).sub continuousOn_const)).mul hCm
-      have hw : IntervalIntegrable (fun s => Real.exp (B a s - B a t) * (C * m s)) volume 0 t := (hwc.mono (fun s hs => ⟨hs.1, hs.2.trans ht.2⟩)).intervalIntegrable_of_Icc ht.1
+      have hw : IntervalIntegrable (fun s => Real.exp (B a s - B a t) * (C * m s)) volume 0 t := (hwc.mono (Icc_subset_Icc_right ht.2)).intervalIntegrable_of_Icc ht.1
       have hrem := EAS.HalfSpaceSignPropagation.remove_damping_lower ht.1 hC
         (fun s _ => hmn s)
         (fun s hs => (EAS.TrajectoryWeight.weight_bounds

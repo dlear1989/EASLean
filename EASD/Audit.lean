@@ -1,0 +1,2874 @@
+import EASD.InteriorDomain
+import EASD.InteriorCriterion
+import EASD.InteriorExtend
+import EASD.InteriorForce
+import EASD.InteriorJoint
+import EASD.InteriorGradient
+import EASD.InteriorPath
+import EASD.GaussianState
+import EASD.GaussianSchwartz
+import EASD.SchwartzState
+import EASD.ArticleGradient
+import EASD.ArticleCompression
+import EASD.MaximalConservation
+import EASD.MaximalFormula
+import EASD.MaximalTransport
+import EASD.MaximalTrack
+import EASD.ArticlePointwise
+import EASD.ArticleInitial
+import EASD.CharacteristicPositive
+import EASD.CharacteristicDensity
+import EASD.CharacteristicJoint
+import EASD.CharacteristicChain
+import EASD.CharacteristicFlow
+import EASD.IntervalBreakdown
+import EASD.IntervalBound
+import EASD.IntervalRegular
+import EASD.IntervalW11
+import EASD.IntervalSolution
+import EASD.IntervalScalar
+import EASD.IntervalFields
+import EASD.IntervalJets
+import EASD.IntervalDensity
+import EASD.IntervalBase
+import EASD.IntervalBounded
+import EASD.IntervalModel
+import EASD.MaximalTheorem
+import EASD.MaximalRegular
+import EASD.MaximalEvolution
+import EASD.MaximalGradient
+import EASD.MaximalFields
+import EASD.MomentGlobal
+import EASD.MomentFatou
+import EASD.MomentLocal
+import EASD.MomentWeight
+import EASD.MomentumConservation
+import EASD.BalanceRestart
+import EASD.MomentumScalar
+import EASD.BalanceFormula
+import EASD.BalanceWeight
+import EASD.BalanceIntegral
+import EASD.BalanceTime
+import EASD.BalanceRate
+import EASD.BalanceCut
+import EASD.MomentumCancel
+import EASD.MomentumPair
+import EASD.HighTheorem
+import EASD.HighCriterion
+import EASD.HighRestart
+import EASD.HighGrowth
+import EASD.HighSum
+import EASD.HighVelocityRow
+import EASD.HighDensityRow
+import EASD.HighQuadratic
+import EASD.HighDensitySource
+import EASD.HighVelocitySource
+import EASD.HighForce
+import EASD.LifeVelocityLocal
+import EASD.LifeRowLocal
+import EASD.LifeCommCap
+import EASD.LifeFieldCap
+import EASD.LifeRowEnergy
+import EASD.LifeSmoothEnergy
+import EASD.LifeRealize
+import EASD.LifeCriterion
+import EASD.LifeHighStep
+import EASD.LifeCoefficient
+import EASD.LifeWeakJac
+import EASD.LifeHighReduce
+import EASD.LifeJacobian
+import EASD.LifeLowUniform
+import EASD.LifeLow
+import EASD.LifeCombined
+import EASD.LifeGronwall
+import EASD.LifeHBound
+import EASD.LifeHInc
+import EASD.LifeHMaterial
+import EASD.LifeForceGap
+import EASD.LifeShiftForce
+import EASD.LifeTranslation
+import EASD.LifePBound
+import EASD.LifePInc
+import EASD.LifeIncrement
+import EASD.LifePCont
+import EASD.LifeVariable
+import EASD.LifeJBound
+import EASD.LifeDQ
+import EASD.LifeLipschitz
+import EASD.LifeRowsCont
+import EASD.LifeRows
+import EASD.LifeCutLimit
+import EASD.LifeCut
+import EASD.LifeAccum
+import EASD.LifeIntegral
+import EASD.LifeGradient
+import EASD.LifeDensity
+import EASD.LifeDamp
+import EASD.LifeJetCont
+import EASD.LifeVelJet
+import EASD.LifeVelEmbed
+import EASD.LifeSup
+import EASD.LifeBlowup
+import EASD.LifeTrace
+import EASD.LifeRate
+import EASD.LifeDomain
+import EASD.LifePositive
+import EASD.LifePropagate
+import EASD.LifeStep
+import EASD.JoinClosed
+import EASD.JoinContinue
+import EASD.JoinSign
+import EASD.JoinSolution
+import EASD.JoinState
+import EASD.JoinEuler
+import EASD.JoinFields
+import EASD.JoinRate
+import EASD.RestartJoin
+import EASD.RestartPath
+import EASD.RestartUniform
+import EASD.UniquePath
+import EASD.UniqueExistence
+import EASD.UniqueCompare
+import EASD.UniqueRegular
+import EASD.UniqueRhoSpace
+import EASD.UniqueGradMass
+import EASD.UniqueVelSpace
+import EASD.UniqueGlobal
+import EASD.UniqueShift
+import EASD.UniqueShort
+import EASD.UniqueInitial
+import EASD.UniqueStep
+import EASD.UniqueMass
+import EASD.UniqueTransport
+import EASD.UniqueRhoMass
+import EASD.UniqueRhoBound
+import EASD.UniqueRhoRate
+import EASD.UniqueVelocity
+import EASD.UniqueSlab
+import EASD.UniqueVelBound
+import EASD.UniqueVelRate
+import EASD.UniqueForce
+import EASD.UniqueControl
+import EASD.UniqueSplit
+import EASD.UniqueDerivative
+import EASD.UniqueIncrement
+import EASD.UniqueVector
+import EASD.UniqueForced
+import EASD.UniqueMaximum
+import EASD.UniqueAlignment
+import EASD.UniqueIntegrand
+import EASD.UniquePower
+import EASD.StrongExistence
+import EASD.StrongClassical
+import EASD.StrongClosedEuler
+import EASD.StrongDiffControl
+import EASD.StrongCutLimit
+import EASD.StrongCutTime
+import EASD.StrongSoftCut
+import EASD.StrongSoftBalance
+import EASD.StrongSoft
+import EASD.StrongDQIntegral
+import EASD.StrongDQLipschitz
+import EASD.StrongDQBound
+import EASD.StrongDQTime
+import EASD.StrongDQ
+import EASD.StrongOneTime
+import EASD.StrongQuotient
+import EASD.StrongL1
+import EASD.StrongVelocityTime
+import EASD.StrongAcceleration
+import EASD.StrongVelocityField
+import EASD.StrongVelocitySource
+import EASD.StrongAdvection
+import EASD.StrongDensityTime
+import EASD.StrongDensityPair
+import EASD.StrongFirst
+import EASD.StrongDensitySource
+import EASD.StrongDensityField
+import EASD.StrongDensityCap
+import EASD.StrongEquation
+import EASD.StrongTransport
+import EASD.StrongAdjointRows
+import EASD.StrongAdjoint
+import EASD.StrongAssembly
+import EASD.StrongRowLimit
+import EASD.StrongSmoothEnergy
+import EASD.StrongDrift
+import EASD.StrongEnergyLimit
+import EASD.StrongPrimitiveEnergy
+import EASD.StrongPrimitive
+import EASD.StrongEnergySlope
+import EASD.StrongVelocityWeak
+import EASD.StrongDensityWeak
+import EASD.StrongWeak
+import EASD.StrongFriedrichs
+import EASD.StrongCoefficient
+import EASD.ViscousJointForce
+import EASD.ViscousBoundedEuler
+import EASD.ViscousStateLimit
+import EASD.ViscousFirstOrder
+import EASD.ViscousFatou
+import EASD.ViscousSobolevLimit
+import EASD.ViscousWeakGraph
+import EASD.ViscousWeakVelocity
+import EASD.ViscousWeakBounds
+import EASD.ViscousInviscid
+import EASD.ViscousWeakLimit
+import EASD.ViscousTestEquation
+import EASD.ViscousDensityEquation
+import EASD.ViscousContinuityTerm
+import EASD.ViscousTestLimit
+import EASD.ViscousWeakIdentification
+import EASD.ViscousVelocityEquation
+import EASD.ViscousTransportLimit
+import EASD.ViscousJointJets
+import EASD.ViscousJointCalculus
+import EASD.ViscousJointLimit
+import EASD.ViscousForceLimit
+import EASD.ViscousForceData
+import EASD.ViscousForceTolerance
+import EASD.ViscousForceEstimate
+import EASD.ViscousForceDifference
+import EASD.ViscousLimitMaximum
+import EASD.ViscousVectorLimit
+import EASD.ViscousGlobalMass
+import EASD.ViscousMassCauchy
+import EASD.ViscousTailDistance
+import EASD.ViscousTightness
+import EASD.ViscousTailMass
+import EASD.ViscousFamilyDrift
+import EASD.ViscousFamilyMass
+import EASD.ViscousSlabDrift
+import EASD.ViscousCutoffDrift
+import EASD.ViscousLocalLimit
+import EASD.ViscousLocalC
+import EASD.ViscousSliceRegularity
+import EASD.ViscousIdentify
+import EASD.ViscousLimitDerivative
+import EASD.ViscousLocalExtraction
+import EASD.ViscousSimultaneous
+import EASD.ViscousVelocityJet
+import EASD.ViscousVectorJet
+import EASD.ViscousScalarJet
+import EASD.ViscousHighJet
+import EASD.ViscousLowJet
+import EASD.ViscousDensityJet
+import EASD.ViscousJointVelocity
+import EASD.ViscousJointDensity
+import EASD.ViscousJointControl
+import EASD.ViscousSpaceControl
+import EASD.ViscousDensityProjection
+import EASD.ViscousSobolevPoint
+import EASD.ViscousWeakModulus
+import EASD.ViscousAscoli
+import EASD.ViscousTimedFamily
+import EASD.ViscousTimeBounds
+import EASD.ViscousProjection
+import EASD.ViscousClosedRate
+import EASD.ViscousDensityBound
+import EASD.ViscousFluxBound
+import EASD.ViscousDensityWord
+import EASD.ViscousVelocityBound
+import EASD.ViscousVelocityRate
+import EASD.ViscousColumns
+import EASD.MildVanishingFamily
+import EASD.MildClassicalLift
+import EASD.MildPointwiseLift
+import EASD.MildTimeExtension
+import EASD.MildOrbitRows
+import EASD.MildPrimitiveRows
+import EASD.MildJointDerivatives
+import EASD.MildSpatialRowsTime
+import EASD.MildTimeBootstrap
+import EASD.MildTimeAlgebra
+import EASD.MildTimeRegular
+import EASD.MildMixedTime
+import EASD.MildTimePath
+import EASD.MildClassicalEquations
+import EASD.MildClassicalTerms
+import EASD.MildEvalTime
+import EASD.MildPointRate
+import EASD.MildAlignmentPoint
+import EASD.MildAlignmentContinuous
+import EASD.MildEvolution
+import EASD.MildRateProjection
+import EASD.MildDensityTest
+import EASD.MildDensitySplit
+import EASD.MildMassRate
+import EASD.MildDensityLap
+import EASD.MildHigherRate
+import EASD.MildRatePath
+import EASD.MildLiftDerivative
+import EASD.MildVelocityEquation
+import EASD.MildVelocityTerms
+import EASD.MildAdvectionTest
+import EASD.MildVelocityTest
+import EASD.MildEasSource
+import EASD.MildMerge
+import EASD.MildAdvectKernel
+import EASD.MildAlignPath
+import EASD.MildAdvectPhysical
+import EASD.MildAdvectPath
+import EASD.MildVelocityRow
+import EASD.MildVelocityMultiply
+import EASD.MildDensityKernel
+import EASD.MildFluxPartial
+import EASD.MildFluxGaussian
+import EASD.MildHeatPartial
+import EASD.MildDensityPhysical
+import EASD.MildDensitySource
+import EASD.MildStateFlux
+import EASD.MildPathProduct
+import EASD.MildFluxComponent
+import EASD.MildStrongKernel
+import EASD.MildStrongHeat
+import EASD.MildScaledHeat
+import EASD.MildForcedHeat
+import EASD.MildHeatLap
+import EASD.MildHeatSource
+import EASD.MildHeatDuhamel
+import EASD.MildLinearDuhamel
+import EASD.MildVolterra
+import EASD.MildTriangle
+import EASD.MildGenerator
+import EASD.MildHeatIntegral
+import EASD.MildScalarHeat
+import EASD.MildFreeOperator
+import EASD.MildGaussianOrbit
+import EASD.MildGaussianTime
+import EASD.MildAllOrders
+import EASD.MildHigherState
+import EASD.MildHigherDensity
+import EASD.MildSpatialRows
+import EASD.MildDerivativePath
+import EASD.MildShiftDerivatives
+import EASD.MildSpatialJoint
+import EASD.MildSpatial
+import EASD.MildStatePoints
+import EASD.MildPointMap
+import EASD.MildShiftSmooth
+import EASD.MildShiftSolution
+import EASD.MildShiftMap
+import EASD.MildMollifiedOrbit
+import EASD.MildObserveExt
+import EASD.MildShiftAverage
+import EASD.MildShiftState
+import EASD.MildShiftSobolev
+import EASD.MildShiftKernel
+import EASD.MildShiftStep
+import EASD.MildTranslate
+import EASD.ViscousStability
+import EASD.ViscousSmoothData
+import EASD.MildFreeMap
+import EASD.MildSmooth
+import EASD.MildLinearSolve
+import EASD.MildWeightedNorm
+import EASD.MildDamping
+import EASD.MildDerivative
+import EASD.MildDuhamelMap
+import EASD.MildPersistence
+import EASD.MildHighGrowth
+import EASD.MildGrowth
+import EASD.MildHighRates
+import EASD.MildHighSize
+import EASD.MildCoefficientSize
+import EASD.MildCoefficients
+import EASD.MildHigher
+import EASD.MildProduct
+import EASD.MildSlab
+import EASD.MildInitialSign
+import EASD.MildGradient
+import EASD.MildVelocityCurve
+import EASD.MildCurves
+import EASD.MildUniformTime
+import EASD.MildRealization
+import EASD.MildExactNorm
+import EASD.ViscousContinuation
+import EASD.MildContinuation
+import EASD.MildGlueSolution
+import EASD.MildRestart
+import EASD.MildHistory
+import EASD.MildGlue
+import EASD.ViscousCommon
+import EASD.MildCommonInterval
+import EASD.MildUnique
+import EASD.MildComparison
+import EASD.MildResidual
+import EASD.MildSegment
+import EASD.MollifiedPair
+import EASD.ViscousPair
+import EASD.ViscousCompatible
+import EASD.PicardJoint
+import EASD.PicardRelated
+import EASD.MollifiedStateLift
+import EASD.MollifiedVelocityLift
+import EASD.MollifiedTop
+import EASD.ViscousMildLocal
+import EASD.AdvectionRegular
+import EASD.AdvectionWeak
+import EASD.AdvectionRows
+import EASD.AdvectionLocal
+import EASD.AdvectionLift
+import EASD.AdvectionBase
+import EASD.HeatAdvection
+import EASD.HeatGainBound
+import EASD.HeatGain
+import EASD.HeatMixedKernel
+import EASD.HeatCouplingTime
+import EASD.HeatCoupled
+import EASD.HeatJoint
+import EASD.HeatDivContinuity
+import EASD.HeatPartialContinuity
+import EASD.HeatDilation
+import EASD.HeatFreePath
+import EASD.HeatFree
+import EASD.HeatSobolevPath
+import EASD.HeatPath
+import EASD.HeatScale
+import EASD.HeatTranslation
+import EASD.HeatFluxBound
+import EASD.HeatPairBound
+import EASD.HeatFluxGraph
+import EASD.HeatPaired
+import EASD.HeatDensityGraph
+import EASD.HeatSobolev
+import EASD.HeatSobolevLift
+import EASD.HeatDomain
+import EASD.HeatDivWeak
+import EASD.HeatVelocityGraph
+import EASD.HeatWeak
+import EASD.HeatTranslatedTest
+import EASD.HeatPairing
+import EASD.HeatDifference
+import EASD.HeatForce
+import EASD.HeatVelocity
+import EASD.HeatDensityBase
+import EASD.HeatDensity
+import EASD.HeatFlux
+import EASD.HeatFluxRow
+import EASD.HeatDivergence
+import EASD.HeatPartial
+import EASD.HeatOperator
+import EASD.HeatJet
+import EASD.HeatLinear
+import EASD.MildForceOperator
+import EASD.MildForceLinear
+import EASD.MildForceExistence
+import EASD.MildLocalTime
+import EASD.MildFixedPoint
+import EASD.MildBilinear
+import EASD.MildIntegral
+import EASD.MildKernel
+import EASD.ExactInitialTime
+import EASD.ExactInitialClasses
+import EASD.ExactTime
+import EASD.ExactComparison
+import EASD.ExactSize
+import EASD.ExactVelocity
+import EASD.ExactVelocityRows
+import EASD.ExactDensity
+import EASD.ExactDensityRows
+import EASD.ExactRows
+import EASD.ExactWords
+import EASD.CommonTime
+import EASD.CommonMass
+import EASD.CommonSlab
+import EASD.CommonEndpoints
+import EASD.CommonHessian
+import EASD.CommonColumns
+import EASD.CommonComparison
+import EASD.CommonRate
+import EASD.CommonSize
+import EASD.QuadraticTime
+import EASD.ViscousAntitone
+import EASD.ViscousMassMaximum
+import EASD.ViscousMass
+import EASD.ViscousMassError
+import EASD.ViscousPositivity
+import EASD.ViscousMaximum
+import EASD.ProjectionForce
+import EASD.PenaltyComparison
+import EASD.PenaltyGap
+import EASD.PenaltyDerivatives
+import EASD.PenaltyContact
+import EASD.VelocityManuscript
+import EASD.VelocityManuscriptRate
+import EASD.VelocityRegularityBridge
+import EASD.VelocityHigherRows
+import EASD.PhysicalVelocityIntegral
+import EASD.PhysicalAlignmentPDE
+import EASD.PhysicalAlignmentHigh
+import EASD.FarPhysicalEnergy
+import EASD.FarVector
+import EASD.FarProduct
+import EASD.FarConvolutionClass
+import EASD.FarKernelGraph
+import EASD.NearPhysicalEnergy
+import EASD.NearVectorClass
+import EASD.NearGradientPhysical
+import EASD.NearRepresentatives
+import EASD.NearPhysicalTest
+import EASD.NearDensityPair
+import EASD.NearFixedSource
+import EASD.NearSegmentIntegral
+import EASD.NearSegment
+import EASD.NearIncrementParts
+import EASD.NearSingularParts
+import EASD.NearTruncation
+import EASD.VelocityIntegratedPDE
+import EASD.VelocityFromPDE
+import EASD.VelocityOrderZero
+import EASD.VelocityWeakAdvection
+import EASD.VelocityWeakDiffusion
+import EASD.FarDerivativeL2
+import EASD.FarDecay
+import EASD.FarScaling
+import EASD.AlignmentFarConvolution
+import EASD.AlignmentPhysicalSplit
+import EASD.VelocityAlignmentSplit
+import EASD.AlignmentNearEnergy
+import EASD.AlignmentVectorLift
+import EASD.AlignmentLift
+import EASD.AlignmentNearTest
+import EASD.AlignmentNearGraph
+import EASD.AlignmentGraphAverage
+import EASD.AlignmentNearRows
+import EASD.AlignmentAverage
+import EASD.AlignmentShiftContinuity
+import EASD.AlignmentProduct
+import EASD.AlignmentTranslation
+import EASD.AlignmentNear
+import EASD.AlignmentWeighted
+import EASD.VelocityViscousIntegral
+import EASD.VelocityViscousEnergy
+import EASD.VelocityRowSource
+import EASD.VelocityRowNorm
+import EASD.AlignmentKernel
+import EASD.DensityWeakDifferentiation
+import EASD.DensityRowSources
+import EASD.RegularizedDensityTemporal
+import EASD.RegularizedDensityRows
+import EASD.DensityDiffusionEnergy
+import EASD.DensityTemporalRows
+import EASD.DensityJetEnergy
+import EASD.DensityTransportEnergy
+import EASD.DensityCommutatorEnergy
+import EASD.DensityTransportClasses
+import EASD.DensityTransportSplit
+import EASD.DensityCommutatorScalar
+import EASD.DensityCommutatorVector
+import EASD.DensityCommutatorData
+import EASD.SobolevCommutatorCore
+import EASD.HighDensityEndpoints
+import EASD.HighDensityUniformEstimate
+import EASD.RealHighCutoffMixedOrder
+import EASD.DensityFrequencySplit
+import EASD.SobolevHomogeneousOperators
+import EASD.HighDensityAllOrders
+import EASD.HighDensitySmoothIdentity
+import EASD.HighDensityWeakTesting
+import EASD.LowDensityCommutator
+import EASD.LowDensityWeakTesting
+import EASD.LowDensityCutoffEstimate
+import EASD.BoundedTemperedWeak
+import EASD.RealLowCutoffGradient
+import EASD.RealHighCutoffGradient
+import EASD.LowCutoffPositiveWords
+import EASD.WeakVelocityEnergy
+import EASD.HighDensityCommutator
+import EASD.LowCutoffWeakDerivative
+import EASD.DensityDivergenceData
+import EASD.QuantitativeHighGraph
+import EASD.QuantitativeFrequencySplit
+import EASD.DensityHomogeneousBridge
+import EASD.DensityHmTameProduct
+import EASD.DensityDivergenceEstimate
+import EASD.VectorWeakTransport
+import EASD.WeakTransportIdentity
+import EASD.WeakTransportTesting
+import EASD.TransportTestProducts
+import EASD.SmoothTransportTest
+import EASD.WeakTransportRemainder
+import EASD.WeakTransportTerms
+import EASD.HomogeneousGradientOperator
+import EASD.HomogeneousProductOperator
+import EASD.HomogeneousProductTame
+import EASD.HomogeneousProductGraph
+import EASD.HomogeneousLeibnizTerm
+import EASD.HomogeneousDerivativeApproximation
+import EASD.HomogeneousDerivativeOperator
+import EASD.HomogeneousJacobian
+import EASD.TransportJacobianBound
+import EASD.VectorTransportBound
+import EASD.VectorTransportIdentity
+import EASD.SmoothTransportCommutator
+import EASD.TransportSplits
+import EASD.GradientHomogeneousEstimates
+import EASD.SmoothHomogeneousProduct
+import EASD.HomogeneousInterpolationEndpoints
+import EASD.ShiftedHomogeneousGraph
+import EASD.VectorHomogeneousInterpolation
+import EASD.HomogeneousMap
+import EASD.HomogeneousDerivativeProducts
+import EASD.GlobalHomogeneousInterpolation
+import EASD.HighPassDerivativeLimit
+import EASD.ControlledHighPass
+import EASD.HighPassDerivatives
+import EASD.HighPassL2
+import EASD.ScaledFrequencySplit
+import EASD.ScaledHighFrequency
+import EASD.FourierLowPassScaling
+import EASD.ScaledParametrix
+import EASD.LowPassConvolution
+import EASD.InitialData
+import EASD.StateSpace
+import EASD.PositiveScale
+import EASD.GraphUniqueness
+import EASD.HeatSmoothing
+import EASD.FourierUniform
+import EASD.SobolevUniform
+import EASD.SchwartzLowFrequency
+import EASD.FrequencySplitReduction
+import EASD.HeatTimeFactor
+import EASD.HighFrequencyEnergy
+import EASD.CoordinateFrequency
+import EASD.MixedTemperedDerivative
+import EASD.PositiveTemperateInverse
+import EASD.RegularizedHomogeneousSymbol
+import EASD.HomogeneousParametrix
+import EASD.HomogeneousCoefficientBounds
+import EASD.PureDerivativeReconstruction
+import EASD.HighFrequencySobolev
+import EASD.BoundedConvolutionDuality
+import EASD.SchwartzConvolutionTest
+import EASD.LowFrequencyPairing
+import EASD.HomogeneousUniform
+import EASD.HomogeneousUniformBridge
+import EASD.CompleteDataApproximation
+import EASD.HomogeneousRegularity
+import EASD.HomogeneousRegularityBridge
+import EASD.HighFrequencyNorms
+import EASD.BoundedDerivatives
+import EASD.ClosedGraphInclusion
+import EASD.HomogeneousSobolevInclusion
+import EASD.VectorHomogeneousInclusion
+import EASD.DensityFluxW11
+import EASD.VelocityTransportCommutator
+import EASD.SchwartzLowGraph
+import EASD.FrequencyGraphSplit
+import EASD.HomogeneousScalarProduct
+import EASD.ClosedGraphBilinearLift
+import EASD.HomogeneousVectorProduct
+import EASD.DensityFluxHm
+import EASD.OptimizedInterpolation
+import EASD.CompactHomogeneousInterpolation
+import EASD.CompactInterpolationLimit
+import EASD.BoundedHkInterpolation
+import EASD.TameInterpolation
+import EASD.BoundedHkGraphInterpolation
+import EASD.HomogeneousLocalDerivatives
+import EASD.VelocityTopEnergy
+import EASD.LowPassKernelScaling
+
+import EASD.RegularizedDensityDiffusion
+import EASD.DensityTransportWeakIdentity
+import EASD.RegularizedDensityTransport
+
+import EASD.RegularizedDensityEquation
+import EASD.RegularizedDensityGronwall
+import EASD.RegularizedDensityCoefficients
+import EASD.RegularizedDensitySources
+
+import EASD.DensityEnergyNorm
+import EASD.RegularizedDensityTameEnergy
+
+import EASD.DensityGradientEmbedding
+import EASD.PhysicalDensityEnergy
+import EASD.PhysicalDensityGronwall
+
+import EASD.DensityEnergySquareRoot
+import EASD.DensityEnergyIntegrated
+
+import EASD.DensityRateContinuity
+
+import EASD.DensityGradientConvex
+import EASD.DensityGradientL1Limit
+
+import EASD.DensityGradientPhiDerivative
+
+import EASD.DensityGradientPhiHessian
+
+import EASD.DensityGradientPhiChain
+
+import EASD.DensityGradientTime
+import EASD.DensityGradientEquation
+import EASD.DensityGradientPhiSources
+
+import EASD.DensityGradientPhiPointwise
+import EASD.DensityCutoffByParts
+
+import EASD.DensityCutoffSubsolution
+import EASD.DensityPhiL1Continuity
+import EASD.DensityCutoffError
+
+import EASD.DensityCutoffTime
+import EASD.DensityPhiTemporalLimit
+import EASD.DensityCutoffLimit
+import EASD.DensityPhiFieldRegularity
+import EASD.DensityRadialSubsolution
+
+import EASD.PhysicalDensityW11
+
+import EASD.DensityVelocityTrace
+import EASD.PhysicalDensityW11Norms
+
+#print axioms EAS.DensityApproximation.mollify_density_and_rows
+#print axioms EAS.DensityApproximation.mollify_density_W11
+#print axioms EAS.DensityApproximation.mollify_density_W11_error
+#print axioms EAS.DensityApproximation.mollify_density_nonneg
+#print axioms EAS.DensityApproximation.mollify_weak_derivative_Lp
+#print axioms EAS.DataApproximation.mollifyVector_uniform
+#print axioms EAS.DataApproximation.mollifyVector_Linfty
+#print axioms EAS.DataApproximation.mollify_uniform
+#print axioms EAS.DataApproximation.mollify_Linfty
+#print axioms EAS.DataApproximation.sobolev_approximation
+#print axioms EAS.DataApproximation.mollify_mem_sobolev
+#print axioms EAS.DataApproximation.homogeneous_approximation
+#print axioms EAS.DataApproximation.mollifyVector_bound
+#print axioms EAS.DataApproximation.mollifyVector_Linfty_bound
+#print axioms EAS.DataApproximation.mollify_mem_homogeneous
+#print axioms EAS.DataApproximation.density_intersection
+#print axioms EAS.DataApproximation.initial_data_approximation
+#print axioms EAS.DataApproximation.regularized_data_membership
+
+#check @EAS.DataApproximation.initial_data_approximation
+#check @EAS.DataApproximation.regularized_data_membership
+
+#print axioms EAS.MixedSobolev.testPairing_apply
+#print axioms EAS.MixedSobolev.testPairingOn_apply
+#print axioms EAS.MixedSobolev.graph_closed
+#print axioms EAS.MixedSobolev.mem_graph_iff_weak
+#print axioms EAS.MixedSobolev.exists_velocitySpace
+#print axioms EAS.MixedSobolev.densityGraph_closed
+#print axioms EAS.MixedSobolev.mem_densityGraph_iff_ae
+#print axioms EAS.MixedSobolev.exists_densitySpace
+#print axioms EAS.MixedSobolev.density_mollify_compatible
+#print axioms EAS.MixedSobolev.norm_mollifyDensity_le
+#print axioms EAS.MixedSobolev.mollifyDensity_tendsto
+#print axioms EAS.MixedSobolev.base_ae_bound
+#print axioms EAS.MixedSobolev.mollifyBase_ae
+#print axioms EAS.MixedSobolev.mollifyTop_ae
+#print axioms EAS.MixedSobolev.norm_mollifyBase_le
+#print axioms EAS.MixedSobolev.norm_mollifyTop_le
+#print axioms EAS.MixedSobolev.velocity_mollify_compatible
+#print axioms EAS.MixedSobolev.norm_mollifyVelocity_le
+#print axioms EAS.MixedSobolev.mollifyBase_tendsto
+#print axioms EAS.MixedSobolev.mollifyTop_tendsto
+#print axioms EAS.MixedSobolev.mollifyVelocity_tendsto
+#print axioms EAS.MixedSobolev.state_complete
+#print axioms EAS.MixedSobolev.path_complete
+#print axioms EAS.MixedSobolev.norm_mollifyState_le
+#print axioms EAS.MixedSobolev.mollifyState_tendsto
+#print axioms EAS.MixedSobolev.exists_state
+#print axioms EAS.MixedSobolev.tendsto_positive_of_sequences
+#print axioms EAS.MixedSobolev.mollifyDensityReal_tendsto
+#print axioms EAS.MixedSobolev.mollifyVelocityReal_tendsto
+#print axioms EAS.MixedSobolev.mollifyStateReal_tendsto
+#print axioms EAS.MixedSobolev.velocity_base_injective
+#print axioms EAS.MixedSobolev.density_base_injective
+#print axioms EAS.MixedSobolev.state_base_injective
+#print axioms EAS.HeatEstimates.one_derivative
+#print axioms EAS.FrequencyDecomposition.inverse_fourier_uniform
+#print axioms EAS.FrequencyDecomposition.real_inverse_fourier_uniform
+#print axioms EAS.FrequencyDecomposition.sobolev_uniform_representative
+#print axioms EAS.FrequencyDecomposition.convolution_bound
+#print axioms EAS.FrequencyDecomposition.schwartz_convolution_uniform
+#print axioms EAS.FrequencyDecomposition.uniform_representative_of_split
+#print axioms EAS.FrequencyDecomposition.vector_uniform_representative
+#print axioms EAS.HeatTimeFactor.integral
+#print axioms EAS.HeatTimeFactor.tendsto_zero
+#print axioms EAS.HeatTimeFactor.exists_contraction_time
+#print axioms EAS.FrequencyDecomposition.high_frequency_weight
+#print axioms EAS.FrequencyDecomposition.high_frequency_energy
+#print axioms EAS.FrequencyDecomposition.norm_power_le_coordinate_powers
+
+#print axioms EAS.HomogeneousEmbedding.complex_test_identity
+#print axioms EAS.HomogeneousEmbedding.tempered_derivative_of_weak
+#print axioms EAS.HomogeneousEmbedding.fourier_weak_derivative_mixed
+#print axioms EAS.HomogeneousEmbedding.rpow_temperate_of_one_le
+#print axioms EAS.HomogeneousEmbedding.inv_temperate_of_lower_bound
+#print axioms EAS.HomogeneousEmbedding.pureEnergy_nonneg
+#print axioms EAS.HomogeneousEmbedding.coordinate_temperate
+#print axioms EAS.HomogeneousEmbedding.pureEnergy_temperate
+#print axioms EAS.HomogeneousEmbedding.denominator_temperate
+#print axioms EAS.HomogeneousEmbedding.denominator_lower_bound
+#print axioms EAS.HomogeneousEmbedding.denominator_inv_temperate
+#print axioms EAS.HomogeneousEmbedding.cutoffs_separate
+#print axioms EAS.HomogeneousEmbedding.realCoefficient_temperate
+#print axioms EAS.HomogeneousEmbedding.coefficient_temperate
+#print axioms EAS.HomogeneousEmbedding.symbol_temperate
+#print axioms EAS.HomogeneousEmbedding.phase_ne_zero
+#print axioms EAS.HomogeneousEmbedding.real_coefficient_identity
+#print axioms EAS.HomogeneousEmbedding.coefficient_identity
+#print axioms EAS.HomogeneousEmbedding.reconstruct_tempered
+#print axioms EAS.HomogeneousEmbedding.denominator_eq_energy
+#print axioms EAS.HomogeneousEmbedding.real_coefficient_weight_bound
+#print axioms EAS.HomogeneousEmbedding.besselWeight_square
+#print axioms EAS.HomogeneousEmbedding.weighted_coefficient_bound
+#print axioms EAS.HomogeneousEmbedding.pure_fourier_of_weak
+#print axioms EAS.HomogeneousEmbedding.high_frequency_from_derivatives
+#print axioms EAS.HomogeneousEmbedding.weight_temperate
+#print axioms EAS.HomogeneousEmbedding.weightedCoefficient_temperate
+#print axioms EAS.HomogeneousEmbedding.coefficients_memLp_top
+#print axioms EAS.HomogeneousEmbedding.highFrequency_toTempered
+#print axioms EAS.HomogeneousEmbedding.weightedHighFrequency_toTempered
+#print axioms EAS.HomogeneousEmbedding.highFrequency_weighted_identity
+#print axioms EAS.HomogeneousEmbedding.highFrequency_memSobolev
+#print axioms EAS.HomogeneousEmbedding.high_part_memSobolev
+
+#print axioms EAS.HomogeneousEmbedding.bounded_convolution_test_integrable
+#print axioms EAS.HomogeneousEmbedding.bounded_convolution_test
+#print axioms EAS.HomogeneousEmbedding.schwartz_inverse_at
+#print axioms EAS.HomogeneousEmbedding.schwartz_fourier_twice
+#print axioms EAS.HomogeneousEmbedding.schwartz_multiplier_test
+#print axioms EAS.HomogeneousEmbedding.low_part_pairing
+#print axioms EAS.HomogeneousEmbedding.low_part_uniform
+#print axioms EAS.HomogeneousEmbedding.cutoffSchwartz_apply
+#print axioms EAS.HomogeneousEmbedding.bounded_homogeneous_uniform
+#print axioms EAS.HomogeneousEmbedding.mapped_weak_derivative
+#print axioms EAS.HomogeneousEmbedding.bounded_homogeneous_real_uniform
+#print axioms EAS.HomogeneousEmbedding.velocity_uniform_representative
+#print axioms EAS.MixedSobolev.mollifyVelocity_tendsto_of_order
+#print axioms EAS.MixedSobolev.mollifyVelocityReal_tendsto_of_order
+#print axioms EAS.MixedSobolev.mollifyStateReal_tendsto_of_order
+#print axioms EAS.MixedSobolev.article_data_approximation
+
+#print axioms EAS.HomogeneousEmbedding.bounded_homogeneous_regular
+#print axioms EAS.HomogeneousEmbedding.velocity_regular_representative
+#print axioms EAS.HomogeneousEmbedding.article_velocity_C2
+
+#print axioms EAS.HomogeneousEmbedding.weighted_high_frequency_norm
+#print axioms EAS.HomogeneousEmbedding.high_part_weighted_bound
+#print axioms EAS.HomogeneousEmbedding.inverse_fourier_derivatives_bounded
+#print axioms EAS.HomogeneousEmbedding.schwartz_convolution_derivatives_bounded
+#print axioms EAS.HomogeneousEmbedding.bounded_homogeneous_bounded_regular
+#print axioms EAS.MixedSobolev.closedGraphInclusion
+#print axioms EAS.MixedSobolev.closedGraphInclusion_base
+#print axioms EAS.MixedSobolev.exists_homogeneous_sobolev
+#print axioms EAS.MixedSobolev.wholeSpaceIdPreserving
+#print axioms EAS.MixedSobolev.homogeneousBaseCLM_ae
+#print axioms EAS.MixedSobolev.homogeneousSobolevCLM
+#print axioms EAS.MixedSobolev.homogeneous_sobolev_norm_bound
+#print axioms EAS.MixedSobolev.exists_vector_homogeneous_sobolev
+#print axioms EAS.MixedSobolev.vectorHomogeneousBaseCLM_ae
+#print axioms EAS.MixedSobolev.vectorHomogeneousSobolevCLM
+#print axioms EAS.MixedSobolev.vectorHomogeneousSobolevCLM_base_ae
+#print axioms EAS.MixedSobolev.article_velocity_W2Infinity
+
+#print axioms EAS.MixedSobolev.densityW11CLM
+#print axioms EAS.MixedSobolev.velocityW1CLM
+#print axioms EAS.MixedSobolev.densityFluxCLM
+#print axioms EAS.MixedSobolev.densityFlux_base_ae
+#print axioms EAS.MixedSobolev.densityFlux_W11_bound
+#print axioms EAS.MixedSobolev.densityFlux_difference_bound
+#print axioms EAS.MixedSobolev.velocityComponentW1CLM
+#print axioms EAS.MixedSobolev.velocityComponentW1_base_ae
+#print axioms EAS.MixedSobolev.transportCommutator_bound_by_W1
+#print axioms EAS.MixedSobolev.velocityTransportCommutator
+#print axioms EAS.MixedSobolev.velocityTransportCommutator_bound
+#print axioms EAS.MixedSobolev.velocityTransportCommutator_tendsto
+#print axioms EAS.MixedSobolev.velocityTransportCommutatorReal
+#print axioms EAS.MixedSobolev.velocityTransportCommutator_tendsto_real
+
+#print axioms EAS.HomogeneousEmbedding.exists_Wtop_of_bounded_derivatives
+#print axioms EAS.HomogeneousEmbedding.schwartz_low_Wtop
+#print axioms EAS.HomogeneousEmbedding.cutoff_distribution_split
+#print axioms EAS.HomogeneousEmbedding.complex_frequency_split
+#print axioms EAS.HomogeneousEmbedding.real_frequency_graph_split
+#print axioms EAS.MixedSobolev.exists_scalar_Hm_product
+#print axioms EAS.MixedSobolev.closedGraphBilinearLift
+#print axioms EAS.MixedSobolev.exists_vector_Hm_product
+#print axioms EAS.MixedSobolev.vectorLowerProductCLM
+#print axioms EAS.MixedSobolev.vectorLowerProduct_base_ae
+#print axioms EAS.MixedSobolev.vectorHmProductCLM
+#print axioms EAS.MixedSobolev.vectorHmProduct_base_ae
+#print axioms EAS.MixedSobolev.vectorHmProduct_bound
+#print axioms EAS.MixedSobolev.densityHGraphCLM
+#print axioms EAS.MixedSobolev.densityFluxHmCLM
+#print axioms EAS.MixedSobolev.densityFluxHm_base_ae
+#print axioms EAS.MixedSobolev.densityFluxHm_bound
+#print axioms EAS.MixedSobolev.densityFluxHm_difference_bound
+#print axioms EAS.MixedSobolev.densityFlux_Hm_W11_compatible
+
+#print axioms EAS.HomogeneousInterpolation.geometric_bound_of_scaled
+#print axioms EAS.HomogeneousInterpolation.exists_geometric_bound_of_adjacent
+#print axioms EAS.HomogeneousInterpolation.compact_homogeneous_GN
+#print axioms EAS.HomogeneousInterpolation.compact_GN_limit
+#print axioms EAS.HomogeneousInterpolation.eventually_lpNorm_upper_L2
+#print axioms EAS.HomogeneousInterpolation.bounded_Hk_interpolation
+#print axioms EAS.HomogeneousInterpolation.complementary_derivative_exponents
+#print axioms EAS.HomogeneousInterpolation.mixed_geometric_le_tame
+#print axioms EAS.HomogeneousInterpolation.tame_product_of_interpolation
+#print axioms EAS.HomogeneousInterpolation.tame_complementary_derivative_product
+#print axioms EAS.HomogeneousInterpolation.bounded_Hk_graph_interpolation
+#print axioms EAS.MixedSobolev.homogeneous_intermediate_derivatives_local
+#print axioms EAS.MixedSobolev.topWordEnergy
+#print axioms EAS.MixedSobolev.velocity_norm_le_base_add_energy
+#print axioms EAS.MixedSobolev.densityFluxHm_bound_top_energy
+
+#print axioms EAS.HomogeneousInterpolation.lowPassKernel
+#print axioms EAS.HomogeneousInterpolation.lowPassKernel_partial
+#print axioms EAS.HomogeneousInterpolation.lowPassKernel_derivative_lpNorm
+#print axioms EAS.HomogeneousInterpolation.lowPassKernel_derivative_tendsto
+
+#print axioms EAS.HomogeneousInterpolation.partial_convolution_bounded
+#print axioms EAS.HomogeneousInterpolation.iteratedPartial_convolution_bounded
+#print axioms EAS.HomogeneousInterpolation.lowPassSchwartz_coe
+#print axioms EAS.HomogeneousInterpolation.lowPass_convolution_derivative_bound
+#print axioms EAS.HomogeneousInterpolation.lowPass_convolution_derivative_uniform_zero
+
+#print axioms EAS.HomogeneousEmbedding.scaled_coefficient_identity
+#print axioms EAS.HomogeneousEmbedding.scaled_weighted_coefficient_bound
+#print axioms EAS.HomogeneousEmbedding.scaled_reconstruct_tempered
+
+#print axioms EAS.HomogeneousInterpolation.fourierInv_comp_dilation
+#print axioms EAS.HomogeneousInterpolation.frequencyDilate_inverse_real
+#print axioms EAS.HomogeneousInterpolation.real_schwartz_convolution
+#print axioms EAS.HomogeneousInterpolation.scaled_low_convolution_real
+
+#print axioms EAS.HomogeneousEmbedding.finite_multipliers_memSobolev
+#print axioms EAS.HomogeneousEmbedding.scaled_high_part_memSobolev
+
+#print axioms EAS.HomogeneousEmbedding.scaled_complex_frequency_split
+#print axioms EAS.HomogeneousEmbedding.scaled_real_frequency_graph_split
+
+#print axioms EAS.HomogeneousEmbedding.bounded_multiplier_L2_contraction
+#print axioms EAS.HomogeneousEmbedding.scaled_highpass_L2_contraction
+#print axioms EAS.HomogeneousEmbedding.tempered_multipliers_commute
+
+#print axioms EAS.HomogeneousEmbedding.highpass_weak_derivative_bound
+
+#print axioms EAS.HomogeneousEmbedding.real_highpass_graph_row_bound
+#print axioms EAS.HomogeneousEmbedding.controlled_highpass_graphs
+
+#print axioms EAS.HomogeneousInterpolation.highpass_derivative_complement
+#print axioms EAS.HomogeneousInterpolation.highpass_derivative_tendstoInMeasure
+
+#print axioms EAS.HomogeneousInterpolation.Hk_graph_GN_limit
+#print axioms EAS.HomogeneousInterpolation.global_homogeneous_GN
+
+#print axioms EAS.HomogeneousInterpolation.homogeneous_GN_of_weak
+#print axioms EAS.HomogeneousInterpolation.homogeneous_complementary_product
+#print axioms EAS.HomogeneousInterpolation.topWordEnergy_coordinate_bound
+
+#print axioms EAS.MixedSobolev.mapHomogeneous
+#print axioms EAS.MixedSobolev.mapHomogeneous_base_norm
+#print axioms EAS.MixedSobolev.mapHomogeneous_top_norm
+#print axioms EAS.MixedSobolev.mapHomogeneous_weak
+
+#print axioms EAS.HomogeneousInterpolation.euclidean_projection_norm_le_one
+#print axioms EAS.HomogeneousInterpolation.vector_homogeneous_GN_of_weak
+
+#print axioms EAS.MixedSobolev.exists_shifted_homogeneous_graph
+
+#print axioms EAS.HomogeneousInterpolation.homogeneous_GN_all_orders
+#print axioms EAS.HomogeneousInterpolation.homogeneous_leibniz_term
+
+#print axioms EAS.HomogeneousInterpolation.list_sum_L2_bound
+#print axioms EAS.HomogeneousInterpolation.smooth_homogeneous_product
+
+#print axioms EAS.HomogeneousInterpolation.gradient_homogeneous_GN
+#print axioms EAS.HomogeneousInterpolation.gradient_homogeneous_product
+
+#print axioms EAS.HomogeneousInterpolation.derivativeSplits_eq_transport
+#print axioms EAS.HomogeneousInterpolation.transportSplits_first_positive
+#print axioms EAS.HomogeneousInterpolation.transportSplits_length
+#print axioms EAS.HomogeneousInterpolation.transportSplits_card_le
+#print axioms EAS.HomogeneousInterpolation.smooth_transport_commutator_expansion
+
+#print axioms EAS.HomogeneousInterpolation.smooth_gradient_word_weak
+#print axioms EAS.HomogeneousInterpolation.smooth_transport_commutator_bound
+
+#print axioms EAS.HomogeneousInterpolation.iterated_partial_finset_sum
+#print axioms EAS.HomogeneousInterpolation.iterated_partial_coordinate
+#print axioms EAS.HomogeneousInterpolation.vectorAdvection_coordinate
+#print axioms EAS.HomogeneousInterpolation.vector_transport_commutator_coordinate
+
+#print axioms EAS.HomogeneousInterpolation.vector_transport_commutator_bound
+#print axioms EAS.HomogeneousInterpolation.vector_self_transport_commutator_bound
+#print axioms EAS.HomogeneousInterpolation.vector_self_transport_commutator_sum
+
+#print axioms EAS.HomogeneousInterpolation.self_transport_commutator_jacobian_bound
+
+#print axioms EAS.HomogeneousInterpolation.operator_norm_le_columns
+#print axioms EAS.HomogeneousInterpolation.exists_homogeneous_jacobian
+#print axioms EAS.HomogeneousInterpolation.article_smooth_velocity_commutator
+
+#print axioms EAS.HomogeneousInterpolation.exists_bounded_homogeneous_derivative
+#print axioms EAS.HomogeneousInterpolation.exists_homogeneous_derivative_CLM
+
+#print axioms EAS.HomogeneousInterpolation.scalar_homogeneous_mollification_tendsto
+#print axioms EAS.HomogeneousInterpolation.homogeneous_derivative_approximation
+
+#print axioms EAS.HomogeneousInterpolation.derivativeWordCLM_weak
+#print axioms EAS.HomogeneousInterpolation.derivativeWordCLM_smooth_ae
+#print axioms EAS.HomogeneousInterpolation.homogeneousLeibnizTermCLM_smooth_ae
+#print axioms EAS.HomogeneousInterpolation.homogeneousLeibnizTermCLM_continuous
+
+#print axioms EAS.HomogeneousInterpolation.homogeneousProductAmbient_continuous
+#print axioms EAS.HomogeneousInterpolation.homogeneousProductAmbient_base_ae
+#print axioms EAS.HomogeneousInterpolation.homogeneousProductAmbient_mem_smooth
+#print axioms EAS.HomogeneousInterpolation.homogeneousProductAmbient_mem
+#print axioms EAS.HomogeneousInterpolation.homogeneousProduct
+
+#print axioms EAS.HomogeneousInterpolation.homogeneousLeibnizTermCLM_bound
+#print axioms EAS.HomogeneousInterpolation.norm_list_sum_bound
+#print axioms EAS.HomogeneousInterpolation.homogeneousProductAmbient_top_tame
+#print axioms EAS.HomogeneousInterpolation.homogeneousProduct_top_energy_tame
+
+#print axioms EAS.HomogeneousInterpolation.homogeneousProductCLM
+#print axioms EAS.HomogeneousInterpolation.homogeneousProductCLM_eq
+#print axioms EAS.HomogeneousInterpolation.homogeneousProductCLM_top_tame
+#print axioms EAS.HomogeneousInterpolation.homogeneousProductCLM_difference_bound
+
+#print axioms EAS.HomogeneousInterpolation.homogeneousGradientBaseCLM_weak
+#print axioms EAS.HomogeneousInterpolation.homogeneousGradientCLM
+#print axioms EAS.HomogeneousInterpolation.homogeneousGradientCLM_top
+#print axioms EAS.HomogeneousInterpolation.homogeneousGradientCLM_smooth_base_ae
+#print axioms EAS.HomogeneousInterpolation.homogeneousGradientCLM_mollification_tendsto
+
+#print axioms EAS.HomogeneousInterpolation.weakTransportTermCLM
+#print axioms EAS.HomogeneousInterpolation.weakTransportTermCLM_bound
+#print axioms EAS.HomogeneousInterpolation.weakTransportTermCLM_smooth_ae
+#print axioms EAS.HomogeneousInterpolation.weakTransportTermCLM_mollification_tendsto
+
+#print axioms EAS.HomogeneousInterpolation.weakTransportRemainder_continuous
+#print axioms EAS.HomogeneousInterpolation.weakTransportRemainder_smooth_ae
+#print axioms EAS.HomogeneousInterpolation.weakTransportRemainder_mollification_tendsto
+#print axioms EAS.HomogeneousInterpolation.weakTransportRemainder_bound
+
+#print axioms EAS.HomogeneousInterpolation.smooth_derivative_test
+#print axioms EAS.HomogeneousInterpolation.smooth_transport_first_test
+#print axioms EAS.HomogeneousInterpolation.smooth_transport_test
+
+#print axioms EAS.HomogeneousInterpolation.testedProductCLM_apply
+#print axioms EAS.HomogeneousInterpolation.testedProductCLM_apply_ae
+
+#print axioms EAS.HomogeneousInterpolation.weakTransportTestCLM_continuous
+#print axioms EAS.HomogeneousInterpolation.homogeneousTopWordCLM_smooth_ae
+#print axioms EAS.HomogeneousInterpolation.weakTransportRemainder_test_smooth
+
+#print axioms EAS.HomogeneousInterpolation.weakTransportRemainder_test
+
+#print axioms EAS.HomogeneousInterpolation.vectorWeakTransportRemainder
+#print axioms EAS.HomogeneousInterpolation.vectorWeakTransportRemainder_coordinate
+#print axioms EAS.HomogeneousInterpolation.vectorWeakTransportRemainder_test
+#print axioms EAS.HomogeneousInterpolation.vectorWeakTransportRemainder_bound
+
+#print axioms EAS.HomogeneousInterpolation.densityHomogeneousGraph
+#print axioms EAS.HomogeneousInterpolation.densityHomogeneousGraph_top_bound
+#print axioms EAS.HomogeneousInterpolation.exists_bounded_density_class
+
+#print axioms EAS.HomogeneousInterpolation.exists_density_Hm_tame_product
+
+#print axioms EAS.HomogeneousInterpolation.divergenceCoefficient
+#print axioms EAS.HomogeneousInterpolation.divergenceCoefficient_top_bound
+#print axioms EAS.HomogeneousInterpolation.exists_density_divergence_Hm_estimate
+
+#print axioms EAS.HomogeneousInterpolation.densityBoundedClass
+#print axioms EAS.HomogeneousInterpolation.densityBoundedClass_ae
+#print axioms EAS.HomogeneousInterpolation.weakJacobianSize
+#print axioms EAS.HomogeneousInterpolation.weakJacobianSize_nonneg
+#print axioms EAS.HomogeneousInterpolation.weakJacobianSize_coordinate
+#print axioms EAS.HomogeneousInterpolation.density_divergence_data_estimate
+
+#print axioms EAS.HomogeneousEmbedding.real_high_frequency_graph_norm
+
+#print axioms EAS.HomogeneousEmbedding.real_frequency_graph_split_norm
+
+#print axioms EAS.HomogeneousInterpolation.densityHomogeneousClass
+#print axioms EAS.HomogeneousInterpolation.densityGradientSize
+#print axioms EAS.HomogeneousInterpolation.high_density_commutator_estimate
+
+#print axioms EAS.HomogeneousEmbedding.lowCutoff_memLp
+#print axioms EAS.HomogeneousEmbedding.lowCutoffClass
+#print axioms EAS.HomogeneousEmbedding.lowCutoffClass_ae
+#print axioms EAS.HomogeneousEmbedding.lowCutoffClass_distribution
+#print axioms EAS.HomogeneousEmbedding.lowCutoffClass_derivative
+#print axioms EAS.HomogeneousEmbedding.lowCutoffClass_norm
+#print axioms EAS.HomogeneousEmbedding.highCutoffClass_derivative_bound
+
+#print axioms EAS.HomogeneousInterpolation.weak_velocity_commutator_energy
+
+#print axioms EAS.HomogeneousEmbedding.bounded_complex_weak_of_tempered
+#print axioms EAS.HomogeneousEmbedding.lowCutoffClass_weak
+
+#print axioms EAS.HomogeneousEmbedding.realLowCutoff_partial
+#print axioms EAS.HomogeneousEmbedding.schwartz_convolution_derivative_operator_bound
+#print axioms EAS.HomogeneousEmbedding.realLowCutoff_gradient_word_bound
+
+#print axioms EAS.HomogeneousEmbedding.real_high_graph_gradient_bound
+
+#print axioms EAS.HomogeneousEmbedding.realLowCutoff_positive_word_bound
+#print axioms EAS.HomogeneousEmbedding.realLowCutoff_positive_words_le_order
+
+#print axioms EAS.HomogeneousEmbedding.lowDensityCommutator_bound
+#print axioms EAS.HomogeneousEmbedding.wordCoordinate_smooth_ae
+#print axioms EAS.HomogeneousEmbedding.lowDensityCommutator_smooth_ae
+
+#print axioms EAS.HomogeneousEmbedding.lowDensityCommutator_continuous
+#print axioms EAS.HomogeneousEmbedding.lowDensityTransportTest_continuous
+#print axioms EAS.HomogeneousEmbedding.lowDensityCommutator_test
+
+#print axioms EAS.HomogeneousEmbedding.realLowCutoff_graph_positive_bound
+#print axioms EAS.HomogeneousEmbedding.low_density_cutoff_estimate
+
+#print axioms EAS.HomogeneousInterpolation.sobolevBoundedBaseCLM_ae
+#print axioms EAS.HomogeneousInterpolation.sobolevHomogeneousCLM
+#print axioms EAS.HomogeneousInterpolation.sobolevHomogeneousCLM_top_bound
+#print axioms EAS.HomogeneousInterpolation.sobolevGradientHomogeneousCLM_top_bound
+#print axioms EAS.HomogeneousInterpolation.sobolevGradientHomogeneousCLM_base
+
+#print axioms EAS.HomogeneousEmbedding.highDensityWord_bound
+#print axioms EAS.HomogeneousEmbedding.highDensityWord_continuous
+
+#print axioms EAS.HomogeneousEmbedding.sobolevGradientHomogeneousCLM_smooth_ae
+#print axioms EAS.HomogeneousEmbedding.highDensityWord_smooth_ae
+
+#print axioms EAS.HomogeneousEmbedding.highDensityTransportTest_continuous
+#print axioms EAS.HomogeneousEmbedding.highDensityWord_test
+
+#print axioms EAS.HomogeneousEmbedding.sobolev_commutator_test_of_smooth
+
+#print axioms EAS.HomogeneousEmbedding.highDensityFirst_bound
+#print axioms EAS.HomogeneousEmbedding.highDensityFirst_test
+#print axioms EAS.HomogeneousEmbedding.highDensityZero_test
+
+#print axioms EAS.HomogeneousEmbedding.high_density_uniform_estimate
+
+#print axioms EAS.HomogeneousEmbedding.real_high_graph_gradient_bound_mixed
+
+#print axioms EAS.HomogeneousEmbedding.density_frequency_split
+
+#print axioms EAS.HomogeneousEmbedding.densityTransportClasses_add
+#print axioms EAS.HomogeneousEmbedding.lowDensityTransportTest_classes
+#print axioms EAS.HomogeneousEmbedding.sobolevGradientBaseCLM_weak
+
+#print axioms EAS.HomogeneousEmbedding.density_transport_split_classes
+#print axioms EAS.HomogeneousEmbedding.density_transport_test_split
+
+#print axioms EAS.HomogeneousEmbedding.density_commutator_scalar_estimate
+
+#print axioms EAS.HomogeneousEmbedding.topWordEnergy_projection_le
+#print axioms EAS.HomogeneousEmbedding.gradient_projection_sum_le
+#print axioms EAS.HomogeneousEmbedding.density_commutator_vector_estimate
+
+#print axioms EAS.HomogeneousEmbedding.density_commutator_data_estimate
+
+#print axioms EAS.HomogeneousEmbedding.densityJetEnergy_hasDerivAt
+#print axioms EAS.HomogeneousEmbedding.densityJet_source_pairing_bound
+#print axioms EAS.HomogeneousEmbedding.densityJetEnergy_deriv_le_of_balance
+
+#print axioms EAS.HomogeneousEmbedding.density_transport_energy_le
+
+#print axioms EAS.HomogeneousEmbedding.density_commutator_energy_estimate
+
+#print axioms EAS.HomogeneousEmbedding.density_diffusion_energy_identity
+#print axioms EAS.HomogeneousEmbedding.density_diffusion_energy_nonpos
+#print axioms EAS.HomogeneousEmbedding.density_row_energy_le_of_equation
+#print axioms EAS.HomogeneousEmbedding.density_row_temporal_energy_le
+
+#print axioms EAS.HomogeneousEmbedding.density_rows_temporal_energy_le
+
+#print axioms EAS.HomogeneousEmbedding.regularizedDensityRow_base
+#print axioms EAS.HomogeneousEmbedding.regularizedDensityRow_hasDerivAt
+
+#print axioms EAS.HomogeneousEmbedding.regularized_density_temporal_energy_le
+
+#print axioms EAS.HomogeneousEmbedding.densityRowSource_test
+#print axioms EAS.HomogeneousEmbedding.densityRowSource_sum_bound
+#print axioms EAS.HomogeneousEmbedding.density_L2_eq_of_test
+#print axioms EAS.HomogeneousEmbedding.density_row_equation_of_tests
+
+#print axioms EAS.HomogeneousEmbedding.sobolev_word_test_identity
+#print axioms EAS.HomogeneousEmbedding.density_differentiated_equation_from_pde
+
+#print axioms EAS.HomogeneousEmbedding.regularizedDensityRow_laplacian
+
+#print axioms EAS.HomogeneousEmbedding.domain_inner_test
+#print axioms EAS.HomogeneousEmbedding.domain_multiplier_inner_swap
+#print axioms EAS.HomogeneousEmbedding.density_transport_weak_identity
+
+#print axioms EAS.HomogeneousEmbedding.density_pairing_pullback
+#print axioms EAS.HomogeneousEmbedding.regularizedDensityTransport_test
+
+#print axioms EAS.HomogeneousEmbedding.wholeSpaceRowCLM_eq_equiv
+#print axioms EAS.HomogeneousEmbedding.regularized_density_equation_from_pde
+#print axioms EAS.HomogeneousEmbedding.regularized_density_energy_from_pde
+
+#print axioms EAS.HomogeneousEmbedding.density_rows_young
+#print axioms EAS.HomogeneousEmbedding.regularized_density_energy_young_from_pde
+#print axioms EAS.HomogeneousEmbedding.regularized_density_gronwall_from_pde
+
+#print axioms EAS.HomogeneousEmbedding.densityVelocityCoefficients_base
+#print axioms EAS.HomogeneousEmbedding.densityVelocityCoefficients_deriv
+#print axioms EAS.HomogeneousEmbedding.densityVelocityCoefficients_div_bound
+
+#print axioms EAS.HomogeneousEmbedding.regularized_density_commutator_estimate
+#print axioms EAS.HomogeneousEmbedding.density_divergence_graph_estimate
+#print axioms EAS.HomogeneousEmbedding.density_divergence_graph_bound
+
+#print axioms EAS.HomogeneousEmbedding.jetWord_densityIndexJet
+#print axioms EAS.HomogeneousEmbedding.densityIndexJet_injective
+#print axioms EAS.HomogeneousEmbedding.norm_sq_le_densityJetEnergy
+#print axioms EAS.HomogeneousEmbedding.densityJetEnergy_le_card_mul_norm_sq
+#print axioms EAS.HomogeneousEmbedding.regularizedDensityEnergy_eq
+
+#print axioms EAS.HomogeneousEmbedding.regularized_density_energy_source_sum_from_pde
+#print axioms EAS.HomogeneousEmbedding.regularized_density_tame_energy_from_pde
+
+#print axioms EAS.HomogeneousEmbedding.densityBoundedClass_eq_operator
+#print axioms EAS.HomogeneousEmbedding.densityGradientClass_eq_operator
+#print axioms EAS.HomogeneousEmbedding.density_gradient_embedding_bound
+
+#print axioms EAS.HomogeneousEmbedding.physical_density_energy_deriv_le
+
+#print axioms EAS.HomogeneousEmbedding.densityJetEnergy_continuous
+#print axioms EAS.HomogeneousEmbedding.physical_density_gronwall
+#print axioms EAS.HomogeneousEmbedding.density_Hm_sq_bound_of_energy
+
+#print axioms EAS.HomogeneousEmbedding.sqrt_energy_deriv_le
+#print axioms EAS.HomogeneousEmbedding.physical_density_sqrt_energy_deriv_le
+
+#print axioms EAS.HomogeneousEmbedding.energy_sqrt_integrated
+#print axioms EAS.HomogeneousEmbedding.physical_density_norm_integrated
+
+#print axioms EAS.HomogeneousEmbedding.mapHomogeneous_continuous
+#print axioms EAS.HomogeneousEmbedding.topWordEnergy_continuous
+#print axioms EAS.HomogeneousEmbedding.weakJacobianSize_continuous
+#print axioms EAS.HomogeneousEmbedding.densityGradientSize_continuous
+#print axioms EAS.HomogeneousEmbedding.densityNormRate_continuousOn
+#print axioms EAS.HomogeneousEmbedding.physical_density_norm_integrated_continuous
+
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_nonneg
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_le_norm
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_den_pos
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_ratio_identity
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_ratio_le
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_remainder
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_tendsto_zero
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_hessian_numerator
+
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_continuous
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_integrable
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_integral_tendsto
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_integral_le
+
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_hasFDerivAt
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_deriv_norm_le
+
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhiCLM_hasFDerivAt
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhiHessian_apply_self
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhiHessian_nonneg
+
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_contDiff
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_fderiv
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_second_chain
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_second_chain_le
+#print axioms EAS.HomogeneousEmbedding.density_laplacian_eq_second_sum
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_laplacian_le
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_time_chain
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_transport_diffusion
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_remainder_abs_le
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhiCLM_apply_abs_le
+
+#print axioms EAS.HomogeneousEmbedding.density_gradient_contDiffAt
+#print axioms EAS.HomogeneousEmbedding.density_gradient_hasDerivAt_of_equation
+#print axioms EAS.HomogeneousEmbedding.density_vector_fderiv_apply
+#print axioms EAS.HomogeneousEmbedding.density_adjoint_gradient_apply
+
+#print axioms EAS.HomogeneousEmbedding.density_gradient_scalar_evolution
+#print axioms EAS.HomogeneousEmbedding.density_gradient_equation_from_pde
+
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhiCLM_apply
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_matrix_abs_le
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_source_le
+
+#print axioms EAS.HomogeneousEmbedding.density_gradient_phi_pointwise
+#print axioms EAS.HomogeneousEmbedding.density_velocity_divergence_contDiffAt
+#print axioms EAS.HomogeneousEmbedding.density_gradient_phi_physical
+
+#print axioms EAS.HomogeneousEmbedding.density_cutoff_mul_integrable
+#print axioms EAS.HomogeneousEmbedding.density_cutoff_transport_compact
+#print axioms EAS.HomogeneousEmbedding.density_cutoff_laplacian_by_parts
+#print axioms EAS.HomogeneousEmbedding.density_cutoff_transport_by_parts
+
+#print axioms EAS.HomogeneousEmbedding.density_cutoff_subsolution_integral
+#print axioms EAS.HomogeneousEmbedding.density_cutoff_hasDerivAt_integral
+
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_lipschitz
+#print axioms EAS.HomogeneousEmbedding.densityGradientPhi_zero
+#print axioms EAS.HomogeneousEmbedding.densityPhiIntegral_continuous
+#print axioms EAS.HomogeneousEmbedding.densityPhiIntegral_le_norm
+#print axioms EAS.HomogeneousEmbedding.densityPhiIntegral_tendsto_norm
+
+#print axioms EAS.HomogeneousEmbedding.density_cutoff_error_bound
+
+#print axioms EAS.HomogeneousEmbedding.density_cutoff_time_bound
+
+#print axioms EAS.HomogeneousEmbedding.density_phi_temporal_integral_limit
+#print axioms EAS.HomogeneousEmbedding.density_W11_bound_of_phi
+
+#print axioms EAS.HomogeneousEmbedding.density_cutoff_time_limit
+
+#print axioms EAS.HomogeneousEmbedding.densityPhiField_joint_contDiff
+#print axioms EAS.HomogeneousEmbedding.densityPhiField_hasDerivAt
+#print axioms EAS.HomogeneousEmbedding.densityPhiTimeDerivative_continuous
+#print axioms EAS.HomogeneousEmbedding.densityPhiField_contDiff_space
+#print axioms EAS.HomogeneousEmbedding.densityPhiField_L1_energy
+#print axioms EAS.HomogeneousEmbedding.density_L1_representative
+
+#print axioms EAS.HomogeneousEmbedding.density_subsolution_integrated
+
+#print axioms EAS.HomogeneousEmbedding.physical_density_W11_integrated
+
+#print axioms EAS.HomogeneousEmbedding.densityTraceCLM_apply
+#print axioms EAS.HomogeneousEmbedding.densityTraceCLM_bound
+#print axioms EAS.HomogeneousEmbedding.density_divergence_eq_trace
+#print axioms EAS.HomogeneousEmbedding.density_gradient_divergence_bound
+
+#print axioms EAS.HomogeneousEmbedding.physical_density_W11_hessian_bound
+#print axioms EAS.HomogeneousInterpolation.nearKernel_integrable
+#print axioms EAS.HomogeneousInterpolation.alignment_majorant
+#print axioms EAS.HomogeneousInterpolation.alignment_zero
+#print axioms EAS.HomogeneousEmbedding.velocityRow_sq_sum
+#print axioms EAS.HomogeneousEmbedding.velocityRow_le
+#print axioms EAS.HomogeneousEmbedding.velocityRows_energy
+#print axioms EAS.HomogeneousEmbedding.velocityWord_le
+#print axioms EAS.HomogeneousEmbedding.velocity_source_work
+#print axioms EAS.HomogeneousEmbedding.viscous_velocity_energy
+#print axioms EAS.HomogeneousEmbedding.viscous_velocity_integrated
+#print axioms EAS.HomogeneousInterpolation.singular_compact_integrable
+#print axioms EAS.HomogeneousInterpolation.singular_weighted_derivative
+#print axioms EAS.HomogeneousInterpolation.smoothNear_weighted_le
+#print axioms EAS.HomogeneousInterpolation.smoothNear_integrable
+#print axioms EAS.MixedSobolev.shiftLp_pair
+#print axioms EAS.MixedSobolev.shiftGraph
+#print axioms EAS.MixedSobolev.shiftGraph_base
+#print axioms EAS.MixedSobolev.shiftGraph_top
+#print axioms EAS.HomogeneousInterpolation.shiftedGradientDensity_bound
+#print axioms EAS.MixedSobolev.shiftLp_top_continuous
+#print axioms EAS.MixedSobolev.shiftGraph_continuous
+#print axioms EAS.HomogeneousInterpolation.segment_average_bound
+#print axioms EAS.HomogeneousInterpolation.nearTopProduct_continuous
+#print axioms EAS.HomogeneousInterpolation.weightedPartial_integrable
+#print axioms EAS.HomogeneousInterpolation.nearAverage_bound
+#print axioms EAS.HomogeneousInterpolation.nearForceRow_bound
+#print axioms EAS.HomogeneousInterpolation.shiftGraph_norm
+#print axioms EAS.HomogeneousInterpolation.nearGraphProduct_integrable
+#print axioms EAS.HomogeneousInterpolation.nearGraphAverage_top
+#print axioms EAS.HomogeneousInterpolation.nearGradientGraph_top
+#print axioms EAS.HomogeneousInterpolation.nearGradientGraph_weak
+#print axioms EAS.HomogeneousInterpolation.nearGradientGraph_high
+#print axioms EAS.HomogeneousInterpolation.shiftedGradientDensity_ae
+#print axioms EAS.HomogeneousInterpolation.nearGraphAverage_test
+#print axioms EAS.HomogeneousInterpolation.nearGradientGraph_test
+#print axioms EAS.HomogeneousInterpolation.shiftedProduct_ae
+#print axioms EAS.HomogeneousInterpolation.lift_gradient_rows
+#print axioms EAS.HomogeneousInterpolation.nearForce_exists_of_test
+#print axioms EAS.HomogeneousInterpolation.injectAxis_norm
+#print axioms EAS.HomogeneousInterpolation.assembleAxes_base
+#print axioms EAS.HomogeneousInterpolation.assembleAxes_top
+#print axioms EAS.HomogeneousInterpolation.nearConstant_nonneg
+#print axioms EAS.HomogeneousInterpolation.nearDataRate_nonneg
+#print axioms EAS.HomogeneousInterpolation.topWordEnergy_le_uniform
+#print axioms EAS.HomogeneousInterpolation.near_energy_of_test
+#print axioms EAS.HomogeneousEmbedding.velocity_energy_triangle
+#print axioms EAS.HomogeneousEmbedding.velocity_source_split
+#print axioms EAS.HomogeneousEmbedding.viscous_velocity_split_integrated
+#print axioms EAS.HomogeneousInterpolation.smoothFar_bound
+#print axioms EAS.HomogeneousInterpolation.far_force_zero
+#print axioms EAS.HomogeneousInterpolation.physical_alignment_split
+#print axioms EAS.HomogeneousInterpolation.far_convolution_identity
+#print axioms EAS.HomogeneousInterpolation.offCenterCut_smooth
+#print axioms EAS.HomogeneousInterpolation.far_smooth
+#print axioms EAS.HomogeneousInterpolation.far_outside
+#print axioms EAS.HomogeneousInterpolation.far_scale
+#print axioms EAS.HomogeneousInterpolation.far_decay
+#print axioms EAS.HomogeneousInterpolation.radial_tail_integrable
+#print axioms EAS.HomogeneousInterpolation.far_derivative_L2
+#print axioms EAS.HomogeneousInterpolation.far_top_L2
+#print axioms EAS.HomogeneousEmbedding.test_word_commute
+#print axioms EAS.HomogeneousEmbedding.velocity_laplace_test
+#print axioms EAS.HomogeneousEmbedding.velocity_test_word
+#print axioms EAS.HomogeneousEmbedding.advRow_test
+#print axioms EAS.HomogeneousEmbedding.lapTestU_word
+#print axioms EAS.HomogeneousEmbedding.timeTestU_word
+#print axioms EAS.HomogeneousEmbedding.velocityRow_sub
+#print axioms EAS.HomogeneousEmbedding.velocity_equation_from_pde
+#print axioms EAS.HomogeneousEmbedding.velocity_rows_from_pde
+#print axioms EAS.HomogeneousEmbedding.velocity_integrated_from_pde
+#print axioms EAS.HomogeneousInterpolation.cutNear_smooth
+#print axioms EAS.HomogeneousInterpolation.cutNear_compact
+#print axioms EAS.HomogeneousInterpolation.cutNear_eventually
+#print axioms EAS.HomogeneousInterpolation.cutNear_bound
+#print axioms EAS.HomogeneousInterpolation.cutNear_weighted
+#print axioms EAS.HomogeneousInterpolation.near_singular_parts
+#print axioms EAS.HomogeneousInterpolation.near_compact_parts
+#print axioms EAS.HomogeneousInterpolation.near_increment_parts
+#print axioms EAS.HomogeneousInterpolation.axisD_cont
+#print axioms EAS.HomogeneousInterpolation.near_product_rule
+#print axioms EAS.HomogeneousInterpolation.velocity_segment
+#print axioms EAS.HomogeneousInterpolation.alongSegment_cont
+#print axioms EAS.HomogeneousInterpolation.nearPair_fubini
+#print axioms EAS.HomogeneousInterpolation.nearPair_zero
+#print axioms EAS.HomogeneousInterpolation.near_segment_sum
+#print axioms EAS.HomogeneousInterpolation.near_fixed_source
+#print axioms EAS.HomogeneousInterpolation.density_nearPair
+#print axioms EAS.HomogeneousInterpolation.density_force_test
+#print axioms EAS.HomogeneousInterpolation.physical_near_test
+#print axioms EAS.HomogeneousInterpolation.continuous_class_bound
+#print axioms EAS.HomogeneousInterpolation.compact_scalar_bound
+#print axioms EAS.HomogeneousInterpolation.near_axis_ae
+#print axioms EAS.HomogeneousInterpolation.shiftedPair_eq_test
+#print axioms EAS.HomogeneousInterpolation.near_gradient_physical
+#print axioms EAS.HomogeneousInterpolation.smoothNear_measurable
+#print axioms EAS.HomogeneousInterpolation.nearVector_measurable
+#print axioms EAS.HomogeneousInterpolation.nearVector_class
+#print axioms EAS.HomogeneousInterpolation.nearVector_component
+#print axioms EAS.HomogeneousInterpolation.near_vector_identity
+#print axioms EAS.HomogeneousInterpolation.near_physical_energy
+#print axioms EAS.HomogeneousInterpolation.near_energy_sobolev
+#print axioms EAS.HomogeneousInterpolation.far_kernel_graph
+#print axioms EAS.HomogeneousInterpolation.farGraphConv_integrable
+#print axioms EAS.HomogeneousInterpolation.farGraphConv_bound
+#print axioms EAS.HomogeneousInterpolation.farGraphConv_test
+#print axioms EAS.HomogeneousInterpolation.farScalarConv_bound
+#print axioms EAS.HomogeneousInterpolation.farScalarConv_measurable
+#print axioms EAS.HomogeneousInterpolation.farScalarConv_test
+#print axioms EAS.HomogeneousInterpolation.farGraphConv_ae
+#print axioms EAS.HomogeneousInterpolation.graph_base_le
+#print axioms EAS.HomogeneousInterpolation.graph_word_le
+#print axioms EAS.HomogeneousInterpolation.scalar_mass_bound
+#print axioms EAS.HomogeneousInterpolation.farEntry_bound
+#print axioms EAS.HomogeneousInterpolation.farEntry_ae
+#print axioms EAS.HomogeneousInterpolation.farVector_component
+#print axioms EAS.HomogeneousInterpolation.assembleAxes_ae
+#print axioms EAS.HomogeneousInterpolation.graph_projection_le
+#print axioms EAS.HomogeneousInterpolation.far_physical_energy
+#print axioms EAS.HomogeneousInterpolation.farDataRate_nonneg
+#print axioms EAS.HomogeneousInterpolation.physical_alignment_high
+#print axioms EAS.HomogeneousInterpolation.alignment_high_sobolev
+#print axioms EAS.HomogeneousInterpolation.physicalAlignment_congr
+#print axioms EAS.HomogeneousInterpolation.alignmentTest_eq
+#print axioms EAS.HomogeneousInterpolation.physical_velocity_force
+#print axioms EAS.HomogeneousInterpolation.alignmentRate_continuousOn
+#print axioms EAS.HomogeneousInterpolation.physical_velocity_integrated
+#print axioms EAS.HomogeneousEmbedding.scalar_word_laplacian
+#print axioms EAS.HomogeneousEmbedding.scalar_word_H2
+#print axioms EAS.HomogeneousEmbedding.velocitySlice_differentiable
+#print axioms EAS.HomogeneousEmbedding.velocityRow_regular
+#print axioms EAS.HomogeneousEmbedding.physical_velocity_higher
+#print axioms EAS.HomogeneousEmbedding.manuscriptVelocityRate_continuous
+#print axioms EAS.HomogeneousEmbedding.physicalVelocityRate_le
+#print axioms EAS.HomogeneousEmbedding.physicalVelocityRate_continuous
+#print axioms EAS.HomogeneousEmbedding.velocity_manuscript
+#print axioms EAS.Viscous.penalty_contact
+#print axioms EAS.Viscous.penalty_spatial
+#print axioms EAS.Viscous.penalty_time
+#print axioms EAS.Viscous.penalty_gap
+#print axioms EAS.Viscous.penalty_comparison
+#print axioms EAS.Viscous.comparison_interior
+#print axioms EAS.Viscous.projection_force
+#print axioms EAS.Viscous.velocity_maximum
+#print axioms EAS.Viscous.density_nonnegative
+#print axioms EAS.Viscous.mass_test
+#print axioms EAS.Viscous.mass_test_abs
+#print axioms EAS.Viscous.mass_conserved
+#print axioms EAS.Viscous.mass_maximum
+#print axioms EAS.Viscous.velocity_antitone
+#print axioms EAS.UniformTime.quadratic_time
+#print axioms EAS.UniformTime.size_bounds
+#print axioms EAS.UniformTime.size_continuous
+#print axioms EAS.UniformTime.jacobian_bound
+#print axioms EAS.UniformTime.joint_quadratic
+#print axioms EAS.UniformTime.common_comparison
+#print axioms EAS.UniformTime.column_bound
+#print axioms EAS.UniformTime.operator_bounds
+#print axioms EAS.UniformTime.velocity_derivative_bounds
+#print axioms EAS.UniformTime.extend_integral
+#print axioms EAS.UniformTime.Slab.speed_continuous
+#print axioms EAS.UniformTime.Slab.high_continuous
+#print axioms EAS.UniformTime.Slab.high_nonneg
+#print axioms EAS.UniformTime.Slab.speed_le
+#print axioms EAS.UniformTime.Slab.gradient_estimate
+#print axioms EAS.UniformTime.Slab.slice_smooth
+#print axioms EAS.UniformTime.Slab.density_rhs_continuous
+#print axioms EAS.UniformTime.Slab.low_bounds
+#print axioms EAS.UniformTime.orderBound
+#print axioms EAS.UniformTime.common_time
+#print axioms EAS.UniformTime.wordIndex_surjective
+#print axioms EAS.UniformTime.index_word
+#print axioms EAS.UniformTime.word_injective
+#print axioms EAS.UniformTime.top_sq
+#print axioms EAS.UniformTime.word_eq
+#print axioms EAS.UniformTime.top_comparison
+#print axioms EAS.UniformTime.selected_energy
+#print axioms EAS.UniformTime.selected_density_sq
+#print axioms EAS.UniformTime.integrate_norm
+#print axioms EAS.UniformTime.density_rows
+#print axioms EAS.UniformTime.density_exact
+#print axioms EAS.UniformTime.top_continuous
+#print axioms EAS.UniformTime.rowIndex_injective
+#print axioms EAS.UniformTime.selected_velocity_sq
+#print axioms EAS.UniformTime.velocity_source_sum
+#print axioms EAS.UniformTime.velocity_rows
+#print axioms EAS.UniformTime.velocity_exact
+#print axioms EAS.UniformTime.articleSize_one
+#print axioms EAS.UniformTime.size_comparison
+#print axioms EAS.UniformTime.articleSize_continuous
+#print axioms EAS.UniformTime.article_quadratic
+#print axioms EAS.UniformTime.article_comparison
+#print axioms EAS.UniformTime.article_time
+#print axioms EAS.UniformTime.uniform_lifespan
+#print axioms EAS.UniformTime.massClass_ae
+#print axioms EAS.UniformTime.gradientClass_ae
+#print axioms EAS.UniformTime.massClass_mollify
+#print axioms EAS.UniformTime.gradientClass_mollify
+#print axioms EAS.UniformTime.initial_one
+#print axioms EAS.UniformTime.top_mollify_le
+#print axioms EAS.UniformTime.L1_mollify_le
+#print axioms EAS.UniformTime.initial_mollify_le
+#print axioms EAS.UniformTime.starts_size
+#print axioms EAS.UniformTime.mollified_time
+#print axioms EAS.Mild.weight_integrable
+#print axioms EAS.Mild.weight_integral
+#print axioms EAS.Mild.Kernel.lag_continuous
+#print axioms EAS.Mild.Kernel.integrand_bound
+#print axioms EAS.Mild.Kernel.integrand_integrable
+#print axioms EAS.Mild.Kernel.integral_continuous
+#print axioms EAS.Mild.Kernel.duhamel_eq
+#print axioms EAS.Mild.Kernel.duhamel_norm
+#print axioms EAS.Mild.Kernel.duhamel_sub
+#print axioms EAS.Mild.Kernel.step_bound
+#print axioms EAS.Mild.Kernel.step_contract
+#print axioms EAS.Mild.Kernel.fixed_point
+#print axioms EAS.Mild.Kernel.solves_iff
+#print axioms EAS.Mild.Kernel.initial
+#print axioms EAS.Mild.Kernel.stable
+#print axioms EAS.Mild.Kernel.local_time
+#print axioms EAS.Mild.Kernel.local_solution
+#print axioms EAS.Mild.mass_base
+#print axioms EAS.Mild.mass_norm
+#print axioms EAS.Mild.force_exists
+#print axioms EAS.Mild.forceBase_ae
+#print axioms EAS.Mild.force_integrable
+#print axioms EAS.Mild.forceLinear
+#print axioms EAS.Mild.forceBounded
+#print axioms EAS.Mild.force_range
+#print axioms EAS.Mild.forceCLM
+#print axioms EAS.Mild.forceCLM_ae
+#print axioms EAS.Mild.stateForce
+#print axioms EAS.Mild.heat_congr
+#print axioms EAS.Mild.heat_sub
+#print axioms EAS.Mild.heat_add
+#print axioms EAS.Mild.heat_smul
+#print axioms EAS.Mild.jetLinear
+#print axioms EAS.Mild.jet_bound
+#print axioms EAS.Mild.heatJetCLM
+#print axioms EAS.Mild.heatJet_ae
+#print axioms EAS.Mild.heatJet_norm
+#print axioms EAS.Mild.heatLinear
+#print axioms EAS.Mild.heat_bound
+#print axioms EAS.Mild.heatCLM
+#print axioms EAS.Mild.heat_ae
+#print axioms EAS.Mild.heat_norm
+#print axioms EAS.Mild.heatEval
+#print axioms EAS.Mild.heatEval_norm
+#print axioms EAS.Mild.heatPartial
+#print axioms EAS.Mild.heatPartial_ae
+#print axioms EAS.Mild.heatPartial_norm
+#print axioms EAS.Mild.heatDiv
+#print axioms EAS.Mild.heatDiv_ae
+#print axioms EAS.Mild.heatDiv_norm
+#print axioms EAS.Mild.vectorRow
+#print axioms EAS.Mild.fluxRow
+#print axioms EAS.Mild.fluxRow_ae
+#print axioms EAS.Mild.post
+#print axioms EAS.Mild.post_norm
+#print axioms EAS.Mild.heatFlux
+#print axioms EAS.Mild.heatFlux_norm
+#print axioms EAS.Mild.heatFlux_ae
+#print axioms EAS.Mild.heatFlux_bound
+#print axioms EAS.Mild.heatHm
+#print axioms EAS.Mild.heatHm_bound
+#print axioms EAS.Mild.heatW11
+#print axioms EAS.Mild.heatW11_bound
+#print axioms EAS.Mild.physicalDiv
+#print axioms EAS.Mild.heatHm_base
+#print axioms EAS.Mild.heatW11_base
+#print axioms EAS.Mild.heatDensity_compatible
+#print axioms EAS.Mild.heatVelocityRows
+#print axioms EAS.Mild.heatVelocityRows_norm
+#print axioms EAS.Mild.heatVelocity
+#print axioms EAS.Mild.heatVelocity_top
+#print axioms EAS.Mild.bilinear_constant
+#print axioms EAS.Mild.heatVelocity_bilinear_bound
+#print axioms EAS.Mild.heatForce
+#print axioms EAS.Mild.heatForce_bound
+#print axioms EAS.Mild.heatForce_ae
+#print axioms EAS.Mild.bilinear_difference
+#print axioms EAS.Mild.heatForce_difference
+#print axioms EAS.Mild.heatHm_difference
+#print axioms EAS.Mild.heatW11_difference
+#print axioms EAS.Mild.translated_pairing
+#print axioms EAS.Mild.kernel_test_integrable
+#print axioms EAS.Mild.shiftedTest
+#print axioms EAS.Mild.shift_derivative
+#print axioms EAS.Mild.kernel_test
+#print axioms EAS.Mild.kernel_weak_test
+#print axioms EAS.Mild.heat_weak
+#print axioms EAS.Mild.heatCLM_weak
+#print axioms EAS.Mild.heatVelocity_mem
+#print axioms EAS.Mild.velocityHeat
+#print axioms EAS.Mild.velocityHeat_norm
+#print axioms EAS.Mild.velocityHeat_base
+#print axioms EAS.Mild.alignmentHeat
+#print axioms EAS.Mild.alignmentHeat_ae
+#print axioms EAS.Mild.alignmentHeat_bound
+#print axioms EAS.Mild.smooth_weak_eq
+#print axioms EAS.Mild.smooth_div_component
+#print axioms EAS.Mild.smooth_div_weak
+#print axioms EAS.Mild.toVolume
+#print axioms EAS.Mild.toDomain
+#print axioms EAS.Mild.toVolume_ae
+#print axioms EAS.Mild.toDomain_ae
+#print axioms EAS.Mild.domainOp
+#print axioms EAS.Mild.domainOp_bound
+#print axioms EAS.Mild.domainOp_weak
+#print axioms EAS.Mild.sobolevMapLinear
+#print axioms EAS.Mild.sobolevMap_bound
+#print axioms EAS.Mild.sobolevMap
+#print axioms EAS.Mild.sobolevMap_norm
+#print axioms EAS.Mild.sobolevMap_ae
+#print axioms EAS.Mild.heat_preserves
+#print axioms EAS.Mild.heatDiv_preserves
+#print axioms EAS.Mild.sobolevHeat
+#print axioms EAS.Mild.sobolevDivHeat
+#print axioms EAS.Mild.sobolevHeat_ae
+#print axioms EAS.Mild.sobolevDivHeat_ae
+#print axioms EAS.Mild.sobolevHeat_norm
+#print axioms EAS.Mild.sobolevDivHeat_norm
+#print axioms EAS.Mild.densityHeatPair
+#print axioms EAS.Mild.densityHeat_mem
+#print axioms EAS.Mild.densityHeat
+#print axioms EAS.Mild.densityHeat_base
+#print axioms EAS.Mild.densityHeat_norm
+#print axioms EAS.Mild.pairedBilinear
+#print axioms EAS.Mild.pairedBilinear_val
+#print axioms EAS.Mild.velocityExponent
+#print axioms EAS.Mild.propagatedHm
+#print axioms EAS.Mild.propagatedW11
+#print axioms EAS.Mild.propagated_mem
+#print axioms EAS.Mild.densityDivHeat
+#print axioms EAS.Mild.densityDivHeat_ae
+#print axioms EAS.Mild.paired_bound
+#print axioms EAS.Mild.post_heat_bound
+#print axioms EAS.Mild.propagatedHm_bound
+#print axioms EAS.Mild.propagatedW11_bound
+#print axioms EAS.Mild.densityDivHeat_bound
+#print axioms EAS.Mild.finite_translation
+#print axioms EAS.Mild.uniform_translation
+#print axioms EAS.Mild.shift_zero
+#print axioms EAS.Mild.averageShift
+#print axioms EAS.Mild.shift_integrable
+#print axioms EAS.Mild.averageShift_continuous
+#print axioms EAS.Mild.test_ext
+#print axioms EAS.Mild.averageShift_pair
+#print axioms EAS.Mild.heat_scaled_integral
+#print axioms EAS.Mild.heat_as_average
+#print axioms EAS.Mild.heatPath
+#print axioms EAS.Mild.heatPath_ae
+#print axioms EAS.Mild.heatPath_average
+#print axioms EAS.Mild.heatPath_continuous
+#print axioms EAS.Mild.heatPath_norm
+#print axioms EAS.Mild.heatPath_zero
+#print axioms EAS.Mild.sobolevPath
+#print axioms EAS.Mild.sobolevPath_row
+#print axioms EAS.Mild.sobolevPath_continuous
+#print axioms EAS.Mild.sobolevPath_norm
+#print axioms EAS.Mild.freeDensity
+#print axioms EAS.Mild.freeVelocity
+#print axioms EAS.Mild.freeDensity_val
+#print axioms EAS.Mild.freeVelocity_val
+#print axioms EAS.Mild.freeDensity_continuous
+#print axioms EAS.Mild.freeDensity_norm
+#print axioms EAS.Mild.velocity_translation
+#print axioms EAS.Mild.freeVelocity_continuous
+#print axioms EAS.Mild.freeVelocity_norm
+#print axioms EAS.Mild.freePath
+#print axioms EAS.Mild.freePath_norm
+#print axioms EAS.Mild.freePath_initial
+#print axioms EAS.Mild.freePath_trace
+#print axioms EAS.Mild.solution_with_freePath
+#print axioms EAS.Mild.dilateLp
+#print axioms EAS.Mild.dilateLp_continuous
+#print axioms EAS.Mild.rootTime
+#print axioms EAS.Mild.invRootTime
+#print axioms EAS.Mild.rootTime_continuous
+#print axioms EAS.Mild.invRootTime_continuous
+#print axioms EAS.Mild.partial_dilation
+#print axioms EAS.Mild.partial_continuous
+#print axioms EAS.Mild.div_continuous
+#print axioms EAS.Mild.sobolevDiv_continuous
+#print axioms EAS.Mild.continuous_family
+#print axioms EAS.Mild.bilinear_continuous
+#print axioms EAS.Mild.velocityHeat_continuous
+#print axioms EAS.Mild.alignmentHeat_continuous
+#print axioms EAS.Mild.densityDivHeat_continuous
+#print axioms EAS.Mild.coupled
+#print axioms EAS.Mild.coupled_apply
+#print axioms EAS.Mild.coupled_norm
+#print axioms EAS.Mild.scaledCoupling
+#print axioms EAS.Mild.scaledCoupling_apply
+#print axioms EAS.Mild.scaledCoupling_continuous
+#print axioms EAS.Mild.scaledCoupling_bound
+#print axioms EAS.Mild.buildKernel
+#print axioms EAS.Mild.mixedKernel
+#print axioms EAS.Mild.mixedKernel_apply
+#print axioms EAS.Mild.mixed_solution
+#print axioms EAS.Mild.gainRows
+#print axioms EAS.Mild.gainRows_mem
+#print axioms EAS.Mild.gainHeat
+#print axioms EAS.Mild.gainHeat_base
+#print axioms EAS.Mild.gainHeat_bound
+#print axioms EAS.Mild.lowerHeat_continuous
+#print axioms EAS.Mild.gainHeat_continuous
+#print axioms EAS.Mild.advected_bound
+#print axioms EAS.Mild.advected
+#print axioms EAS.Mild.advected_ae
+#print axioms EAS.Mild.solution_of_advection
+#print axioms EAS.Mild.sumBilinear
+#print axioms EAS.Mild.sumBilinear_apply
+#print axioms EAS.Mild.advColumn
+#print axioms EAS.Mild.advColumn_ae
+#print axioms EAS.Mild.advCoordinate
+#print axioms EAS.Mild.advBase
+#print axioms EAS.Mild.advBase_ae
+#print axioms EAS.Mild.AdvectionRegular
+#print axioms EAS.Mild.lowerBase
+#print axioms EAS.Mild.advection_range
+#print axioms EAS.Mild.advectionLift
+#print axioms EAS.Mild.advectionLift_ae
+#print axioms EAS.Mild.advected_physical
+#print axioms EAS.Mild.local_of_advection_regular
+#print axioms EAS.Mild.advScalarRows
+#print axioms EAS.Mild.advScalar_top
+#print axioms EAS.Mild.advScalar_continuous
+#print axioms EAS.Mild.advScalar_base
+#print axioms EAS.Mild.advScalar_smooth
+#print axioms EAS.Mild.advScalar_mem
+#print axioms EAS.Mild.advAxis
+#print axioms EAS.Mild.advAxis_base
+#print axioms EAS.Mild.advection_regular
+#print axioms EAS.Mild.viscous_mild_local
+#print axioms EAS.Mild.viscous_integrand
+#print axioms EAS.Mild.mollified_L2_derivatives
+#print axioms EAS.Mild.mollified_top
+#print axioms EAS.Mild.lift_scalar_velocity
+#print axioms EAS.Mild.mollifyBase_proj
+#print axioms EAS.Mild.lift_velocity
+#print axioms EAS.Mild.lift_Hm
+#print axioms EAS.Mild.lift_density
+#print axioms EAS.Mild.lift_state
+#print axioms EAS.Mild.Related
+#print axioms EAS.Mild.Compatible
+#print axioms EAS.Mild.step_related
+#print axioms EAS.Mild.picard_tendsto
+#print axioms EAS.Mild.related_solutions
+#print axioms EAS.Mild.paired_time
+#print axioms EAS.Mild.observe
+#print axioms EAS.Mild.observe_apply
+#print axioms EAS.Mild.free_related
+#print axioms EAS.Mild.easKernel
+#print axioms EAS.Mild.physicalStep
+#print axioms EAS.Mild.step_unique
+#print axioms EAS.Mild.step_observed
+#print axioms EAS.Mild.regularBase
+#print axioms EAS.Mild.regular_observe
+#print axioms EAS.Mild.step_compare
+#print axioms EAS.Mild.eas_compatible
+#print axioms EAS.Mild.common_local
+#print axioms EAS.Mild.viscous_pair
+#print axioms EAS.Mild.lift_observe
+#print axioms EAS.Mild.mollified_pair
+#print axioms EAS.Mild.mollified_plus_two
+#print axioms EAS.Mild.slide
+#print axioms EAS.Mild.segment
+#print axioms EAS.Mild.segment_norm
+#print axioms EAS.Mild.Kernel.lag_formula
+#print axioms EAS.Mild.Kernel.lag_on
+#print axioms EAS.Mild.Kernel.segment_split
+#print axioms EAS.Mild.Kernel.residual
+#print axioms EAS.Mild.Kernel.solves_residual
+#print axioms EAS.Mild.Kernel.residual_bound
+#print axioms EAS.Mild.Kernel.residual_segment
+#print axioms EAS.Mild.residual_related
+#print axioms EAS.Mild.Kernel.local_identify
+#print axioms EAS.Mild.Kernel.smaller_time
+#print axioms EAS.Mild.local_comparison
+#print axioms EAS.Mild.finite_steps
+#print axioms EAS.Mild.compare_solutions
+#print axioms EAS.Mild.Kernel.unique_solution
+#print axioms EAS.Mild.shorten
+#print axioms EAS.Mild.Kernel.shorten_solution
+#print axioms EAS.Mild.common_interval
+#print axioms EAS.Mild.free_common
+#print axioms EAS.Mild.viscous_common
+#print axioms EAS.Mild.viscous_unique
+#print axioms EAS.Mild.freeze
+#print axioms EAS.Mild.freeze_norm
+#print axioms EAS.Mild.glue
+#print axioms EAS.Mild.glue_before
+#print axioms EAS.Mild.glue_after
+#print axioms EAS.Mild.glue_prefix
+#print axioms EAS.Mild.Kernel.history
+#print axioms EAS.Mild.Kernel.history_apply
+#print axioms EAS.Mild.Kernel.history_zero
+#print axioms EAS.Mild.Kernel.history_congr
+#print axioms EAS.Mild.Kernel.history_bound
+#print axioms EAS.Mild.Kernel.solves_residual_iff
+#print axioms EAS.Mild.Kernel.residual_prefix
+#print axioms EAS.Mild.Kernel.prefix_of_solution
+#print axioms EAS.Mild.Kernel.restart
+#print axioms EAS.Mild.Kernel.restart_initial
+#print axioms EAS.Mild.Kernel.glue_solution
+#print axioms EAS.Mild.Kernel.restart_bound
+#print axioms EAS.Mild.Kernel.extension_time
+#print axioms EAS.Mild.shorten_norm
+#print axioms EAS.Mild.Kernel.continue_bounded
+#print axioms EAS.Mild.viscous_continuation
+#print axioms EAS.Mild.viscous_higher
+#print axioms EAS.Mild.row_le_gradient
+#print axioms EAS.Mild.w11_le
+#print axioms EAS.Mild.velocity_le_exact
+#print axioms EAS.Mild.state_le_exact
+#print axioms EAS.Mild.Realizes
+#print axioms EAS.Mild.realizes_size
+#print axioms EAS.Mild.Viscous
+#print axioms EAS.Mild.ClassicalLift
+#print axioms EAS.Mild.viscous_trace
+#print axioms EAS.Mild.lifted_estimate
+#print axioms EAS.Mild.viscous_lifted_time
+#print axioms EAS.Mild.uniform_mollified_time
+#print axioms EAS.Mild.gradientMap
+#print axioms EAS.Mild.gradientMap_apply
+#print axioms EAS.Mild.curve
+#print axioms EAS.Mild.curve_continuous
+#print axioms EAS.Mild.curve_apply
+#print axioms EAS.Mild.curve_components
+#print axioms EAS.Mild.lower_density_of_observe
+#print axioms EAS.Mild.joint_of_classes
+#print axioms EAS.Mild.curve_velocity
+#print axioms EAS.Mild.gradient_of_rep
+#print axioms EAS.Mild.gradient_slice
+#print axioms EAS.Mild.NonnegativeData
+#print axioms EAS.Mild.mollified_nonnegative
+#print axioms EAS.Mild.initial_nonnegative
+#print axioms EAS.Mild.field
+#print axioms EAS.Mild.Pointwise
+#print axioms EAS.Mild.toSlab
+#print axioms EAS.Mild.toSlab_realizes
+#print axioms EAS.Mild.divergence_product_exists
+#print axioms EAS.Mild.productCurve
+#print axioms EAS.Mild.productCurve_spec
+#print axioms EAS.Mild.densityCurve
+#print axioms EAS.Mild.Evolution
+#print axioms EAS.Mild.toHigher
+#print axioms EAS.Mild.realized_pair
+#print axioms EAS.Mild.gradient_same
+#print axioms EAS.Mild.jacobian_same
+#print axioms EAS.Mild.bounded_same
+#print axioms EAS.Mild.density_gradient_same
+#print axioms EAS.Mild.w11_same
+#print axioms EAS.Mild.coefficientSize
+#print axioms EAS.Mild.coefficients_same
+#print axioms EAS.Mild.coefficient_continuous
+#print axioms EAS.Mild.coefficient_bound
+#print axioms EAS.Mild.highSize
+#print axioms EAS.Mild.high_one
+#print axioms EAS.Mild.low_bounds
+#print axioms EAS.Mild.state_le_high
+#print axioms EAS.Mild.high_majorants
+#print axioms EAS.Mild.high_rates
+#print axioms EAS.Mild.integral_growth
+#print axioms EAS.Mild.two_rates
+#print axioms EAS.Mild.rate_sum_bound
+#print axioms EAS.Mild.high_growth
+#print axioms EAS.Mild.bounded_higher_paths
+#print axioms EAS.Mild.higher_persistence
+#print axioms EAS.Mild.Kernel.duhamelCLM
+#print axioms EAS.Mild.Kernel.duhamelCLM_apply
+#print axioms EAS.Mild.Kernel.linearPart
+#print axioms EAS.Mild.Kernel.linearPart_apply
+#print axioms EAS.Mild.Kernel.residual_derivative
+#print axioms EAS.Mild.Kernel.residual_smooth
+#print axioms EAS.Mild.damp
+#print axioms EAS.Mild.damp_cancel
+#print axioms EAS.Mild.damp_sub
+#print axioms EAS.Mild.quadratic_derivative
+#print axioms EAS.Mild.dampWeight
+#print axioms EAS.Mild.Kernel.damp_le
+#print axioms EAS.Mild.Kernel.damp_integrable
+#print axioms EAS.Mild.Kernel.damp_small
+#print axioms EAS.Mild.Kernel.damp_point
+#print axioms EAS.Mild.Kernel.damp_norm
+#print axioms EAS.Mild.damp_cancel'
+#print axioms EAS.Mild.Kernel.linear_solve
+#print axioms EAS.Mild.Kernel.linear_equiv
+#print axioms EAS.Mild.Kernel.smooth_inverse
+#print axioms EAS.Mild.Kernel.smooth_family
+#print axioms EAS.Mild.Kernel.open_solvable
+#print axioms EAS.Mild.pathOperator
+#print axioms EAS.Mild.freeMap
+#print axioms EAS.Mild.freeMap_apply
+#print axioms EAS.Mild.stateNormed
+#print axioms EAS.Mild.Kernel.smooth_data
+#print axioms EAS.Mild.pathNormed
+#print axioms EAS.Mild.Kernel.data_family
+#print axioms EAS.Mild.viscous_smooth_data
+#print axioms EAS.Mild.viscous_smooth_family
+#print axioms EAS.Mild.Kernel.data_limit
+#print axioms EAS.Mild.viscous_stability
+#print axioms EAS.Mild.state_approximation
+#print axioms EAS.Mild.viscous_mollified_limit
+#print axioms EAS.Mild.translate
+#print axioms EAS.Mild.translate_ae
+#print axioms EAS.Mild.shift_ae
+#print axioms EAS.Mild.gaussian_translate
+#print axioms EAS.Mild.alignment_translate
+#print axioms EAS.Mild.adv_translate
+#print axioms EAS.Mild.shiftBase
+#print axioms EAS.Mild.shift_flux
+#print axioms EAS.Mild.shift_force
+#print axioms EAS.Mild.shift_transport
+#print axioms EAS.Mild.translate_step
+#print axioms EAS.Mild.translate_difference
+#print axioms EAS.Mild.translated_compare
+#print axioms EAS.Mild.translated_kernel
+#print axioms EAS.Mild.translated_free
+#print axioms EAS.Mild.translated_solution
+#print axioms EAS.Mild.shift_preserves
+#print axioms EAS.Mild.shiftSob
+#print axioms EAS.Mild.shiftSob_ae
+#print axioms EAS.Mild.shiftSob_continuous
+#print axioms EAS.Mild.shiftDensity
+#print axioms EAS.Mild.shiftState
+#print axioms EAS.Mild.shiftMass
+#print axioms EAS.Mild.observe_shift
+#print axioms EAS.Mild.shiftDensity_continuous
+#print axioms EAS.Mild.shiftState_continuous
+#print axioms EAS.Mild.shift_add
+#print axioms EAS.Mild.shift_average
+#print axioms EAS.Mild.average_mollifier
+#print axioms EAS.Mild.velocity_ext
+#print axioms EAS.Mild.density_ext
+#print axioms EAS.Mild.observe_injective
+#print axioms EAS.Mild.shiftState_zero
+#print axioms EAS.Mild.convolution_projection
+#print axioms EAS.Mild.smooth_projection_pair
+#print axioms EAS.Mild.mollified_orbit_smooth
+#print axioms EAS.Mild.shiftSob_bound
+#print axioms EAS.Mild.shiftState_bound
+#print axioms EAS.Mild.induceMap
+#print axioms EAS.Mild.stateTranslation
+#print axioms EAS.Mild.stateTranslation_apply
+#print axioms EAS.Mild.Kernel.transport_solution
+#print axioms EAS.Mild.shiftPath
+#print axioms EAS.Mild.shift_solves
+#print axioms EAS.Mild.shiftPath_smooth
+#print axioms EAS.Mild.point_map
+#print axioms EAS.Mild.point_orbit
+#print axioms EAS.Mild.density_continuous_rep
+#print axioms EAS.Mild.velocity_continuous_rep
+#print axioms EAS.Mild.densityProjection
+#print axioms EAS.Mild.densityProjection_ae
+#print axioms EAS.Mild.orbit_eval
+#print axioms EAS.Mild.density_point
+#print axioms EAS.Mild.velocity_point
+#print axioms EAS.Mild.lift_point
+#print axioms EAS.Mild.Spatial
+#print axioms EAS.Mild.spatial_of_orbit
+#print axioms EAS.Mild.spatial_mollified
+#print axioms EAS.Mild.eval_spatial
+#print axioms EAS.Mild.eval_partials
+#print axioms EAS.Mild.joint_partials
+#print axioms EAS.Mild.Spatial.joint
+#print axioms EAS.Mild.map_partials
+#print axioms EAS.Mild.partial_translate
+#print axioms EAS.Mild.shiftState_add
+#print axioms EAS.Mild.partial_state
+#print axioms EAS.Mild.derivativePath
+#print axioms EAS.Mild.derivativePath_apply
+#print axioms EAS.Mild.smooth_at_time
+#print axioms EAS.Mild.derivative_observed
+#print axioms EAS.Mild.density_derivative
+#print axioms EAS.Mild.velocity_derivative
+#print axioms EAS.Mild.density_L2_row
+#print axioms EAS.Mild.velocity_L2_row
+#print axioms EAS.Mild.higher_density_path
+#print axioms EAS.Mild.higher_velocity_row
+#print axioms EAS.Mild.higher_velocity_path
+#print axioms EAS.Mild.combine_high
+#print axioms EAS.Mild.higher_state_path
+#print axioms EAS.Mild.solves_transfer
+#print axioms EAS.Mild.higher_mild
+#print axioms EAS.Mild.mollified_persistence
+#print axioms EAS.Mild.heat_initial_eq
+#print axioms EAS.Mild.heat_trace_deriv
+#print axioms EAS.Mild.heat_integrable_orbit
+#print axioms EAS.Mild.heat_project_orbit
+#print axioms EAS.Mild.heat_shift_orbit
+#print axioms EAS.Mild.freeOp
+#print axioms EAS.Mild.freeOp_apply
+#print axioms EAS.Mild.freeOp_continuous
+#print axioms EAS.Mild.freeOp_bound
+#print axioms EAS.Mild.freeOp_shift
+#print axioms EAS.Mild.freeOp_gaussian
+#print axioms EAS.Mild.map_laplacian
+#print axioms EAS.Mild.scalar_orbit_heat
+#print axioms EAS.Mild.integral_of_scalar_deriv
+#print axioms EAS.Mild.derivative_of_integrated
+#print axioms EAS.Mild.orbit_heat_integral
+#print axioms EAS.Mild.freeOp_zero
+#print axioms EAS.Mild.freeOp_gaussian_at
+#print axioms EAS.Mild.stateLap
+#print axioms EAS.Mild.freeOp_integral
+#print axioms EAS.Mild.freeOp_derivative
+#print axioms EAS.Mild.triangle_swap
+#print axioms EAS.Mild.volterra_deriv
+#print axioms EAS.Mild.joint_contract
+#print axioms EAS.Mild.linear_duhamel
+#print axioms EAS.Mild.freeOp_joint
+#print axioms EAS.Mild.heat_duhamel_deriv
+#print axioms EAS.Mild.heat_source_cont
+#print axioms EAS.Mild.sourceMap
+#print axioms EAS.Mild.heatSource
+#print axioms EAS.Mild.heatSource_apply
+#print axioms EAS.Mild.pathLap
+#print axioms EAS.Mild.pathLap_apply
+#print axioms EAS.Mild.lap_map
+#print axioms EAS.Mild.commute_source
+#print axioms EAS.Mild.heatSource_shift
+#print axioms EAS.Mild.heatSource_lap
+#print axioms EAS.Mild.curve_lap
+#print axioms EAS.Mild.scalar_integral
+#print axioms EAS.Mild.heatSource_deriv
+#print axioms EAS.Mild.stateLap_add
+#print axioms EAS.Mild.map_orbit
+#print axioms EAS.Mild.scale_deriv
+#print axioms EAS.Mild.freeOp_orbit
+#print axioms EAS.Mild.freeOp_lap
+#print axioms EAS.Mild.scaled_heat_deriv
+#print axioms EAS.Mild.heatSource_orbit
+#print axioms EAS.Mild.combine_deriv
+#print axioms EAS.Mild.forced_heat_deriv
+#print axioms EAS.Mild.deriv_local
+#print axioms EAS.Mild.mild_to_strong
+#print axioms EAS.Mild.integral_open_eq
+#print axioms EAS.Mild.SourceFor
+#print axioms EAS.Mild.source_formula
+#print axioms EAS.Mild.viscous_strong
+#print axioms EAS.Mild.fluxH
+#print axioms EAS.Mild.fluxW
+#print axioms EAS.Mild.flux_mem
+#print axioms EAS.Mild.fluxComponent
+#print axioms EAS.Mild.fluxComponent_ae
+#print axioms EAS.Mild.pathProduct
+#print axioms EAS.Mild.pathProduct_smooth
+#print axioms EAS.Mild.stateProduct
+#print axioms EAS.Mild.product_orbit
+#print axioms EAS.Mild.packFlux
+#print axioms EAS.Mild.stateFlux
+#print axioms EAS.Mild.stateFlux_apply
+#print axioms EAS.Mild.flux_shift
+#print axioms EAS.Mild.shift_pair_zero
+#print axioms EAS.Mild.stateFlux_shift
+#print axioms EAS.Mild.flux_orbit
+#print axioms EAS.Mild.derivative_orbit
+#print axioms EAS.Mild.mapped_sum
+#print axioms EAS.Mild.shiftPath_sum
+#print axioms EAS.Mild.neg_sum_orbit
+#print axioms EAS.Mild.densitySource
+#print axioms EAS.Mild.densitySource_orbit
+#print axioms EAS.Mild.path_mass_sum
+#print axioms EAS.Mild.densitySource_ae
+#print axioms EAS.Mild.freeOp_partial
+#print axioms EAS.Mild.freeOp_path_partial
+#print axioms EAS.Mild.flux_mem_one
+#print axioms EAS.Mild.heat_flux_component
+#print axioms EAS.Mild.heat_mass_rep
+#print axioms EAS.Mild.mass_partial
+#print axioms EAS.Mild.flux_partial
+#print axioms EAS.Mild.density_div_eq
+#print axioms EAS.Mild.density_heat_ae
+#print axioms EAS.Mild.density_kernel_eq
+#print axioms EAS.Mild.fieldMap
+#print axioms EAS.Mild.fieldRow
+#print axioms EAS.Mild.fieldRow_ae
+#print axioms EAS.Mild.sumPair
+#print axioms EAS.Mild.sumPair_apply
+#print axioms EAS.Mild.vectorRowMul
+#print axioms EAS.Mild.sum_axes
+#print axioms EAS.Mild.vectorRowMul_ae
+#print axioms EAS.Mild.vectorRowMul_shift
+#print axioms EAS.Mild.packRow
+#print axioms EAS.Mild.stateRow
+#print axioms EAS.Mild.shift_zero_pair
+#print axioms EAS.Mild.stateRow_shift
+#print axioms EAS.Mild.advectSource
+#print axioms EAS.Mild.advectSource_orbit
+#print axioms EAS.Mild.path_vel_sum
+#print axioms EAS.Mild.advectSource_ae
+#print axioms EAS.Mild.packAlign
+#print axioms EAS.Mild.stateAlign
+#print axioms EAS.Mild.force_shift
+#print axioms EAS.Mild.stateAlign_shift
+#print axioms EAS.Mild.alignment_orbit
+#print axioms EAS.Mild.advected_eq_heat
+#print axioms EAS.Mild.velocitySource
+#print axioms EAS.Mild.velocity_heat_eq
+#print axioms EAS.Mild.mergePath
+#print axioms EAS.Mild.merge_smooth
+#print axioms EAS.Mild.add_orbit
+#print axioms EAS.Mild.merge_orbit
+#print axioms EAS.Mild.easSource
+#print axioms EAS.Mild.easSource_orbit
+#print axioms EAS.Mild.heat_pair
+#print axioms EAS.Mild.easSource_eq
+#print axioms EAS.Mild.mollified_strong
+#print axioms EAS.Mild.testState
+#print axioms EAS.Mild.testState_apply
+#print axioms EAS.Mild.testState_rep
+#print axioms EAS.Mild.second_test
+#print axioms EAS.Mild.advection_coordinate
+#print axioms EAS.Mild.advect_test
+#print axioms EAS.Mild.test_state_lap
+#print axioms EAS.Mild.test_path_sum
+#print axioms EAS.Mild.test_force
+#print axioms EAS.Mild.test_source
+#print axioms EAS.Mild.test_deriv
+#print axioms EAS.Mild.mollified_velocity_equation
+#print axioms EAS.Mild.lift_time_derivative
+#print axioms EAS.Mild.smul_orbit
+#print axioms EAS.Mild.lap_orbit
+#print axioms EAS.Mild.ratePath
+#print axioms EAS.Mild.rate_orbit
+#print axioms EAS.Mild.mollified_rate
+#print axioms EAS.Mild.lift_curve_derivative
+#print axioms EAS.Mild.higher_mollified_rate
+#print axioms EAS.Mild.density_nil
+#print axioms EAS.Mild.lap_smooth
+#print axioms EAS.Mild.lp_sum_rate
+#print axioms EAS.Mild.lp_add_rate
+#print axioms EAS.Mild.mass_rate_ae
+#print axioms EAS.Mild.split_flux
+#print axioms EAS.Mild.divergence_rep
+#print axioms EAS.Mild.product_rep
+#print axioms EAS.Mild.density_equation_of_rep
+#print axioms EAS.Mild.map_time
+#print axioms EAS.Mild.density_rate
+#print axioms EAS.Mild.velocity_rate
+#print axioms EAS.Mild.observe_density_rep
+#print axioms EAS.Mild.density_from_rate
+#print axioms EAS.Mild.mollified_evolution
+#print axioms EAS.Mild.far_continuous
+#print axioms EAS.Mild.near_continuous
+#print axioms EAS.Mild.alignment_continuous
+#print axioms EAS.Mild.velocity_source_rep
+#print axioms EAS.Mild.evaluate_rep
+#print axioms EAS.Mild.map_lap_at
+#print axioms EAS.Mild.evaluate_lap
+#print axioms EAS.Mild.evaluate_time
+#print axioms EAS.Mild.move_time
+#print axioms EAS.Mild.observed_time
+#print axioms EAS.Mild.Spatial.rho
+#print axioms EAS.Mild.Spatial.vel
+#print axioms EAS.Mild.flux_classical
+#print axioms EAS.Mild.transport_classical
+#print axioms EAS.Mild.point_density
+#print axioms EAS.Mild.point_velocity
+#print axioms EAS.Mild.PathD
+#print axioms EAS.Mild.pathD_integral
+#print axioms EAS.Mild.integral_pathD
+#print axioms EAS.Mild.pathIntegral
+#print axioms EAS.Mild.shift_integral
+#print axioms EAS.Mild.partial_sub
+#print axioms EAS.Mild.integral_partial
+#print axioms EAS.Mild.pathD_partial
+#print axioms EAS.Mild.TimeReg
+#print axioms EAS.Mild.TimeReg.space
+#print axioms EAS.Mild.TimeReg.lower
+#print axioms EAS.Mild.TimeReg.partial
+#print axioms EAS.Mild.rate_add
+#print axioms EAS.Mild.rate_smul
+#print axioms EAS.Mild.rate_product
+#print axioms EAS.Mild.time_sum_aux
+#print axioms EAS.Mild.time_neg_aux
+#print axioms EAS.Mild.TimeReg.add
+#print axioms EAS.Mild.TimeReg.smul
+#print axioms EAS.Mild.TimeReg.product
+#print axioms EAS.Mild.TimeReg.sum
+#print axioms EAS.Mild.TimeReg.neg
+#print axioms EAS.Mild.mixed_rate
+#print axioms EAS.Mild.TimeReg.merge
+#print axioms EAS.Mild.TimeReg.rate
+#print axioms EAS.Mild.mollified_time_regular
+#print axioms EAS.Mild.Rows
+#print axioms EAS.Mild.SpatialRows
+#print axioms EAS.Mild.spaceD
+#print axioms EAS.Mild.spaceD_smooth
+#print axioms EAS.Mild.spaceD_cont
+#print axioms EAS.Mild.rows_succ
+#print axioms EAS.Mild.rows_integrated
+#print axioms EAS.Mild.primitiveRows
+#print axioms EAS.Mild.primitive_time
+#print axioms EAS.Mild.primitive_space
+#print axioms EAS.Mild.primitive_spatial
+#print axioms EAS.Mild.orbitRows
+#print axioms EAS.Mild.orbitRows_eq
+#print axioms EAS.Mild.orbitRows_space
+#print axioms EAS.Mild.orbitRows_time
+#print axioms EAS.Mild.row_cont
+#print axioms EAS.Mild.extend_rows
+#print axioms EAS.Mild.density_extension
+#print axioms EAS.Mild.field_eq_spatial
+#print axioms EAS.Mild.pointwise_of_extension
+#print axioms EAS.Mild.mollified_pointwise
+#print axioms EAS.Mild.mollified_classical_lift
+#print axioms EAS.Mild.uniform_viscous_existence
+#print axioms EAS.Mild.vanishing_family
+#print axioms EAS.Mild.sup_rep_bound
+#print axioms EAS.Mild.uniform_columns
+#print axioms EAS.Mild.sum_path_bound
+#print axioms EAS.Mild.velocitySource_eq
+#print axioms EAS.Mild.visc_pair_uniform
+#print axioms EAS.Mild.visc_pair_bound
+#print axioms EAS.Mild.velocity_rate_bound
+#print axioms EAS.Mild.lowDensity
+#print axioms EAS.Mild.low_word
+#print axioms EAS.Mild.low_word_bound
+#print axioms EAS.Mild.finite_pair_control
+#print axioms EAS.Mild.uniform_flux_control
+#print axioms EAS.Mild.two_sums_bound
+#print axioms EAS.Mild.density_rate_bound
+#print axioms EAS.Mild.closed_rate
+#print axioms EAS.Mild.viscous_closed_rate
+#print axioms EAS.Mild.projected_lipschitz
+#print axioms EAS.Mild.lowVelocity
+#print axioms EAS.Mild.uniform_time_bounds
+#print axioms EAS.Mild.timed_family
+#print axioms EAS.Mild.compact_extraction
+#print axioms EAS.Mild.weak_modulus
+#print axioms EAS.Mild.sobolev_point
+#print axioms EAS.Mild.sobolev_jet
+#print axioms EAS.Mild.hBase_injective
+#print axioms EAS.Mild.weakR_lower
+#print axioms EAS.Mild.shifted_density_ae
+#print axioms EAS.Mild.weakR_shift
+#print axioms EAS.Mild.norm_columns_aux
+#print axioms EAS.Mild.diff_comp_aux
+#print axioms EAS.Mild.space_control
+#print axioms EAS.Mild.sub_control
+#print axioms EAS.Mild.joint_control
+#print axioms EAS.Mild.TimedFamily.smooth
+#print axioms EAS.Mild.TimedFamily.rep
+#print axioms EAS.Mild.sizeLimit_nonneg
+#print axioms EAS.Mild.TimedFamily.cap
+#print axioms EAS.Mild.TimedFamily.joint_density
+#print axioms EAS.Mild.TimedFamily.joint_velocity
+#print axioms EAS.Mild.TimedFamily.shift_cap
+#print axioms EAS.Mild.functional_control
+#print axioms EAS.Mild.TimedFamily.density_jet
+#print axioms EAS.Mild.low_jet_bound
+#print axioms EAS.Mild.hSup_injective
+#print axioms EAS.Mild.high_piece
+#print axioms EAS.Mild.scalar_jet_small
+#print axioms EAS.Mild.component_contract
+#print axioms EAS.Mild.velocity_jet_small
+#print axioms EAS.Mild.TimedFamily.atV_smooth
+#print axioms EAS.Mild.shifted_v_rep
+#print axioms EAS.Mild.TimedFamily.atV_rep
+#print axioms EAS.Mild.TimedFamily.velocity_jet
+#print axioms EAS.Mild.simultaneous
+#print axioms EAS.Mild.TimedFamily.vJet_bound
+#print axioms EAS.Mild.TimedFamily.extract
+#print axioms EAS.Mild.columnsD_single
+#print axioms EAS.Mild.uniform_columnsD
+#print axioms EAS.Mild.limit_partial
+#print axioms EAS.Mild.slice_partial
+#print axioms EAS.Mild.identify_jet
+#print axioms EAS.Mild.slice_regular
+#print axioms EAS.Mild.slice_convergence
+#print axioms EAS.Mild.localC_of_jets
+#print axioms EAS.Mild.LocalExtraction.density_limit
+#print axioms EAS.Mild.LocalExtraction.velocity_limit
+#print axioms EAS.Mild.LocalExtraction.viscosity
+#print axioms EAS.Mild.local_convergence
+#print axioms EAS.Mild.cutoff_drift
+#print axioms EAS.Mild.slab_drift
+#print axioms EAS.Mild.TimedFamily.mass_rep
+#print axioms EAS.Mild.TimedFamily.mass_initial
+#print axioms EAS.Mild.TimedFamily.classical
+#print axioms EAS.Mild.TimedFamily.positive_mass
+#print axioms EAS.Mild.TimedFamily.drift
+#print axioms EAS.Mild.TimedFamily.small_drift
+#print axioms EAS.Mild.radial_norm
+#print axioms EAS.Mild.inside_integrable
+#print axioms EAS.Mild.tail_integrable
+#print axioms EAS.Mild.tail_eq
+#print axioms EAS.Mild.tail_zero
+#print axioms EAS.Mild.tail_compare
+#print axioms EAS.Mild.TimedFamily.initial_tight
+#print axioms EAS.Mild.TimedFamily.tail_identity
+#print axioms EAS.Mild.TimedFamily.tight
+#print axioms EAS.Mild.exterior_le_tail
+#print axioms EAS.Mild.tail_distance
+#print axioms EAS.Mild.TimedFamily.massPath
+#print axioms EAS.Mild.LocalExtraction.rho_conv
+#print axioms EAS.Mild.LocalExtraction.mass_cauchy
+#print axioms EAS.Mild.identify_mass
+#print axioms EAS.Mild.LocalExtraction.rho_point
+#print axioms EAS.Mild.LocalExtraction.global_mass
+#print axioms EAS.Mild.LocalExtraction.cont_velocity
+#print axioms EAS.Mild.vector_uniform
+#print axioms EAS.Mild.LocalExtraction.vel_conv
+#print axioms EAS.Mild.LocalExtraction.vel_point
+#print axioms EAS.Mild.TimedFamily.speed_bound
+#print axioms EAS.Mild.LocalExtraction.speed_bound
+#print axioms EAS.Mild.LocalExtraction.velocity_trace
+#print axioms EAS.Mild.kernel_comparison
+#print axioms EAS.Mild.force_difference
+#print axioms EAS.Mild.force_estimate
+#print axioms EAS.Mild.force_tolerance
+#print axioms EAS.Mild.LocalExtraction.mass_error
+#print axioms EAS.Mild.LocalExtraction.density_cap
+#print axioms EAS.Mild.TimedFamily.mass_cap
+#print axioms EAS.Mild.TimedFamily.radius
+#print axioms EAS.Mild.LocalExtraction.force_limit
+#print axioms EAS.Mild.JointLimit.moving
+#print axioms EAS.Mild.JointLimit.of_moving
+#print axioms EAS.Mild.JointLimit.combine
+#print axioms EAS.Mild.JointLimit.map
+#print axioms EAS.Mild.joint_const
+#print axioms EAS.Mild.joint_sum
+#print axioms EAS.Mild.map_finite_partials
+#print axioms EAS.Mild.slab_joint
+#print axioms EAS.Mild.LocalExtraction.regular_velocity
+#print axioms EAS.Mild.LocalExtraction.joint_rho
+#print axioms EAS.Mild.LocalExtraction.joint_v
+#print axioms EAS.Mild.LocalExtraction.advective
+#print axioms EAS.Mild.LocalExtraction.diffusion_zero
+#print axioms EAS.Mild.TimedFamily.velocity_equation
+#print axioms EAS.Mild.LocalExtraction.acceleration_limit
+#print axioms EAS.Mild.LocalExtraction.velocity_equation
+#print axioms EAS.Mild.unique_primitive
+#print axioms EAS.Mild.primitive_test
+#print axioms EAS.Mild.lift_cont
+#print axioms EAS.Mild.test_uniform
+#print axioms EAS.Mild.LocalExtraction.transport_limit
+#print axioms EAS.Mild.TimedFamily.transport_cont
+#print axioms EAS.Mild.TimedFamily.diffusion_cont
+#print axioms EAS.Mild.TimedFamily.changeR_cont
+#print axioms EAS.Mild.TimedFamily.rho_derivative
+#print axioms EAS.Mild.test_lap
+#print axioms EAS.Mild.test_change
+#print axioms EAS.Mild.test_abstract
+#print axioms EAS.Mild.TimedFamily.test_equation
+#print axioms EAS.Mild.LocalExtraction.vanishing_density
+#print axioms EAS.Mild.LocalExtraction.test_rate_limit
+#print axioms EAS.Mild.LocalExtraction.tested_limit
+#print axioms EAS.Mild.LocalExtraction.density_equation
+#print axioms EAS.Mild.LocalExtraction.euler
+#print axioms EAS.Mild.inviscid_limit
+#print axioms EAS.Mild.weak_bounded_limit
+#print axioms EAS.Mild.density_weak_bound
+#print axioms EAS.Mild.local_test_pair
+#print axioms EAS.Mild.velocity_weak_bound
+#print axioms EAS.Mild.LocalExtraction.limit_Hm
+#print axioms EAS.Mild.LocalExtraction.limit_velocity_space
+#print axioms EAS.Mild.fatou_row
+#print axioms EAS.Mild.row_partial
+#print axioms EAS.Mild.LocalExtraction.row_limit
+#print axioms EAS.Mild.LocalExtraction.limit_W11
+#print axioms EAS.Mild.merge_density
+#print axioms EAS.Mild.LocalExtraction.limit_state
+#print axioms EAS.Mild.LocalExtraction.bounded
+#print axioms EAS.Mild.BoundedLimit.initial
+#print axioms EAS.Mild.BoundedLimit.mass_continuous
+#print axioms EAS.Mild.BoundedLimit.speed_lipschitz
+#print axioms EAS.Mild.bounded_euler
+#print axioms EAS.Mild.TimedFamily.force_cont
+#print axioms EAS.Mild.LocalExtraction.force_cont
+#print axioms EAS.Mild.LocalExtraction.acceleration_cont
+#print axioms EAS.Mild.BoundedLimit.velocity_continuous
+#print axioms EAS.Mild.BoundedLimit.coeff_cont
+#print axioms EAS.Mild.BoundedLimit.coeff_cap
+#print axioms EAS.Mild.BoundedLimit.friedrichs
+#print axioms EAS.Mild.weak_by_tests
+#print axioms EAS.Mild.mem_time_weak
+#print axioms EAS.Mild.BoundedLimit.rH_bound
+#print axioms EAS.Mild.BoundedLimit.rH_weak
+#print axioms EAS.Mild.BoundedLimit.rRow_weak
+#print axioms EAS.Mild.BoundedLimit.rRow_mem
+#print axioms EAS.Mild.BoundedLimit.topU_bound
+#print axioms EAS.Mild.BoundedLimit.topU_weak
+#print axioms EAS.Mild.BoundedLimit.uRow_weak
+#print axioms EAS.Mild.BoundedLimit.uRow_mem
+#print axioms EAS.Mild.energy_slope
+#print axioms EAS.Mild.energy_deriv
+#print axioms EAS.Mild.weak_eval
+#print axioms EAS.Mild.weak_interval
+#print axioms EAS.Mild.primitive_by_tests
+#print axioms EAS.Mild.primitive_lip
+#print axioms EAS.Mild.primitive_cont
+#print axioms EAS.Mild.primitive_eval_deriv
+#print axioms EAS.Mild.primitive_energy_deriv
+#print axioms EAS.Mild.primitive_energy_lip
+#print axioms EAS.Mild.strong_by_energy
+#print axioms EAS.Mild.abs_drift
+#print axioms EAS.Mild.BoundedLimit.diag_bound
+#print axioms EAS.Mild.abs_row_energy
+#print axioms EAS.Mild.rowTest_inj
+#print axioms EAS.Mild.BoundedLimit.smooth_energy
+#print axioms EAS.Mild.BoundedLimit.drift_bounded
+#print axioms EAS.Mild.BoundedLimit.strong_row
+#print axioms EAS.Mild.drift_norm
+#print axioms EAS.Mild.BoundedLimit.field_bound
+#print axioms EAS.Mild.recover_vector
+#print axioms EAS.Mild.BoundedLimit.strong_density
+#print axioms EAS.Mild.BoundedLimit.strong_top
+#print axioms EAS.Mild.reverse_compact
+#print axioms EAS.Mild.reverse_local
+#print axioms EAS.Mild.adjTest_deriv
+#print axioms EAS.Mild.adjTest_apply
+#print axioms EAS.Mild.adjTest_pair
+#print axioms EAS.Mild.rowTest_volume
+#print axioms EAS.Mild.rowTest_smooth
+#print axioms EAS.Mild.rowTest_word
+#print axioms EAS.Mild.rowTest_deriv
+#print axioms EAS.Mild.smoothTransport_pair
+#print axioms EAS.Mild.BoundedLimit.comm_bound
+#print axioms EAS.Mild.BoundedLimit.rowRate_pair
+#print axioms EAS.Mild.BoundedLimit.rowRate_diff
+#print axioms EAS.Mild.BoundedLimit.equation_of_transport
+#print axioms EAS.Mild.density_caps
+#print axioms EAS.Mild.BoundedLimit.field_eq
+#print axioms EAS.Mild.row_mul_pair
+#print axioms EAS.Mild.word_row
+#print axioms EAS.Mild.word_pair
+#print axioms EAS.Mild.density_source_pair
+#print axioms EAS.Mild.BoundedLimit.density_sources
+#print axioms EAS.Mild.first_ae
+#print axioms EAS.Mild.BoundedLimit.rBase
+#print axioms EAS.Mild.BoundedLimit.rFirst
+#print axioms EAS.Mild.BoundedLimit.field_base
+#print axioms EAS.Mild.BoundedLimit.div_rep
+#print axioms EAS.Mild.BoundedLimit.density_pair
+#print axioms EAS.Mild.BoundedLimit.rRow_pair
+#print axioms EAS.Mild.tested_cont
+#print axioms EAS.Mild.BoundedLimit.rEquation
+#print axioms EAS.Mild.BoundedLimit.density_continuous
+#print axioms EAS.Mild.vProject_eq
+#print axioms EAS.Mild.adv_pair
+#print axioms EAS.Mild.velocity_pair
+#print axioms EAS.Mild.velocity_source_cap
+#print axioms EAS.Mild.BoundedLimit.uSource_cap
+#print axioms EAS.Mild.bilinear_cap
+#print axioms EAS.Mild.BoundedLimit.uFirst
+#print axioms EAS.Mild.BoundedLimit.force_rep
+#print axioms EAS.Mild.LocalExtraction.adv_coord
+#print axioms EAS.Mild.BoundedLimit.velocity_base_pair
+#print axioms EAS.Mild.BoundedLimit.acc_pair
+#print axioms EAS.Mild.LocalExtraction.accCoord_cont
+#print axioms EAS.Mild.LocalExtraction.velTest_deriv
+#print axioms EAS.Mild.BoundedLimit.uRow_pair
+#print axioms EAS.Mild.BoundedLimit.uRhs_pair
+#print axioms EAS.Mild.BoundedLimit.uEquation
+#print axioms EAS.Mild.BoundedLimit.full_velocity_continuous
+#print axioms EAS.Mild.mass_cont_by_norm
+#print axioms EAS.Mild.BoundedLimit.one_base
+#print axioms EAS.Mild.BoundedLimit.rGrad_ae
+#print axioms EAS.Mild.BoundedLimit.rDiff_ae
+#print axioms EAS.Mild.BoundedLimit.rGrad_cap
+#print axioms EAS.Mild.BoundedLimit.rDiff_cap
+#print axioms EAS.Mild.BoundedLimit.rDiff_limit
+#print axioms EAS.Mild.BoundedLimit.grad_norm_lip
+#print axioms EAS.Mild.BoundedLimit.grad_cont
+#print axioms EAS.Mild.BoundedLimit.one_cont
+#print axioms EAS.Mild.BoundedLimit.state_continuous
+#print axioms EAS.Mild.spatialDQ_reg
+#print axioms EAS.Mild.spatialDQ_transport
+#print axioms EAS.Mild.LocalExtraction.quot_deriv
+#print axioms EAS.Mild.LocalExtraction.quot_eq
+#print axioms EAS.Mild.spatialDQ_cont
+#print axioms EAS.Mild.LocalExtraction.quot_cont
+#print axioms EAS.Mild.LocalExtraction.quotRate_cont
+#print axioms EAS.Mild.sourceDQ_le
+#print axioms EAS.Mild.BoundedLimit.velocity_DQ_bounds
+#print axioms EAS.Mild.BoundedLimit.dq_lipschitz
+#print axioms EAS.Mild.dq_integral_aux
+#print axioms EAS.Mild.BoundedLimit.dq_majorant
+#print axioms EAS.Mild.dq_sum
+#print axioms EAS.Mild.soft_le
+#print axioms EAS.Mild.softD_le
+#print axioms EAS.Mild.soft_deriv
+#print axioms EAS.Mild.soft_reg
+#print axioms EAS.Mild.softD_cont
+#print axioms EAS.Mild.soft_limit
+#print axioms EAS.Mild.soft_balance
+#print axioms EAS.Mild.soft_cut
+#print axioms EAS.Mild.TransportOne.cut_lip
+#print axioms EAS.Mild.lip_pass
+#print axioms EAS.Mild.TransportOne.norm_lip
+#print axioms EAS.Mild.BoundedLimit.quot_transport
+#print axioms EAS.Mild.BoundedLimit.diff_control
+#print axioms EAS.Mild.BoundedLimit.strong_cont
+#print axioms EAS.Mild.LocalExtraction.rhoRate_cont
+#print axioms EAS.Mild.LocalExtraction.velRate_cont
+#print axioms EAS.Mild.LocalExtraction.euler_closed
+#print axioms EAS.Mild.EulerEquations.closed
+#print axioms EAS.Mild.time_slice
+#print axioms EAS.Mild.BoundedLimit.classical
+#print axioms EAS.Mild.uniform_timed_family
+#print axioms EAS.Mild.local_classical_existence
+#print axioms EAS.Mild.local_classical_uniform
+#print axioms EAS.Mild.power_gap
+#print axioms EAS.Mild.power_gap_dist
+#print axioms EAS.Mild.gap_away
+#print axioms EAS.Mild.gap_majorant
+#print axioms EAS.Mild.kernelMass_int
+#print axioms EAS.Mild.alignment_first
+#print axioms EAS.Mild.first_spatial
+#print axioms EAS.Mild.first_comparison
+#print axioms EAS.Mild.first_interior
+#print axioms EAS.Mild.forced_scalar
+#print axioms EAS.Mild.forced_vector
+#print axioms EAS.Mild.inc_fderiv
+#print axioms EAS.Mild.inc_material
+#print axioms EAS.Mild.inc_estimate
+#print axioms EAS.Mild.gradient_estimate
+#print axioms EAS.Mild.alignment_split
+#print axioms EAS.Mild.PairControl.lipschitz
+#print axioms EAS.Mild.near_mass_pos
+#print axioms EAS.Mild.forceConst_pos
+#print axioms EAS.Mild.cross_force
+#print axioms EAS.Mild.force_diff_bounds
+#print axioms EAS.Mild.transport_product
+#print axioms EAS.Mild.velocity_material
+#print axioms EAS.Mild.PairControl.deriv
+#print axioms EAS.Mild.velocity_material_bounds
+#print axioms EAS.Mild.EulerControl.vel_dt
+#print axioms EAS.Mild.EulerControl.rho_dt
+#print axioms EAS.Mild.velocity_contraction
+#print axioms EAS.Mild.PairControl.div
+#print axioms EAS.Mild.density_source_eq
+#print axioms EAS.Mild.drift_bound
+#print axioms EAS.Mild.density_material_bound
+#print axioms EAS.Mild.density_contraction
+#print axioms EAS.Mild.density_source_mass
+#print axioms EAS.Mild.pin_sub_cont
+#print axioms EAS.Mild.pin_eq
+#print axioms EAS.Mild.density_transport
+#print axioms EAS.Mild.mass_contraction
+#print axioms EAS.Mild.pair_contraction
+#print axioms EAS.Mild.PairControl.sub
+#print axioms EAS.Mild.pair_zero
+#print axioms EAS.Mild.unique_short
+#print axioms EAS.Mild.shift_rate
+#print axioms EAS.Mild.shift_cont
+#print axioms EAS.Mild.EulerRegular.shift
+#print axioms EAS.Mild.short_to_global
+#print axioms EAS.Mild.euler_unique
+#print axioms EAS.Mild.EulerPath.vel_bounds
+#print axioms EAS.Mild.EulerPath.grad_mass
+#print axioms EAS.Mild.EulerPath.rho_bounds
+#print axioms EAS.Mild.EulerPath.regular
+#print axioms EAS.Mild.EulerPath.same_at
+#print axioms EAS.Mild.EulerPath.agree_from
+#print axioms EAS.Mild.ClassicalEuler.unique_on_overlap
+#print axioms EAS.Mild.local_classical_unique
+#print axioms EAS.Mild.EulerPath.bound
+#print axioms EAS.Mild.EulerPath.speed
+#print axioms EAS.Mild.EulerPath.mass_abs
+#print axioms EAS.Mild.ClassicalEuler.restart_data
+#print axioms EAS.Mild.restart_uniform
+#print axioms EAS.Mild.restart_across
+#print axioms EAS.Mild.join_left
+#print axioms EAS.Mild.join_right
+#print axioms EAS.Mild.join_cont
+#print axioms EAS.Mild.local_rate
+#print axioms EAS.Mild.join_rate_left
+#print axioms EAS.Mild.join_rate_right
+#print axioms EAS.Mild.stitch_cont
+#print axioms EAS.Mild.stitch_map
+#print axioms EAS.Mild.stitch_equation
+#print axioms EAS.Mild.Overlap.rates
+#print axioms EAS.Mild.stitch_rhoRate
+#print axioms EAS.Mild.Overlap.equations
+#print axioms EAS.Mild.EulerPath.atTime_eq
+#print axioms EAS.Mild.EulerPath.atTime_cont
+#print axioms EAS.Mild.Overlap.state
+#print axioms EAS.Mild.Overlap.path_left
+#print axioms EAS.Mild.Overlap.path_right
+#print axioms EAS.Mild.Overlap.glue
+#print axioms EAS.Mild.Overlap.old
+#print axioms EAS.Mild.Overlap.new
+#print axioms EAS.Mild.EulerPath.Nonnegative.data
+#print axioms EAS.Mild.Overlap.nonnegative
+#print axioms EAS.Mild.overlap_of_restart
+#print axioms EAS.Mild.extend_uniform
+#print axioms EAS.Mild.EulerPath.size_bound
+#print axioms EAS.Mild.extend_bounded
+#print axioms EAS.Mild.EulerPath.extend_closed
+#print axioms EAS.Mild.ClassicalEuler.mass_norm_eq
+#print axioms EAS.Mild.EulerPath.restart_eq
+#print axioms EAS.Mild.EulerPath.propagate
+#print axioms EAS.Mild.EulerPath.positive_data
+#print axioms EAS.Mild.EulerPath.basic_bounds
+#print axioms EAS.Mild.lifetimes_nonempty
+#print axioms EAS.Mild.lifetime_later
+#print axioms EAS.Mild.lifetime_dichotomy
+#print axioms EAS.Mild.lifespan_lower
+#print axioms EAS.Mild.lifespan_rate
+#print axioms EAS.Mild.EulerPath.same_time
+#print axioms EAS.Mild.lifeState_eq
+#print axioms EAS.Mild.lifeState_cont
+#print axioms EAS.Mild.below_lifetime
+#print axioms EAS.Mild.rate_to_top
+#print axioms EAS.Mild.finite_lifetime_rate
+#print axioms EAS.Mild.finite_lifetime_blowup
+#print axioms EAS.Mild.supSize_le
+#print axioms EAS.Mild.le_supSize
+#print axioms EAS.Mild.supSize_sub
+#print axioms EAS.Mild.supSize_cont
+#print axioms EAS.Mild.vel_uniform_embedding
+#print axioms EAS.Mild.EulerPath.jet_delta
+#print axioms EAS.Mild.EulerPath.jet_bounded
+#print axioms EAS.Mild.EulerPath.jet_cont
+#print axioms EAS.Mild.EulerPath.jet_le
+#print axioms EAS.Mild.EulerPath.jet_pos
+#print axioms EAS.Mild.accum_dt
+#print axioms EAS.Mild.accum_cont
+#print axioms EAS.Mild.accum_pos
+#print axioms EAS.Mild.damp_transport
+#print axioms EAS.Mild.EulerPath.div_bound
+#print axioms EAS.Mild.EulerPath.rho_exp
+#print axioms EAS.Mild.lifeG_eq
+#print axioms EAS.Mild.lifeG_on
+#print axioms EAS.Mild.lifeG_interior
+#print axioms EAS.Mild.lifeG_integral_cap
+#print axioms EAS.Mild.finite_integral_density
+#print axioms EAS.Mild.compare_accum
+#print axioms EAS.Mild.accum_limit
+#print axioms EAS.Mild.TimeTransport.cut
+#print axioms EAS.Mild.TimeTransport.estimate
+#print axioms EAS.Mild.EulerPath.one_ae
+#print axioms EAS.Mild.EulerPath.grad_ae
+#print axioms EAS.Mild.EulerPath.diff_ae
+#print axioms EAS.Mild.EulerPath.diff_bound
+#print axioms EAS.Mild.EulerPath.diff_limit
+#print axioms EAS.Mild.EulerPath.J_cont
+#print axioms EAS.Mild.EulerPath.J_pos
+#print axioms EAS.Mild.EulerPath.grad_bound
+#print axioms EAS.Mild.dq_cont
+#print axioms EAS.Mild.EulerPath.V_lip
+#print axioms EAS.Mild.EulerPath.DV_lip
+#print axioms EAS.Mild.EulerPath.div_lip
+#print axioms EAS.Mild.EulerPath.dq_dt
+#print axioms EAS.Mild.EulerPath.dq_transport
+#print axioms EAS.Mild.EulerPath.jRate_cont
+#print axioms EAS.Mild.EulerPath.J_estimate
+#print axioms EAS.Mild.variable_scalar
+#print axioms EAS.Mild.variable_vector
+#print axioms EAS.Mild.density_uniform_gradient
+#print axioms EAS.Mild.EulerPath.P_cont
+#print axioms EAS.Mild.EulerPath.P_le
+#print axioms EAS.Mild.variable_inc
+#print axioms EAS.Mild.variable_gradient
+#print axioms EAS.Mild.EulerPath.P_pos
+#print axioms EAS.Mild.EulerPath.R_lip
+#print axioms EAS.Mild.EulerPath.P_inc
+#print axioms EAS.Mild.EulerPath.pRate_cont
+#print axioms EAS.Mild.EulerPath.P_estimate
+#print axioms EAS.Mild.gap_int
+#print axioms EAS.Mild.gap_subadd
+#print axioms EAS.Mild.EulerPath.axis_gap
+#print axioms EAS.Mild.EulerPath.shift_gap
+#print axioms EAS.Mild.translate_force
+#print axioms EAS.Mild.EulerPath.gap_lip
+#print axioms EAS.Mild.EulerPath.gap_speed
+#print axioms EAS.Mild.EulerPath.force_gap
+#print axioms EAS.Mild.vel_inc_material
+#print axioms EAS.Mild.EulerPath.inc_prod
+#print axioms EAS.Mild.EulerPath.inc_bound
+#print axioms EAS.Mild.EulerPath.double_inc
+#print axioms EAS.Mild.EulerPath.hRate_cont
+#print axioms EAS.Mild.EulerPath.hRate_pos
+#print axioms EAS.Mild.EulerPath.jet_increment
+#print axioms EAS.Mild.EulerPath.H_estimate
+#print axioms EAS.Mild.accum_gronwall
+#print axioms EAS.Mild.low_algebra
+#print axioms EAS.Mild.lowConstant_pos
+#print axioms EAS.Mild.EulerPath.low_integrated
+#print axioms EAS.Mild.EulerPath.low_growth
+#print axioms EAS.Mild.EulerPath.low_init
+#print axioms EAS.Mild.EulerPath.low_pos
+#print axioms EAS.Mild.finite_integral_low
+#print axioms EAS.Mild.jacobian_by_speed
+#print axioms EAS.Mild.EulerPath.G_bound
+#print axioms EAS.Mild.EulerPath.grad_class_bound
+#print axioms EAS.Mild.EulerPath.initial_le_high
+#print axioms EAS.Mild.high_blowup_of_integrable
+#print axioms EAS.Mild.scalar_sup_rep
+#print axioms EAS.Mild.scalar_jac_rep
+#print axioms EAS.Mild.EulerPath.jac_class
+#print axioms EAS.Mild.EulerPath.grad_coeff
+#print axioms EAS.Mild.EulerPath.rho_coeff
+#print axioms EAS.Mild.finite_integral_coeff
+#print axioms EAS.Mild.EulerPath.restart_prefix
+#print axioms EAS.Mild.global_high_of_local
+#print axioms EAS.Mild.continuation_of_local_high
+#print axioms EAS.Mild.continuation_integral_of_local_high
+#print axioms EAS.Mild.BoundedLimit.realize
+#print axioms EAS.Mild.local_high_of_limit
+#print axioms EAS.Mild.BoundedLimit.smooth_growth
+#print axioms EAS.Mild.BoundedLimit.row_growth
+#print axioms EAS.Mild.BoundedLimit.field_cap
+#print axioms EAS.Mild.BoundedLimit.diag_cap
+#print axioms EAS.Mild.commFactor_pos
+#print axioms EAS.Mild.BoundedLimit.comm_local
+#print axioms EAS.Mild.row_algebra
+#print axioms EAS.Mild.BoundedLimit.row_local
+#print axioms EAS.Mild.BoundedLimit.velocity_local
+#print axioms EAS.Mild.force_high_rate
+#print axioms EAS.Mild.velocity_high_source
+#print axioms EAS.Mild.density_high_pair
+#print axioms EAS.Mild.density_high_source
+#print axioms EAS.Mild.high_sq_le_quad
+#print axioms EAS.Mild.quad_pos
+#print axioms EAS.Mild.BoundedLimit.high_cont
+#print axioms EAS.Mild.BoundedLimit.quad_cont
+#print axioms EAS.Mild.BoundedLimit.rrow_sq
+#print axioms EAS.Mild.BoundedLimit.urow_sq
+#print axioms EAS.Mild.density_row_growth
+#print axioms EAS.Mild.velocity_row_growth
+#print axioms EAS.Mild.quad_integral
+#print axioms EAS.Mild.quad_growth
+#print axioms EAS.Mild.local_quad_growth
+#print axioms EAS.Mild.global_quad_growth
+#print axioms EAS.Mild.quad_blowup_of_integrable
+#print axioms EAS.Mild.continuation_nonintegrable
+#print axioms EAS.Mild.continuation_integral
+#print axioms EAS.Mild.local_unique_continuation
+#print axioms EAS.Mild.pairForce_swap
+#print axioms EAS.Mild.pairForce_int
+#print axioms EAS.Mild.alignment_cancel
+#print axioms EAS.Mild.balance_cut
+#print axioms EAS.Mild.balance_rate
+#print axioms EAS.Mild.window_cont
+#print axioms EAS.Mild.window_time
+#print axioms EAS.Mild.balance_integral
+#print axioms EAS.Mild.ClassicalEuler.weight_bound
+#print axioms EAS.Mild.weight_drift
+#print axioms EAS.Mild.ClassicalEuler.weight_balance
+#print axioms EAS.Mild.ClassicalEuler.momentum_scalar
+#print axioms EAS.Mild.EulerPath.classical_induction
+#print axioms EAS.Mild.EulerPath.momentum_int
+#print axioms EAS.Mild.EulerPath.momentum
+#print axioms EAS.Mild.moment_bounds
+#print axioms EAS.Mild.moment_reg
+#print axioms EAS.Mild.ClassicalEuler.weight_increment
+#print axioms EAS.Mild.mass_fatou
+#print axioms EAS.Mild.moment_limit
+#print axioms EAS.Mild.EulerPath.weight_increment
+#print axioms EAS.Mild.EulerPath.first_moment
+#print axioms EAS.Mild.life_fields_eq
+#print axioms EAS.Mild.live_eq
+#print axioms EAS.Mild.live_cover
+#print axioms EAS.Mild.maximal_gradient
+#print axioms EAS.Mild.maximal_continuation
+#print axioms EAS.Mild.live_nhds
+#print axioms EAS.Mild.maximal_strong
+#print axioms EAS.Mild.maximal_equations
+#print axioms EAS.Mild.maximal_joint
+#print axioms EAS.Mild.maximal_representatives
+#print axioms EAS.Mild.maximal_alternative
+#print axioms EAS.Mild.local_to_maximal
+#print axioms EAS.Mild.mirror_extend
+#print axioms EAS.Mild.bounded_path
+#print axioms EAS.Mild.EulerPath.mass_cont
+#print axioms EAS.Mild.bounded_of_lp
+#print axioms EAS.Mild.EulerPath.bounded_vel
+#print axioms EAS.Mild.EulerPath.bounded_rho
+#print axioms EAS.Mild.EulerPath.bounded_drho
+#print axioms EAS.Mild.EulerPath.bounded_dvel
+#print axioms EAS.Mild.EulerPath.bounded_ddvel
+#print axioms EAS.Mild.EulerPath.interval_fields
+#print axioms EAS.Mild.EulerPath.scalar_force
+#print axioms EAS.Mild.EulerPath.interval_solution
+#print axioms EAS.Mild.mass_gradient_bound
+#print axioms EAS.Mild.EulerPath.grad_mass_cont
+#print axioms EAS.Mild.EulerPath.regular_solution
+#print axioms EAS.Mild.EulerPath.bound_of_compact
+#print axioms EAS.Mild.finite_breakdown_of_compact
+#print axioms EAS.Mild.exists_characteristic
+#print axioms EAS.Mild.exists_flow_onto
+#print axioms EAS.Mild.derivative_on_curve
+#print axioms EAS.Mild.density_along_flow
+#print axioms EAS.Mild.bounded_joint
+#print axioms EAS.Mild.EulerPath.drho_joint
+#print axioms EAS.Mild.EulerPath.dvel_joint
+#print axioms EAS.Mild.EulerPath.density_curve
+#print axioms EAS.Mild.EulerPath.transport_flow
+#print axioms EAS.Mild.EulerPath.strict_density
+#print axioms EAS.Mild.maximal_strict_density
+#print axioms EAS.Mild.InitialFields.data
+#print axioms EAS.Mild.InitialFields.initial_eq
+#print axioms EAS.Mild.initial_fields_exist
+#print axioms EAS.Mild.InitialFields.velocity_norm
+#print axioms EAS.Mild.pointwise_of_compact
+#print axioms EAS.Mild.Track.unique
+#print axioms EAS.Mild.lifeFlow_eq
+#print axioms EAS.Mild.maximal_flow_compact
+#print axioms EAS.Mild.maximal_flow_derivative
+#print axioms EAS.Mild.maximal_flow_displacement
+#print axioms EAS.Mild.maximal_flow_formula
+#print axioms EAS.Mild.maximal_flow_onto
+#print axioms EAS.Mild.maximal_flow_initial
+#print axioms EAS.Mild.maximal_conservation
+#print axioms EAS.Mild.maximal_moment
+#print axioms EAS.Mild.InitialFields.origin_integrable
+#print axioms EAS.Mild.InitialFields.longitudinal_negative
+#print axioms EAS.Mild.maximal_gradient_unbounded
+#print axioms EAS.Mild.schwartz_word
+#print axioms EAS.Mild.schwartz_initial
+#print axioms EAS.Mild.bell_apply
+#print axioms EAS.Mild.bellVector_apply
+#print axioms EAS.Mild.gaussian_state
+#print axioms EAS.Mild.InteriorPath.reps
+#print axioms EAS.Mild.InteriorPath.reg
+#print axioms EAS.Mild.InteriorPath.interior
+#print axioms EAS.Mild.InteriorPath.bounded_drho
+#print axioms EAS.Mild.InteriorPath.bounded_dvel
+#print axioms EAS.Mild.pinned_joint
+#print axioms EAS.Mild.InteriorPath.pin_fields
+#print axioms EAS.Mild.InteriorPath.joint
+#print axioms EAS.Mild.InteriorPath.force_joint
+#print axioms EAS.Mild.InteriorPath.extend
+#print axioms EAS.Mild.InteriorPath.agrees
+#print axioms EAS.Mild.lifetimes_interior
+#print axioms EAS.Mild.InteriorPath.unique
+#print axioms EAS.Mild.interior_criterion
+#print axioms EAS.Mild.interior_domain
+#print axioms EAS.Mild.interior_global_domain

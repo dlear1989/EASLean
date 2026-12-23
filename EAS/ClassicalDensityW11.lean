@@ -2,6 +2,8 @@ import EAS.ClassicalReflectionFields
 
 namespace EAS.ClassicalDensityW11
 
+set_option maxHeartbeats 1500000
+
 open MeasureTheory Set Filter
 open scoped Topology
 

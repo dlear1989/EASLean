@@ -1,11 +1,67 @@
 name = "eas"
-version = "0.1.0"
-defaultTargets = ["EAS"]
+defaultTargets = ["EAS", "EASD", "Full436"]
+fixedToolchain = true
 
 [[require]]
-name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "v4.35.0"
+name = "LeanPDE"
+git = "https://github.com/lean-dojo/PDEAtlas.git"
+rev = "69b65dd04186182aa355898ce14a82f2ba3a8834"
 
 [[lean_lib]]
 name = "EAS"
+roots = ["EAS", "EAS.DensityUniform"]
+
+[[lean_lib]]
+name = "EASD"
+globs = ["EASD.+"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "Full436"
+srcDir = "Joint"
+roots = [
+  "BaseContinuous",
+  "BaseData",
+  "BaseGraph",
+  "BaseKernelIdentity",
+  "BaseKernelYoung",
+  "BaseLocal",
+  "BasePath",
+  "BasePointwise",
+  "BaseStrong",
+  "BaseTraceH",
+  "BaseTraceL2",
+  "BaseTransport",
+  "BaseVector",
+  "BaseYoung",
+  "BridgeMy",
+  "FirstBridge",
+  "FirstUniform",
+  "Full436",
+  "Gaussian436",
+  "GaussianBridge",
+  "GeneralEnergy",
+  "GeneralHigh",
+  "GeneralInteger",
+  "GeneralLow",
+  "GeneralReal",
+  "GeneralSplit",
+  "GeneralSymbols",
+  "GeneralVector",
+  "GeneralWeighted",
+  "Joint436",
+  "OriginEndpoint",
+  "SecondAlignment",
+  "SecondDamping",
+  "SecondGradient",
+  "SecondKernel",
+  "SecondNear",
+  "SecondRepresentatives",
+  "SecondScalar",
+  "SecondSplit",
+  "SecondTensor",
+  "TailExample",
+  "TailMomentum",
+  "TailThreshold",
+  "TailWitness"
+]

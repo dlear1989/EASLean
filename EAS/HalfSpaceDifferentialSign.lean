@@ -47,15 +47,13 @@ theorem sign_of_differential_estimate
       exact (EAS.TrajectoryWeight.weight_bounds
         (hBm a ⟨hs.1, hs.2.trans ht.2⟩ ht hs.2)).2
     · intro t ht
-      exact (hCm.mono (fun s hs =>
-        ⟨hs.1, hs.2.trans ht.2⟩)).intervalIntegrable_of_Icc ht.1
+      exact (hCm.mono (Icc_subset_Icc_right ht.2)).intervalIntegrable_of_Icc ht.1
     · intro a t ht
       have hw : ContinuousOn (fun s =>
           Real.exp (B a s - B a t) * (C * m s)) (Icc 0 T) :=
         (Real.continuous_exp.comp_continuousOn
           ((hBc a).sub continuousOn_const)).mul hCm
-      exact (hw.mono (fun s hs =>
-        ⟨hs.1, hs.2.trans ht.2⟩)).intervalIntegrable_of_Icc ht.1
+      exact (hw.mono (Icc_subset_Icc_right ht.2)).intervalIntegrable_of_Icc ht.1
     · intro a t ht
       have h := EAS.TrajectoryDuhamel.trajectory_duhamel_lower
         ht (hz a) (hbc a) hCm (hd a) (hsource a)

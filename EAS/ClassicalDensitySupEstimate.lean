@@ -3,6 +3,8 @@ import EAS.ClassicalDensitySourceBound
 
 namespace EAS.ClassicalDensitySupEstimate
 
+set_option maxHeartbeats 1500000
+
 open MeasureTheory Set
 open scoped NNReal Topology BoundedContinuousFunction
 

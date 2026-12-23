@@ -62,7 +62,7 @@ theorem regular {d : ℕ} {σ T : ℝ} (hT : 0 ≤ T) (hσ : 0 < σ)
         (-σ * ∑ j : Fin (d + 1), EAS.OriginAssembly.coordinateFlux σ (ρ s) (u s) j) s := by
   apply EAS.OriginDensityEvolution.regular hT hσ hdim bounds hweak
   apply continuousOn_const.mul
-  exact continuousOn_finsetSum _ (fun j _ =>
+  exact continuousOn_finsetSum Finset.univ (fun j _ =>
     coordinate_continuousOn ρ u Du bounds hσ.le hdim hDu hρc hDuc hL1 j)
 
 end EAS.OriginDensityClassical
