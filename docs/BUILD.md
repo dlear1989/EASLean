@@ -14,7 +14,20 @@ git rev-parse HEAD
 git status --short
 ```
 
-Alternatively, unpack the release ZIP into an empty directory and enter the directory with `lakefile.toml`. A ZIP has no Git history. Check its digest against the one supplied with the release.
+## Source ZIP or audit package
+
+The outer audit package contains the source ZIP and its checksum file. Extract the outer package first, then open a shell in the directory containing `EASLean.zip` and `EASLean.zip.sha256`. For a standalone download, save those two release assets together. Run the following in a fresh directory.
+
+```sh
+shasum -a 256 -c EASLean.zip.sha256
+python3 -m zipfile -e EASLean.zip .
+cd EASLean
+test -f lakefile.toml && test -f scripts/verify.py
+```
+
+On Linux, `sha256sum -c EASLean.zip.sha256` also works. If the source ZIP has already been extracted, enter its EASLean directory once. The ZIP alone contains no Git history. The audit package supplies the raw Git commit objects for independent tree comparisons. Compare the full commit ID against a trusted reference before relying on its provenance.
+
+The verifier reads Lean sources and logs explicitly as UTF-8. If an external tool requires a UTF-8 locale, choose an installed UTF-8 locale or set `PYTHONUTF8=1` for Python.
 
 ## Build and verify
 

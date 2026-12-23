@@ -22,7 +22,7 @@ def check(condition, message):
 
 def sources():
     expected = {}
-    for line in (ROOT / "SHA256SUMS").read_text().splitlines():
+    for line in (ROOT / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
         digest, name = line.split("  ", 1)
         expected[name] = digest
     paths = [ROOT / "EAS.lean"]
@@ -40,7 +40,7 @@ def sources():
 
 
 def audit(source, result):
-    queries = re.findall(r"^#print axioms\s+(\S+)", (ROOT / source).read_text(), re.M)
+    queries = re.findall(r"^#print axioms\s+(\S+)", (ROOT / source).read_text(encoding="utf-8"), re.M)
     check(len(set(queries)) == len(queries) == QUERIES[source], "Unexpected query list")
     check("sorryAx" not in result and "declaration uses" not in result,
           "Untrusted diagnostic in " + source)
@@ -64,7 +64,7 @@ def main():
     if args.sources_only:
         return
     LOG.mkdir(parents=True, exist_ok=True)
-    version = subprocess.check_output(["lake", "env", "lean", "--version"], cwd=ROOT, text=True)
+    version = subprocess.check_output(["lake", "env", "lean", "--version"], cwd=ROOT, encoding="utf-8")
     print(version, flush=True)
     check("version 4.36.0," in version, "Expected Lean 4.36.0")
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
@@ -79,9 +79,9 @@ def main():
         cmd += ["-R", "Joint"] if name.startswith("Joint/") else ["-DwarningAsError=true"]
         log = LOG / (Path(name).stem + ".log")
         print(f"Checking {name}, see {log}", flush=True)
-        with log.open("w") as out:
+        with log.open("w", encoding="utf-8") as out:
             subprocess.run(cmd + [name], cwd=ROOT, stdout=out, stderr=subprocess.STDOUT, check=True)
-        audit(name, log.read_text())
+        audit(name, log.read_text(encoding="utf-8"))
     print("Verification passed.")
 
 

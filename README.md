@@ -19,7 +19,7 @@ The [A–E guide](docs/ARTICLE.md) explains the hypotheses, data encoding and su
 
 ## Reproduce the build
 
-Use a fresh checkout with Git, elan and Python 3.9 or later. Run these commands from the directory containing this README.
+Use a fresh checkout with Git, elan and Python 3.9 or later. For the source ZIP, first enter the extracted project with `cd EASLean`. For a Git checkout, start at the repository root. Check that `lakefile.toml` and `scripts/verify.py` are in the current directory. See the [archive instructions](docs/BUILD.md) for the audit package and checksum verification.
 
 ```sh
 elan toolchain install "$(cat lean-toolchain)"
