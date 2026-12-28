@@ -14,9 +14,9 @@ git rev-parse HEAD
 git status --short
 ```
 
-## Source ZIP or audit package
+## Source ZIP
 
-The outer audit package contains the source ZIP and its checksum file. Extract the outer package first, then open a shell in the directory containing `EASLean.zip` and `EASLean.zip.sha256`. For a standalone download, save those two release assets together. Run the following in a fresh directory.
+Save the two release assets `EASLean.zip` and `EASLean.zip.sha256` together. The automatically generated GitHub source ZIP has a different top-level directory and checksum. Run the following in a fresh directory.
 
 ```sh
 shasum -a 256 -c EASLean.zip.sha256
@@ -25,7 +25,7 @@ cd EASLean
 test -f lakefile.toml && test -f scripts/verify.py
 ```
 
-On Linux, `sha256sum -c EASLean.zip.sha256` also works. If the source ZIP has already been extracted, enter its EASLean directory once. The ZIP alone contains no Git history. The audit package supplies the raw Git commit objects for independent tree comparisons. Compare the full commit ID against a trusted reference before relying on its provenance.
+On Linux, `sha256sum -c EASLean.zip.sha256` also works. If the source ZIP has already been extracted, enter its EASLean directory once. The ZIP alone contains no Git history. For the commit history, use a Git checkout and verify the revision with `git rev-parse HEAD`.
 
 The verifier reads Lean sources and logs explicitly as UTF-8. If an external tool requires a UTF-8 locale, choose an installed UTF-8 locale or set `PYTHONUTF8=1` for Python.
 

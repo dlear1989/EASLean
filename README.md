@@ -19,7 +19,7 @@ The [A–E guide](docs/ARTICLE.md) explains the hypotheses, data encoding and su
 
 ## Reproduce the build
 
-Use a fresh checkout with Git, elan and Python 3.9 or later. For the source ZIP, first enter the extracted project with `cd EASLean`. For a Git checkout, start at the repository root. Check that `lakefile.toml` and `scripts/verify.py` are in the current directory. See the [archive instructions](docs/BUILD.md) for the audit package and checksum verification.
+Use a fresh checkout with Git, elan and Python 3.9 or later. For the source ZIP, first enter the extracted project with `cd EASLean`. For a Git checkout, start at the repository root. Check that `lakefile.toml` and `scripts/verify.py` are in the current directory. See the [archive instructions](docs/BUILD.md) for checksum verification.
 
 ```sh
 elan toolchain install "$(cat lean-toolchain)"
@@ -39,3 +39,9 @@ The last command runs `lake build`, checks for 951 compiled modules and rechecks
 | [Joint](Joint) | 44 files connecting the two developments and proving supplementary statements |
 
 This checkout uses **Lean 4.36.0** throughout. The original Lean 4.35 development and the separate PDEAtlas experiment are identified in [Source provenance](docs/PROVENANCE.md). No manuscript, private cluster configuration or compiled libraries are needed.
+
+## Citation and license
+
+To cite the formalization, use Daniel Lear, *EASLean: Euler–alignment in Lean 4*, version 1.0.0. Machine-readable citation metadata is in [CITATION.cff](CITATION.cff). Cite the paper separately when referring to the mathematical results.
+
+The original code and documentation are released under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and [source provenance](docs/PROVENANCE.md) for third-party material, adaptations and tool acknowledgments. The paper is distributed separately.

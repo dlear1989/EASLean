@@ -1,0 +1,12 @@
+EASLean
+Copyright 2026 Daniel Lear
+
+This software includes material adapted from PDEAtlas, copyright 2026
+PDEAtlas Team. See docs/third-party/PDEAtlas-NOTICE for the upstream
+notice and exceptions and docs/third-party/PDEAtlas-LICENSE for its terms.
+EASD/MixedTemperedDerivative.lean adapts the weak derivative and tempered
+distribution arguments to mixed exponents.
+
+Lean, Mathlib and PDEAtlas are separate dependencies. The EASLean license
+covers the project's own code and documentation. The accompanying
+mathematical manuscript and the Lean trademark are outside its scope.

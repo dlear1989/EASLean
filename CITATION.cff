@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the Lean formalization. Cite the mathematical article separately when referring to its results."
+type: software
+title: "EASLean: Euler–alignment in Lean 4"
+authors:
+  - family-names: Lear
+    given-names: Daniel
+repository-code: "https://github.com/dlear1989/EASLean"
+abstract: "Lean formalization of local well-posedness, continuation and finite-time breakdown for the multidimensional Euler–alignment system with weakly singular kernels."
+keywords:
+  - Lean
+  - partial differential equations
+  - Euler–alignment
+  - formal verification
+version: "1.0.0"
+license: Apache-2.0
